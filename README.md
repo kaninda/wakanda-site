@@ -50,8 +50,6 @@ src/content/          ← informations communes à toutes les langues (fichiers 
 src/content/en/       ← tous les textes en anglais (langue par défaut, site à la racine /)
 src/content/fr/       ← tous les textes en français (site sous /fr/)
 src/content/es/       ← tous les textes en espagnol (site sous /es/)
-src/content/de/, it/, pl/, pt/, ro/, ru/, uk/
-                      ← allemand, italien, polonais, portugais (Portugal), roumain, russe, ukrainien
   site.json           ← dates affichées, pays, mots du bandeau doré, titre et description pour Google
   interface.json      ← menu, boutons, compte à rebours, messages du formulaire…
   presentation.json, pass.json, artistes.json, programme.json, lieu.json, videos.json, contact.json
@@ -66,23 +64,16 @@ sources/         ← fichiers originaux lourds, NON versionnés (voir .gitignore
 
 ## Langues
 
-Le site existe en **10 langues**. L'anglais, langue par défaut, est à la racine ; les autres ont leur propre adresse :
+Le site existe en **3 langues**. L'anglais, langue par défaut, est à la racine ; les autres ont leur propre adresse :
 
 | Langue | Dossier | Adresse |
 |---|---|---|
 | Anglais | `src/content/en/` | https://maltadancecongress.com/ |
 | Français | `src/content/fr/` | https://maltadancecongress.com/fr/ |
 | Espagnol | `src/content/es/` | https://maltadancecongress.com/es/ |
-| Allemand | `src/content/de/` | https://maltadancecongress.com/de/ |
-| Italien | `src/content/it/` | https://maltadancecongress.com/it/ |
-| Polonais | `src/content/pl/` | https://maltadancecongress.com/pl/ |
-| Portugais (Portugal) | `src/content/pt/` | https://maltadancecongress.com/pt/ |
-| Roumain | `src/content/ro/` | https://maltadancecongress.com/ro/ |
-| Russe | `src/content/ru/` | https://maltadancecongress.com/ru/ |
-| Ukrainien | `src/content/uk/` | https://maltadancecongress.com/uk/ |
 
 Le sélecteur de langue (icône globe + langue actuelle, ex. « 🌐 EN ») est dans le menu et dans le menu burger sur mobile :
-il ouvre la liste des langues écrites en entier (English, Français, Español, Deutsch…).
+il ouvre la liste des langues écrites en entier (English, Français, Español).
 
 - Chaque dossier de langue contient **les mêmes fichiers**, avec les mêmes clés : seuls les textes changent.
   S'il manque un fichier ou un texte dans une langue, `npm run build` s'arrête et indique lequel.
@@ -95,7 +86,7 @@ il ouvre la liste des langues écrites en entier (English, Français, Español, 
 - **Polices** (`src/styles/fonts.css`) : les lettres polonaises et roumaines (ł, ș…) et le cyrillique sont dans des fichiers séparés,
   téléchargés seulement par les pages qui les affichent.
 
-**Modifier un texte** : penser à le changer dans les 10 dossiers.
+**Modifier un texte** : penser à le changer dans les 3 dossiers.
 `npm run todo` liste, langue par langue, les valeurs provisoires restantes et les traductions incomplètes
 (fichier ou texte manquant, liste plus courte que dans la version anglaise, image d'aperçu absente).
 
@@ -155,7 +146,7 @@ Sur Billetweb, il y a **deux achats séparés** : le **Full Pass** (Homme, Femme
   - **Chambre d'hôtel** : « à partir de X € / nuit », types de chambres, durée des séjours, « hors taxe de séjour »
     (rubrique `"chambre"` de `pass.json`). La section Lieu reprend le prix de la chambre.
 - Textes (nom du pass, liste « ce que comprend le pass », pré-party, phrase sur les prix, carte chambre) :
-  `src/content/<langue>/pass.json`, dans les 10 langues ; `{prix}` y est remplacé automatiquement par le prix, au format de la langue
+  `src/content/<langue>/pass.json`, dans les 3 langues ; `{prix}` y est remplacé automatiquement par le prix, au format de la langue
   (« 107,39 € » en français et en espagnol, « €107.39 » en anglais). Hébergement de la section Lieu : `src/content/<langue>/lieu.json`.
 
 ### Mettre à jour les prix à chaque palier

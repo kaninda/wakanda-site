@@ -1,9 +1,0 @@
-{
-  "titre": "Programma e dress code",
-  "sousTitre": "Lezioni di giorno, feste a tema ogni notte.",
-  "soirees": [
-    { "nom": "Pool Party", "jour": "[JOUR À CONFIRMER]", "dressCode": "[DRESS CODE À COMPLÉTER]", "couleur": "mer" },
-    { "nom": "Beach Party", "jour": "[JOUR À CONFIRMER]", "dressCode": "[DRESS CODE À COMPLÉTER]", "couleur": "or" },
-    { "nom": "Boat Party", "jour": "[JOUR À CONFIRMER]", "dressCode": "[DRESS CODE À COMPLÉTER]", "couleur": "blanc" }
-  ]
-}

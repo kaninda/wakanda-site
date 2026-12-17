@@ -45,4 +45,16 @@ Tout contenu propre à Malte (nom, dates, Paradise Bay, maltadancecongress.com, 
 - [ ] 6. Pass & tarifs (lien Billetweb)
 - [ ] 7. FAQ
 - [ ] 8. Footer (Danse Thérapie No Limit, réseaux)
-- [ ] 9. SEO, favicon, images OG, nettoyage final, npm audit (4 vulnérabilités modérées)
+- [ ] 9. SEO, favicon, images OG, nettoyage final, npm audit (4 vulnérabilités modérées), Repasser visibleSurGoogle à true
+
+## Traces de Malte par étape
+| Étape | Traces |
+|---|---|
+| 1. Header | `logo-malta.png`, « Malta Dance Congress – home » (`interface.json`) |
+| 2. Hero | 27–31 mai 2027 (dont le compte à rebours), pays, logo, vidéos `hero*.mp4`, `hero-poster.jpg`, `hero-plage.jpg`, confettis, reflets sur l'eau, bandeau Pool/Beach/Boat Party, « 5 days in the Maltese sun » |
+| 3. Line-up | 18 artistes et leurs affiches Malte, sections Bachata et Kizomba (Kani, DJ Ichigo et DJ Paraïso semblent aussi être sur l'affiche Wakanda : visuels à refaire) |
+| 4. Programme | Pool, Beach et Boat Party |
+| 5. Hôtel | Paradise Bay, Cirkewwa – Mellieha, `hotel-paradise-bay.jpg`, Google Maps, accès, pays `MT` dans `Base.astro` |
+| 6. Pass | Prix Malte (107,39 € et 100 €/nuit), pré-party du jeudi, pass du vendredi au lundi |
+| 8. Footer / contact | `linktr.ee/maltadancecongress` (aussi dans le hero), `qr-linktree.png`, « Malta » dans `contact.ts` |
+| 9. SEO | Favicon « M », 3 images OG, `og.html`, `package.json`, `package-lock.json`, `README.md` |

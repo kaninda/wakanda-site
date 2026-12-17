@@ -1,9 +1,0 @@
-{
-  "titre": "Program și dress code",
-  "sousTitre": "Cursuri în timpul zilei, petreceri tematice în fiecare noapte.",
-  "soirees": [
-    { "nom": "Pool Party", "jour": "[JOUR À CONFIRMER]", "dressCode": "[DRESS CODE À COMPLÉTER]", "couleur": "mer" },
-    { "nom": "Beach Party", "jour": "[JOUR À CONFIRMER]", "dressCode": "[DRESS CODE À COMPLÉTER]", "couleur": "or" },
-    { "nom": "Boat Party", "jour": "[JOUR À CONFIRMER]", "dressCode": "[DRESS CODE À COMPLÉTER]", "couleur": "blanc" }
-  ]
-}
