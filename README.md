@@ -163,7 +163,7 @@ Un prix inconnu peut s'écrire `"[PRIX]"` : le site affiche « Infos à venir »
 
 ## Vidéos et contact
 
-- **FAQ** : `src/content/<langue>/faq.json`, une question par bloc, `lien` facultatif vers une section. `{hotel}` et `{changementNom}` sont remplis depuis `site.json` et `prix.json`.
+- **FAQ** : `src/content/<langue>/faq.json`, questions regroupées par thème (`"themes"`), `lien` facultatif vers une section. `{hotel}` et `{changementNom}` sont remplis depuis `site.json` et `prix.json`.
 - **Vidéos** : `src/content/videos.json`, une ligne par vidéo. Remplacer `[LIEN YOUTUBE VIDÉO 1]` par le lien copié depuis YouTube
   (bouton « Partager » ou barre d'adresse, ex. `https://youtu.be/…`) et `[TITRE VIDÉO 1]` par le titre affiché sur l'aperçu (le même dans toutes les langues).
   Titre et sous-titre de la section : `src/content/<langue>/videos.json`.

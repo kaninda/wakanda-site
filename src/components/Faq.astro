@@ -14,33 +14,46 @@ const { faq } = contenu(Astro.currentLocale);
   <div class="container">
     <h2 class="section-title reveal"><span class="gold">{faq.titre}</span></h2>
 
-    <div class="faq__list">
-      {
-        faq.questions.map((q) => (
-          <details class="faq__item reveal">
-            <summary class="faq__question">
-              <h3>{q.question}</h3>
-              <svg class="faq__chevron" aria-hidden="true" width="18" height="18" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="m2.5 4.5 3.5 3.5 3.5-3.5" />
-              </svg>
-            </summary>
-            <div class="faq__answer">
-              <p><Texte valeur={q.reponse} /></p>
-              {q.lien && <p><a class="faq__link" href={q.lien.href}>{q.lien.texte}</a></p>}
-            </div>
-          </details>
-        ))
-      }
-    </div>
+    {
+      faq.themes.map((theme) => (
+        <div class="faq__theme">
+          <h3 class="faq__heading reveal">{theme.titre}</h3>
+          <div class="faq__list">
+            {theme.questions.map((q) => (
+                <details class="faq__item reveal">
+                  <summary class="faq__question">
+                    <h4>{q.question}</h4>
+                    <svg class="faq__chevron" aria-hidden="true" width="18" height="18" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="m2.5 4.5 3.5 3.5 3.5-3.5" />
+                    </svg>
+                  </summary>
+                  <div class="faq__answer">
+                    <p><Texte valeur={q.reponse} /></p>
+                    {q.lien && <p><a class="faq__link" href={q.lien.href}>{q.lien.texte}</a></p>}
+                  </div>
+                </details>
+              ))}
+          </div>
+        </div>
+      ))
+    }
   </div>
 </section>
 
 <style>
+  .faq__theme {
+    max-width: 800px;
+    margin: 36px auto 0;
+  }
+  .faq__heading {
+    margin-bottom: 14px;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--c-gold);
+  }
   .faq__list {
     display: grid;
     gap: 14px;
-    max-width: 800px;
-    margin: 32px auto 0;
   }
   .faq__item {
     border: 1px solid var(--c-border);
@@ -69,7 +82,8 @@ const { faq } = contenu(Astro.currentLocale);
   .faq__question:hover {
     color: var(--c-hover);
   }
-  .faq__question h3 {
+  .faq__question h4 {
+    margin: 0;
     font-size: 17px;
     font-weight: 800;
     line-height: 1.35;

@@ -1,57 +1,93 @@
 {
   "titre": "Questions fréquentes",
-  "questions": [
+  "themes": [
     {
-      "question": "Quand commence et finit le festival ?",
-      "reponse": "Du vendredi 19 février 2027 à 16 h au lundi 22 février à 6 h. Il n'y a pas de pré-party."
+      "titre": "Festival",
+      "questions": [
+        {
+          "question": "Quand commence et finit le festival ?",
+          "reponse": "Du vendredi 19 février 2027 à 16 h au lundi 22 février à 6 h. Il n'y a pas de pré-party."
+        },
+        {
+          "question": "Quelle danse est au programme ?",
+          "reponse": "100 % Kizomba."
+        },
+        {
+          "question": "Que veut dire « All in One » ?",
+          "reponse": "Ta chambre, tes cours et tes soirées sont dans le même hôtel : le {hotel}."
+        },
+        {
+          "question": "Je débute. Je peux venir ?",
+          "reponse": "Oui, les débutants sont les bienvenus."
+        },
+        {
+          "question": "Y a-t-il un âge minimum ?",
+          "reponse": "Non."
+        }
+      ]
     },
     {
-      "question": "Quelle danse est au programme ?",
-      "reponse": "100 % Kizomba."
+      "titre": "Pass & paiement",
+      "questions": [
+        {
+          "question": "C'est quoi, le Pass Duo ?",
+          "reponse": "Un seul pass pour un homme et une femme ensemble. Il n'est pas valable pour deux hommes ou deux femmes."
+        },
+        {
+          "question": "Je peux payer en plusieurs fois ?",
+          "reponse": "Non, tu paies la totalité au moment de la réservation."
+        },
+        {
+          "question": "J'ai acheté un pass mais je ne peux pas venir. Je peux le céder ?",
+          "reponse": "Oui, avec l'option « Changement de nom » sur Billetweb ({changementNom})."
+        },
+        {
+          "question": "Je peux me faire rembourser ?",
+          "reponse": "Non, les pass ne sont pas remboursables. Tu peux céder ton pass avec l'option « Changement de nom »."
+        }
+      ]
     },
     {
-      "question": "Que veut dire « All in One » ?",
-      "reponse": "Ta chambre, tes cours et tes soirées sont dans le même hôtel : le {hotel}."
+      "titre": "Chambres & accès",
+      "questions": [
+        {
+          "question": "Comment réserver une chambre ?",
+          "reponse": "Ajoute-la à ton pass sur Billetweb. Les chambres sont disponibles pour 2 nuits (ven.–dim. ou sam.–lun.) ou 3 nuits (ven.–lun.), petit-déjeuner inclus. La taxe de séjour n'est pas incluse."
+        },
+        {
+          "question": "Comment venir depuis l'aéroport ?",
+          "reponse": "L'hôtel est à environ 13 min de Paris-CDG et propose une navette gratuite.",
+          "lien": {
+            "href": "#lieu",
+            "texte": "Voir la section Lieu"
+          }
+        },
+        {
+          "question": "Y a-t-il un parking ?",
+          "reponse": "Oui, sur place. Réserve-le sur Billetweb : tout le week-end (8 tickets entrée/sortie) ou une sortie."
+        }
+      ]
     },
     {
-      "question": "C'est quoi, le Pass Duo ?",
-      "reponse": "Un seul pass pour un homme et une femme ensemble. Il n'est pas valable pour deux hommes ou deux femmes."
-    },
-    {
-      "question": "Comment réserver une chambre ?",
-      "reponse": "Ajoute-la à ton pass sur Billetweb. Les chambres sont disponibles pour 2 nuits (ven.–dim. ou sam.–lun.) ou 3 nuits (ven.–lun.), petit-déjeuner inclus. La taxe de séjour n'est pas incluse."
-    },
-    {
-      "question": "J'ai acheté un pass mais je ne peux pas venir. Je peux le céder ?",
-      "reponse": "Oui, avec l'option « Changement de nom » sur Billetweb ({changementNom})."
-    },
-    {
-      "question": "Comment venir depuis l'aéroport ?",
-      "reponse": "L'hôtel est à environ 13 min de Paris-CDG et propose une navette gratuite.",
-      "lien": {
-        "href": "#lieu",
-        "texte": "Voir la section Lieu"
-      }
-    },
-    {
-      "question": "Y a-t-il un parking ?",
-      "reponse": "Oui, sur place. Réserve-le sur Billetweb : tout le week-end (8 tickets entrée/sortie) ou une sortie."
-    },
-    {
-      "question": "Y a-t-il un dress code ?",
-      "reponse": "Oui, un thème par soirée. Consulte la section Programme."
-    },
-    {
-      "question": "Où trouver le T-shirt Wakanda officiel ?",
-      "reponse": "Au stand du festival."
-    },
-    {
-      "question": "Comment payer mes boissons ?",
-      "reponse": "Avec les cartes boissons, disponibles sur Billetweb.",
-      "lien": {
-        "href": "#pass",
-        "texte": "Voir la section Pass"
-      }
+      "titre": "Sur place",
+      "questions": [
+        {
+          "question": "Y a-t-il un dress code ?",
+          "reponse": "Oui, un thème par soirée. Consulte la section Programme."
+        },
+        {
+          "question": "Où trouver le T-shirt Wakanda officiel ?",
+          "reponse": "Au stand du festival."
+        },
+        {
+          "question": "Comment payer mes boissons ?",
+          "reponse": "Par carte bancaire au bar, ou avec des cartes boissons achetées à l'avance sur Billetweb.",
+          "lien": {
+            "href": "#pass",
+            "texte": "Voir la section Pass"
+          }
+        }
+      ]
     }
   ]
 }

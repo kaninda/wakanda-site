@@ -249,14 +249,22 @@ function chargerLangue(langue: Langue) {
     'faq',
     z.object({
       titre: z.string(),
-      questions: z
+      /** Questions regroupées par thème, dans l'ordre de la page. */
+      themes: z
         .array(
           z.object({
-            question: z.string(),
-            /** {hotel} = nom et étoiles de l'hôtel (site.json) ; {changementNom} = prix de prix.json. */
-            reponse: z.string(),
-            /** Lien facultatif vers une section de la page, après la réponse. */
-            lien: z.object({ href: z.string().startsWith('#'), texte: z.string() }).optional(),
+            titre: z.string(),
+            questions: z
+              .array(
+                z.object({
+                  question: z.string(),
+                  /** {hotel} = nom et étoiles de l'hôtel (site.json) ; {changementNom} = prix de prix.json. */
+                  reponse: z.string(),
+                  /** Lien facultatif vers une section de la page, après la réponse. */
+                  lien: z.object({ href: z.string().startsWith('#'), texte: z.string() }).optional(),
+                }),
+              )
+              .min(1),
           }),
         )
         .min(1),
@@ -366,11 +374,14 @@ function chargerLangue(langue: Langue) {
     /** FAQ : le nom de l'hôtel et les prix viennent des fichiers communs. */
     faq: {
       titre: faq.titre,
-      questions: faq.questions.map((q) => ({
-        ...q,
-        reponse: q.reponse
-          .replace('{hotel}', `${site.lieu.nom} ${stars}`)
-          .replace('{changementNom}', afficherPrix(prix.extras.changementNom, locale)),
+      themes: faq.themes.map((theme) => ({
+        ...theme,
+        questions: theme.questions.map((q) => ({
+          ...q,
+          reponse: q.reponse
+            .replace('{hotel}', `${site.lieu.nom} ${stars}`)
+            .replace('{changementNom}', afficherPrix(prix.extras.changementNom, locale)),
+        })),
       })),
     },
     videos: {
