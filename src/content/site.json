@@ -2,7 +2,6 @@
   "nom": "Wakanda Festival",
   "edition": "2027",
   "organisateur": "Danse Thérapie No Limit",
-  "alliance": "Tokoos Festival Alliance",
   "styles": ["Kizomba"],
 
   "dates": {
@@ -26,10 +25,6 @@
   },
 
   "liens": {
-    "facebook": "[LIEN FACEBOOK À FOURNIR]",
-    "instagram": "[LIEN INSTAGRAM À FOURNIR]",
-    "youtube": "[LIEN YOUTUBE À FOURNIR]",
-    "email": "[EMAIL DE CONTACT À FOURNIR]",
     "googleMaps": "https://www.google.com/maps/search/?api=1&query=Van+der+Valk+Hotel+Paris+CDG+Airport%2C+351+avenue+du+Bois+de+la+Pie%2C+95912+Roissy-Charles-de-Gaulle%2C+France"
   }
 }

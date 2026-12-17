@@ -31,17 +31,10 @@ const urlOrTodo = z
     message: 'doit commencer par https:// ou être une valeur provisoire entre crochets',
   });
 
-const emailOrTodo = z
-  .string()
-  .refine((v) => isTodo(v) || z.email().safeParse(v).success, {
-    message: 'doit être un email valide ou une valeur provisoire entre crochets',
-  });
-
 const schema = z.object({
   nom: z.string(),
   edition: z.string(),
   organisateur: z.string(),
-  alliance: z.string(),
   styles: z.array(z.string()).min(1),
   dates: z.object({
     debut: z.iso.datetime({ offset: true }),
@@ -59,10 +52,6 @@ const schema = z.object({
     visibleSurGoogle: z.boolean(),
   }),
   liens: z.object({
-    facebook: urlOrTodo,
-    instagram: urlOrTodo,
-    youtube: urlOrTodo,
-    email: emailOrTodo,
     /** Lien « Voir sur Google Maps » de la section Lieu (s'ouvre dans un nouvel onglet). */
     googleMaps: urlOrTodo,
   }),
@@ -73,8 +62,15 @@ const schema = z.object({
  */
 export const TODO_BILLETWEB_URL = urlOrTodo.parse('https://www.billetweb.fr/wakanda-festival-2027-6th-edition-all-in-one');
 
-/** Page Linktree du festival (tous nos liens) : hero et contact. Le QR code src/assets/img/qr-linktree.png y mène aussi. */
+/** Page Linktree du festival (tous nos liens) : hero, contact et pied de page. Le QR code src/assets/img/qr-linktree.png y mène aussi. */
 export const LINKTREE_URL = 'https://linktr.ee/wakandafestival';
+
+/** Réseaux sociaux du festival (pied de page). */
+export const INSTAGRAM_URL = 'https://www.instagram.com/thewakandafestival/';
+export const FACEBOOK_URL = 'https://www.facebook.com/TeamWakandaPAge';
+
+/** E-mail du festival : toujours l'afficher avec src/components/Email.astro, qui le protège des robots à spam. */
+export const EMAIL = z.email().parse('wakandafestival.organisers@gmail.com');
 
 const parsed = schema.safeParse(raw);
 if (!parsed.success) {

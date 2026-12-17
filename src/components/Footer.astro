@@ -1,46 +1,39 @@
 ---
 /**
- * Pied de page : mentions + liens vers les réseaux sociaux (src/content/site.json).
- * Les liens encore provisoires sont regroupés dans un seul « Infos à venir ».
+ * Pied de page : mentions + liens vers les réseaux sociaux et e-mail (adresses dans src/lib/site.ts).
  */
-import { site, link } from '../lib/site';
+import { site, INSTAGRAM_URL, FACEBOOK_URL, LINKTREE_URL } from '../lib/site';
 import { contenu } from '../lib/content';
-import Texte from './Texte.astro';
+import Email from './Email.astro';
 
-const { t, deuxPoints } = contenu(Astro.currentLocale);
+const { t } = contenu(Astro.currentLocale);
 
-const socials = [
-  { label: 'Facebook', ...link(site.liens.facebook) },
-  { label: 'Instagram', ...link(site.liens.instagram) },
-  { label: 'YouTube', ...link(site.liens.youtube) },
+const reseaux = [
+  { label: 'Instagram', href: INSTAGRAM_URL },
+  { label: 'Facebook', href: FACEBOOK_URL },
+  { label: 'Linktree', href: LINKTREE_URL },
 ];
-const connus = socials.filter((s) => !s.todo);
-const manquants = socials.filter((s) => s.todo);
-// « Réseaux sociaux : … » s'il les manque tous, sinon « Facebook, YouTube : … »
-const labelManquants = connus.length ? manquants.map((s) => s.label).join(', ') : t.footer.social;
 ---
 
 <footer class="footer">
-  <p class="footer__credits">
-    © {site.edition} {site.nom} · {site.organisateur} ·
-    <span class="footer__alliance">{site.alliance}</span>
-  </p>
+  <div class="footer__credits">
+    <p>{t.footer.organisateur} <strong>{site.organisateur}</strong></p>
+    <p>Copyright © {site.edition} {site.nom}</p>
+  </div>
 
-  <div class="footer__social">
-    {
-      connus.length > 0 && (
-        <ul class="footer__links" aria-label={t.footer.social}>
-          {connus.map((s) => (
-            <li>
-              <a href={s.href} target="_blank" rel="noopener">
-                {s.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      )
-    }
-    {manquants.length > 0 && <p class="footer__soon">{labelManquants}{deuxPoints} <Texte /></p>}
+  <div class="footer__contact">
+    <ul class="footer__links" aria-label={t.footer.social}>
+      {
+        reseaux.map((r) => (
+          <li>
+            <a href={r.href} target="_blank" rel="noopener">
+              {r.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <Email />
   </div>
 </footer>
 
@@ -56,24 +49,19 @@ const labelManquants = connus.length ? manquants.map((s) => s.label).join(', ') 
     font-size: 14px;
     color: var(--c-text-2);
   }
-  .footer__credits {
+  .footer__credits p {
     margin: 0;
+    line-height: 1.7;
   }
-  .footer__alliance {
-    font-family: var(--font-script);
-    font-size: 18px;
+  .footer__credits strong {
     color: var(--c-text);
-    white-space: nowrap;
   }
-  .footer__social,
+  .footer__contact,
   .footer__links {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 6px 18px;
-  }
-  .footer__soon {
-    margin: 0;
   }
   .footer__links {
     margin: 0;

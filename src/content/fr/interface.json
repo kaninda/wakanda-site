@@ -96,6 +96,8 @@
     "qrAlt": "QR code vers"
   },
   "footer": {
-    "social": "Réseaux sociaux"
+    "social": "Réseaux sociaux",
+    "organisateur": "Organisé par",
+    "arobase": "arobase"
   }
 }

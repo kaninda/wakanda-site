@@ -48,11 +48,10 @@ Tout contenu propre à Malte (nom, dates, Paradise Bay, maltadancecongress.com, 
 - [x] 5. Hôtel / lieu / accès (CDG)
 - [x] 6. Pass & tarifs (lien Billetweb) ; T-shirt Wakanda officiel : option payante, non incluse dans le pass, disponible au stand du festival
 - [x] 7. FAQ
-- [ ] 8. Footer (Danse Thérapie No Limit, réseaux)
+- [x] 8. Footer (Danse Thérapie No Limit, réseaux)
 - [ ] 9. SEO, favicon, images OG, nettoyage final, npm audit (4 vulnérabilités modérées), Repasser visibleSurGoogle à true, Horaires des soirées et des cours (à fournir)
 
 ## Traces de Malte par étape
 | Étape | Traces |
 |---|---|
-| 8. Footer / contact | « Malta » dans `contact.ts` |
 | 9. SEO | `og.html` à refaire : il pointe vers `logo-malta.png` et `hero-poster.jpg`, supprimés à l'étape 2 (ne pas lancer `npm run icons` avant), favicon « M », 3 images OG, `package.json`, `package-lock.json`, `README.md` |

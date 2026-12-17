@@ -1,0 +1,30 @@
+---
+/**
+ * E-mail du festival (EMAIL dans src/lib/site.ts), légèrement protégé contre le spam :
+ * la page contient « nom (at) domaine », lisible sans JavaScript mais pas par les robots simples ;
+ * src/scripts/email.ts l'assemble en lien mailto.
+ */
+import { contenu } from '../lib/content';
+import { EMAIL } from '../lib/site';
+
+const { t } = contenu(Astro.currentLocale);
+const [nom, domaine] = EMAIL.split('@');
+---
+
+<span class="email" data-email data-nom={nom} data-domaine={domaine}>{nom} ({t.footer.arobase}) {domaine}</span>
+
+<script>
+  import '../scripts/email';
+</script>
+
+<style>
+  .email {
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  .email :global(a) {
+    display: inline-block;
+    padding: 6px 2px; /* zone cliquable plus confortable au doigt */
+  }
+</style>

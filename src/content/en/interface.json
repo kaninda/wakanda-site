@@ -72,6 +72,8 @@
     "qrAlt": "QR code to"
   },
   "footer": {
-    "social": "Social media"
+    "social": "Social media",
+    "organisateur": "Organised by",
+    "arobase": "at"
   }
 }

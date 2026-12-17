@@ -1,6 +1,6 @@
 ---
 /**
- * Contact : formulaire (Nom, Email, Sujet, Message) + QR code vers Linktree.
+ * Contact : formulaire (Nom, Email, Sujet, Message) + QR code vers Linktree et e-mail du festival.
  * Le site n'a pas de serveur : les messages passent par un service externe
  * (Web3Forms ou Formspree) qui les renvoie par email. Service et clé : src/content/contact.json,
  * textes : src/content/<langue>/contact.json.
@@ -9,6 +9,7 @@
  * Tant que la clé est provisoire, rien n'est envoyé et un message le signale.
  */
 import qr from '../assets/img/qr-linktree.png';
+import Email from './Email.astro';
 import { contenu } from '../lib/content';
 import { site, isTodo, LINKTREE_URL } from '../lib/site';
 
@@ -92,6 +93,7 @@ const subject = `${t.contact.objetEmail} · ${site.nom}`;
       {/* Fichier d'origine servi tel quel : 8 ko, plus léger et plus net qu'une version redimensionnée */}
       <img src={qr.src} alt={`${t.contact.qrAlt} ${linktreeLabel}`} width="180" height="180" loading="lazy" decoding="async" />
       <a href={LINKTREE_URL} target="_blank" rel="noopener">{linktreeLabel}</a>
+      <Email />
     </div>
   </div>
 </section>
@@ -195,7 +197,7 @@ const subject = `${t.contact.objetEmail} · ${site.nom}`;
     width: 180px;
     height: 180px;
     border-radius: 12px;
-    border: 6px solid #fff;
+    border: 6px solid var(--c-qr);
   }
   /* Le QR code doit rester net et lisible : pas de zoom au survol de la carte */
   @media (hover: hover) {

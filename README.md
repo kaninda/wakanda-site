@@ -42,7 +42,7 @@ Cahier des charges : [BRIEF.md](docs/archive-malta/BRIEF.md) · Maquette validé
 
 ```
 src/content/          ← informations communes à toutes les langues (fichiers JSON)
-  site.json           ← nom, dates exactes, hôtel, liens (réseaux, email, Google Maps), « visibleSurGoogle »
+  site.json           ← nom, dates exactes, hôtel, lien Google Maps, « visibleSurGoogle »
   prix.json           ← prix des pass, des chambres et des extras (à recopier depuis Billetweb)
   artistes.json       ← line-up (professeurs et DJs) : noms et photos
   videos.json         ← vidéos : liens YouTube et titres
@@ -176,6 +176,7 @@ Un prix inconnu peut s'écrire `"[PRIX]"` : le site affiche « Infos à venir »
 
   Tant que la clé est `[CLÉ DU FORMULAIRE À FOURNIR]`, rien n'est envoyé : le formulaire affiche « pas encore activé ».
   Après avoir mis la clé, envoyer un message de test depuis le site en ligne et vérifier qu'il arrive (dossier spam compris).
+- **Réseaux, Linktree et e-mail** : constantes de `src/lib/site.ts`. L'e-mail s'affiche avec `src/components/Email.astro` (protégé contre le spam).
 - **QR code** : `src/assets/img/qr-linktree.png`, servi tel quel (fichier d'origine, plus net).
 
 ## Animations

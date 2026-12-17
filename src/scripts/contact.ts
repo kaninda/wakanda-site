@@ -24,7 +24,7 @@ if (form) {
     }
 
     const data = new FormData(form);
-    // Titre de l'email reçu : « Message du site · Malta Dance Congress – <sujet saisi> »
+    // Titre de l'email reçu : « Message du site · Wakanda Festival – <sujet saisi> »
     const subject = `${form.dataset.subject} – ${data.get('sujet') ?? ''}`;
     if (data.has('subject')) data.set('subject', subject);
     if (data.has('_subject')) data.set('_subject', subject);

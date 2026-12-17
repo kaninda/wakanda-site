@@ -72,6 +72,8 @@
     "qrAlt": "Código QR hacia"
   },
   "footer": {
-    "social": "Redes sociales"
+    "social": "Redes sociales",
+    "organisateur": "Organizado por",
+    "arobase": "arroba"
   }
 }

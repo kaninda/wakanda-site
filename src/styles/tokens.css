@@ -17,6 +17,7 @@
   --c-text-2: #d3c7e6;
   --c-text-3: #ddd3ec;
   --c-cream: #f7e3b0;        /* noms des DJs */
+  --c-qr: #ffffff;           /* marge blanche du QR code, nécessaire à sa lecture */
 
   /* Doré : CTA, étoiles, détails */
   --c-gold: #e5b84b;
