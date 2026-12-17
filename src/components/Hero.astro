@@ -5,6 +5,9 @@
  *
  * Le titre h1 est masqué visuellement : ses informations sont déjà écrites sur le flyer.
  *
+ * Une vidéo muette en boucle recouvre le flyer, qui sert de poster. Son adresse est donnée par src/scripts/hero.ts :
+ * si le visiteur a demandé moins d'animations, elle n'est pas téléchargée et le flyer reste seul.
+ *
  * Les éclairs sont des SVG dessinés à la compilation, discrets au repos. src/scripts/hero.ts (GSAP) les allume
  * un par un ; si le visiteur a demandé moins d'animations, ils restent fixes.
  * Le compte à rebours est aussi calculé par src/scripts/hero.ts, à partir de site.json.
@@ -88,6 +91,9 @@ const eclairs = [
         loading="eager"
         fetchpriority="high"
       />
+      <!-- Décorative : le flyer et sa description restent dans la page, en dessous -->
+      <video class="hero__video" data-hero-video data-src="/video/hero.mp4" data-src-mobile="/video/hero-mobile.mp4"
+        autoplay muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video>
     </div>
 
     <p class="hero__styles">{site.styles.join(' - ')}</p>
@@ -209,6 +215,7 @@ const eclairs = [
 
   /* Flyer (format 4:5) : 85 % de la hauteur de l'écran au plus (65 % sur ordinateur, voir plus bas) */
   .hero__flyer {
+    position: relative;
     width: min(100%, 85vh * 0.8);
     width: min(100%, 85svh * 0.8);
     aspect-ratio: 4 / 5;
@@ -221,6 +228,16 @@ const eclairs = [
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+  .hero__video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 20%; /* vidéo 3:4 dans un cadre 4:5 : on rogne surtout le bas, pour garder les dates entières */
+    opacity: 0; /* affichée par hero.ts quand la lecture a commencé */
+    pointer-events: none;
   }
   /* Masqué jusqu'à son apparition (hero.ts), seulement si le JavaScript tourne et que les animations sont permises */
   @media (prefers-reduced-motion: no-preference) {

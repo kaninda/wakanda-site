@@ -2,6 +2,7 @@
  * Accueil (hero) :
  *  - éclairs lumineux : s'allument un par un, au hasard, tant que le hero est à l'écran ;
  *  - apparition du flyer en fondu, dès que l'image est prête ;
+ *  - vidéo muette en boucle, en fondu par-dessus le flyer ;
  *  - compte à rebours jusqu'au début du festival (dates de src/content/site.json),
  *    dont les chiffres défilent de 0 à leur valeur à l'arrivée sur la page ;
  *  - parallaxe : en défilant, le fond descend moins vite que la page et le contenu
@@ -76,6 +77,52 @@ if (flyer) {
     const image = flyer.querySelector('img');
     if (image) image.decode().then(lancer, lancer);
     else lancer();
+  });
+}
+
+// ---------------------------------------------------------------- Vidéo
+const video = document.querySelector<HTMLVideoElement>('[data-hero-video]');
+
+if (hero && video) {
+  // Animations réduites : pas d'adresse, donc rien à télécharger, le flyer reste seul
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+    const DELAI = 3; // secondes pendant lesquelles on voit le flyer avant la vidéo
+    const mobile = window.matchMedia('(max-width: 767px)').matches;
+    let visible = true;
+    let pret = false;
+
+    // Lecture refusée (ex. mode économie d'énergie de l'iPhone) : le flyer reste affiché
+    const lire = () => {
+      if (pret && visible) video.play().catch(() => {});
+    };
+    const afficher = () => void gsap.to(video, { opacity: 1, duration: 0.8, ease: 'power1.inOut' });
+    video.addEventListener('playing', afficher, { once: true });
+
+    const attente = gsap.delayedCall(DELAI, () => {
+      pret = true;
+      video.muted = true;
+      video.src = (mobile ? video.dataset.srcMobile : video.dataset.src) ?? '';
+      lire();
+    });
+
+    // En pause hors de l'écran (économise batterie et processeur)
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible) lire();
+      else video.pause();
+    });
+    observer.observe(hero);
+
+    return () => {
+      observer.disconnect();
+      attente.kill();
+      gsap.killTweensOf(video);
+      video.removeEventListener('playing', afficher);
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+      gsap.set(video, { clearProps: 'opacity' });
+    };
   });
 }
 
