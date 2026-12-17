@@ -9,11 +9,11 @@ import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Hero from '../components/Hero.astro';
+import Presentation from '../components/Presentation.astro';
 import Pass from '../components/Pass.astro';
 import Artistes from '../components/Artistes.astro';
 import Programme from '../components/Programme.astro';
 import Lieu from '../components/Lieu.astro';
-import Videos from '../components/Videos.astro';
 import Contact from '../components/Contact.astro';
 
 export function getStaticPaths() {
@@ -25,13 +25,13 @@ export function getStaticPaths() {
   <Header />
   <main id="contenu">
     <Hero />
-    {/* Presentation.astro : section masquée en attendant le texte Wakanda (étape 2b de CLAUDE.md) */}
+    <Presentation />
     <Pass />
     <Artistes groupe="profs" id="artistes" />
     <Artistes groupe="djs" />
     <Programme />
     <Lieu />
-    <Videos />
+    {/* Videos.astro : section masquée en attendant les vidéos Wakanda (étape 2c de CLAUDE.md) ; remettre aussi « #videos » dans le menu (interface.json, 3 langues) */}
     <Contact />
   </main>
   <Footer />

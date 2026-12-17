@@ -40,7 +40,8 @@ Tout contenu propre à Malte (nom, dates, Paradise Bay, maltadancecongress.com, 
 - [x] 0. Audit des traces Malte + design tokens + config (nom, site URL, métadonnées)
 - [x] 1. Header / navigation / sélecteur de langue
 - [x] 2. Hero (titre, dates, lieu, CTA billetterie)
-- [ ] 2b. Présentation (texte Wakanda à fournir)
+- [x] 2b. Présentation
+- [ ] 2c. Vidéos Wakanda (à fournir)
 - [x] 3. Line-up artistes
 - [ ] 4. Programme
 - [ ] 5. Hôtel / lieu / accès (CDG)
@@ -52,7 +53,6 @@ Tout contenu propre à Malte (nom, dates, Paradise Bay, maltadancecongress.com, 
 ## Traces de Malte par étape
 | Étape | Traces |
 |---|---|
-| 2b. Présentation | Section masquée dans `[...lang].astro`. Paragraphes Malte et cartes Pool/Beach/Boat Party dans `presentation.json` (titre déjà supprimé) |
 | 4. Programme | Pool, Beach et Boat Party |
 | 5. Hôtel | Paradise Bay et Cirkewwa dans `lieu.json`, `hotel-paradise-bay.jpg`, Google Maps, accès (nom, ville et pays déjà corrigés dans `site.json` et `Base.astro`) |
 | 6. Pass | « Bachata et Kizomba » dans `pass.json` (3 langues), prix Malte (107,39 € et 100 €/nuit), pré-party du jeudi, pass du vendredi au lundi |

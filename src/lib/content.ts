@@ -251,9 +251,10 @@ function chargerLangue(langue: Langue) {
     presentation: lire(
       'presentation',
       z.object({
+        titre: z.string(),
         paragraphes: z.array(z.string()).min(1),
-        /** Une carte par soirée ; le premier mot est écrit en doré, le reste en dessous. */
-        soirees: z.array(z.string()).min(1),
+        /** Une carte par temps fort du festival (cours, soirées, dress code). */
+        cartes: z.array(z.object({ titre: z.string(), texte: z.string() })).min(1),
       }),
     ),
     /** Billetterie : un seul Full Pass, prix « à partir de » (src/content/prix.json), chambres vendues à part. */

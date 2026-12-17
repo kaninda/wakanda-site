@@ -20,10 +20,6 @@
         "label": "Lieu"
       },
       {
-        "href": "#videos",
-        "label": "Vidéos"
-      },
-      {
         "href": "#contact",
         "label": "Contact"
       }

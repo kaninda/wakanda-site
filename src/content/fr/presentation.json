@@ -1,7 +1,22 @@
 {
+  "titre": "Bienvenue au Wakanda",
   "paragraphes": [
-    "Du 27 au 31 mai 2027, le Malta Dance Congress réunit la Kizomba et la Bachata au Paradise Bay Resort ★★★★, à Cirkewwa – Mellieha.",
-    "Une formule ALL IN ONE : les cours et les soirées au même endroit, avec une Pool Party, une Beach Party et une Boat Party. Chambres au Paradise Bay à réserver séparément sur Billetweb. [TEXTE DE PRÉSENTATION À COMPLÉTER]"
+    "Pendant quatre jours, le Van der Valk Hotel Paris CDG Airport devient un royaume, et la Kizomba est sa langue.",
+    "Pour sa 6e édition, le Wakanda Festival réunit des danseurs du monde entier autour d'une expérience tout-en-un : ta chambre, tes cours et tes soirées, le tout sous un même toit. Pas de taxi, pas de temps perdu. Juste la danse, du premier cours à la dernière chanson.",
+    "Entre dans le royaume, sors ta plus belle tenue et laisse-toi porter par la musique."
   ],
-  "soirees": ["Pool Party", "Beach Party", "Boat Party"]
+  "cartes": [
+    {
+      "titre": "Cours",
+      "texte": "Apprends avec des couples parmi les plus appréciés de la scène Kizomba."
+    },
+    {
+      "titre": "Soirées",
+      "texte": "11 DJs font vibrer la piste, nuit après nuit."
+    },
+    {
+      "titre": "Dress code",
+      "texte": "Du violet, du doré et une allure royale. Viens dans une tenue digne de la royauté du Wakanda."
+    }
+  ]
 }

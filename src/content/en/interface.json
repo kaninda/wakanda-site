@@ -10,7 +10,6 @@
       { "href": "#artistes", "label": "Artists" },
       { "href": "#programme", "label": "Schedule" },
       { "href": "#lieu", "label": "Venue" },
-      { "href": "#videos", "label": "Videos" },
       { "href": "#contact", "label": "Contact" }
     ],
     "langue": "Choose language"
