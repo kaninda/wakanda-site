@@ -1,0 +1,91 @@
+---
+/**
+ * Présentation : texte d'accroche + une carte par soirée à thème.
+ * Textes dans src/content/<langue>/presentation.json.
+ */
+import { contenu } from '../lib/content';
+import Texte from './Texte.astro';
+
+const { presentation } = contenu(Astro.currentLocale);
+
+// « Pool Party » → « POOL » en doré, « PARTY » en dessous
+const soirees = presentation.soirees.map((nom) => {
+  const [premier, ...reste] = nom.split(' ');
+  return { premier, reste: reste.join(' ') };
+});
+---
+
+<section id="presentation" class="presentation section">
+  <div class="presentation__inner container">
+    <div class="presentation__text reveal">
+      <h2 class="section-title"><span class="gold">{presentation.titre}</span></h2>
+      {presentation.paragraphes.map((p) => <p><Texte valeur={p} /></p>)}
+    </div>
+
+    <ul class="presentation__parties">
+      {
+        soirees.map((s, i) => (
+          <li class="party card reveal" style={`--reveal-delay:${i * 120}ms`}>
+            <span class="party__name gold">{s.premier}</span>
+            {s.reste && <span class="party__suffix">{s.reste}</span>}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .presentation__inner {
+    display: grid;
+    gap: 40px;
+    align-items: center;
+  }
+  @media (min-width: 860px) {
+    .presentation__inner {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .presentation__text .section-title {
+    margin-bottom: 18px;
+    text-align: left;
+  }
+  .presentation__text p {
+    margin: 0 0 14px;
+    font-size: clamp(16px, 4.2vw, 17px);
+    line-height: 1.65;
+    color: var(--c-text-3);
+  }
+  .presentation__text p:last-child {
+    margin-bottom: 0;
+  }
+
+  .presentation__parties {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    text-align: center;
+  }
+  .party {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 22px 8px;
+    border-radius: 16px;
+    background: var(--c-card);
+    border: 1px solid var(--c-border);
+    text-transform: uppercase;
+  }
+  .party__name {
+    font-size: clamp(16px, 4.6vw, 18px);
+    font-weight: 900;
+  }
+  .party__suffix {
+    font-size: 13px;
+    color: var(--c-text-2);
+  }
+</style>

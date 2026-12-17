@@ -1,0 +1,46 @@
+---
+/**
+ * Page unique du site : elle assemble les sections dans l'ordre du brief.
+ * Elle est produite une fois par langue (src/i18n/langues.mjs) : la langue par défaut à la racine (/),
+ * les autres sous /fr/, /es/… Chaque section lit ses textes dans la langue de la page (Astro.currentLocale).
+ */
+import { LANGUES, LANGUE_PAR_DEFAUT } from '../i18n/langues.mjs';
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Hero from '../components/Hero.astro';
+import Marquee from '../components/Marquee.astro';
+import Presentation from '../components/Presentation.astro';
+import Pass from '../components/Pass.astro';
+import Artistes from '../components/Artistes.astro';
+import Programme from '../components/Programme.astro';
+import Lieu from '../components/Lieu.astro';
+import Videos from '../components/Videos.astro';
+import Contact from '../components/Contact.astro';
+
+export function getStaticPaths() {
+  return LANGUES.map((l) => ({ params: { lang: l.code === LANGUE_PAR_DEFAUT ? undefined : l.code } }));
+}
+---
+
+<Base>
+  <Header />
+  <main id="contenu">
+    <Hero />
+    <Marquee />
+    <Presentation />
+    <Pass />
+    <Artistes danse="bachata" id="artistes" />
+    <Artistes danse="kizomba" />
+    <Programme />
+    <Lieu />
+    <Videos />
+    <Contact />
+  </main>
+  <Footer />
+</Base>
+
+<script>
+  import '../scripts/reveal';
+</script>
+

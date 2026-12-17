@@ -1,0 +1,9 @@
+{
+  "titre": "Программа и дресс-код",
+  "sousTitre": "Днём занятия, каждую ночь тематические вечеринки.",
+  "soirees": [
+    { "nom": "Pool Party", "jour": "[JOUR À CONFIRMER]", "dressCode": "[DRESS CODE À COMPLÉTER]", "couleur": "mer" },
+    { "nom": "Beach Party", "jour": "[JOUR À CONFIRMER]", "dressCode": "[DRESS CODE À COMPLÉTER]", "couleur": "or" },
+    { "nom": "Boat Party", "jour": "[JOUR À CONFIRMER]", "dressCode": "[DRESS CODE À COMPLÉTER]", "couleur": "blanc" }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "nom": "Malta Dance Congress",
+  "edition": "2027",
+  "organisateur": "Danse Thérapie No Limit",
+  "alliance": "Tokoos Festival Alliance",
+  "styles": ["Kizomba", "Bachata"],
+  "formule": "All in one",
+
+  "dates": {
+    "debut": "2027-05-27T00:00:00+02:00",
+    "fin": "2027-05-31T23:59:00+02:00"
+  },
+
+  "lieu": {
+    "nom": "Paradise Bay Resort",
+    "etoiles": 4,
+    "ville": "Cirkewwa – Mellieha"
+  },
+
+  "seo": {
+    "visibleSurGoogle": true
+  },
+
+  "liens": {
+    "billetterie": "https://www.billetweb.fr/malta-dance-congress-2027-1st-edition-all-in-one",
+    "linktree": "https://linktr.ee/maltadancecongress",
+    "facebook": "[LIEN FACEBOOK À FOURNIR]",
+    "instagram": "[LIEN INSTAGRAM À FOURNIR]",
+    "youtube": "[LIEN YOUTUBE À FOURNIR]",
+    "email": "[EMAIL DE CONTACT À FOURNIR]",
+    "googleMaps": "https://www.google.com/maps/search/?api=1&query=Paradise+Bay+Resort%2C+Cirkewwa%2C+Malta"
+  }
+}

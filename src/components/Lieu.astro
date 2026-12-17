@@ -1,0 +1,110 @@
+---
+/**
+ * Le lieu : photo de l'hôtel, adresse, accès depuis l'aéroport, hébergement,
+ * et un lien « Voir sur Google Maps » (pas de carte intégrée : plus léger, sans cookies tiers).
+ * Nom, étoiles, ville et lien Google Maps : src/content/site.json ; pays : src/content/<langue>/site.json ;
+ * le reste : src/content/<langue>/lieu.json.
+ */
+import { Image } from 'astro:assets';
+import hotel from '../assets/img/hotel-paradise-bay.jpg';
+import { contenu } from '../lib/content';
+import Texte from './Texte.astro';
+import { site, stars, link } from '../lib/site';
+
+const { t, lieu, site: textes, deuxPoints } = contenu(Astro.currentLocale);
+
+const maps = link(site.liens.googleMaps);
+---
+
+<section id="lieu" class="lieu section">
+  <div class="lieu__inner container">
+    <div class="lieu__photo card reveal">
+      <Image
+        src={hotel}
+        alt={lieu.photoAlt}
+        widths={[400, 600, 800, 1100]}
+        sizes="(min-width: 860px) 520px, 90vw"
+        format="webp"
+      />
+    </div>
+
+    <div class="lieu__text reveal" style="--reveal-delay:120ms">
+      <h2 class="section-title"><span class="gold">{lieu.titre}</span></h2>
+      <p class="lieu__name">{site.lieu.nom}&nbsp;{stars}</p>
+      <p class="lieu__city">{site.lieu.ville}, {textes.pays}</p>
+      <p class="lieu__info">
+        <strong>{t.lieu.acces}{deuxPoints}</strong> <Texte valeur={lieu.acces} />
+      </p>
+      <p class="lieu__info">
+        <strong>{t.lieu.hebergement}{deuxPoints}</strong> <Texte valeur={lieu.hebergement} />
+      </p>
+      {!maps.todo && <a
+        class="btn btn--ghost lieu__maps"
+        href={maps.href}
+        target="_blank"
+        rel="noopener"
+      >
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z" />
+        </svg>
+        {t.lieu.maps}
+        <span class="sr-only"> {t.lieu.newTab}</span>
+      </a>}
+    </div>
+  </div>
+</section>
+
+<style>
+  .lieu__inner {
+    display: grid;
+    gap: 40px;
+    align-items: center;
+  }
+  @media (min-width: 860px) {
+    .lieu__inner {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .lieu__photo {
+    overflow: hidden;
+    border-radius: var(--r-card-lg);
+    aspect-ratio: 4 / 3;
+  }
+  @media (min-width: 860px) {
+    .lieu__photo {
+      aspect-ratio: auto;
+      height: 460px;
+    }
+  }
+  .lieu__photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .lieu__text .section-title {
+    margin-bottom: 16px;
+    text-align: left;
+  }
+  .lieu__name {
+    margin: 0 0 6px;
+    font-size: clamp(19px, 5.4vw, 22px);
+    font-weight: 800;
+  }
+  .lieu__city {
+    margin: 0 0 20px;
+    color: var(--c-text-2);
+  }
+  .lieu__info {
+    margin: 0 0 10px;
+    line-height: 1.65;
+    color: var(--c-text-3);
+  }
+  .lieu__info strong {
+    color: var(--c-text);
+  }
+  .lieu__maps {
+    margin-top: 18px;
+  }
+</style>

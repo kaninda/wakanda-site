@@ -1,0 +1,46 @@
+/*
+ * Charte graphique du Malta Dance Congress (voir BRIEF.md § 4).
+ * Toutes les couleurs du site viennent d'ici : changer une valeur la change partout.
+ */
+:root {
+  /* Fonds */
+  --c-night: #07141c;        /* fond principal */
+  --c-night-2: #0b1d27;      /* fond secondaire (sections alternées) */
+  --c-card: #0e2430;         /* cartes */
+  --c-border: #1f4250;       /* bordure des cartes */
+  --c-border-2: #2a4a58;     /* bordure des champs de formulaire */
+  --c-teal-deep: #164a5c;    /* haut du dégradé des cartes DJ */
+
+  /* Textes */
+  --c-text: #f3efe6;
+  --c-text-2: #c9d3d6;
+  --c-text-3: #d5dde0;
+  --c-cream: #f7e3b0;        /* noms des DJs */
+
+  /* Or */
+  --c-gold: #f5c542;
+  --c-gold-light: #ffe08a;
+  --c-gold-deep: #d9a32a;
+  --gradient-gold-text: linear-gradient(100deg, #c8871a 0%, #f5c542 30%, #fff6c2 45%, #f5c542 60%, #c8871a 100%);
+  --gradient-gold-btn: linear-gradient(180deg, #ffe27a, #e0a325);
+  --c-on-gold: #1a1205;      /* texte posé sur un fond doré */
+
+  /* Mer */
+  --c-sea: #1fb5c9;
+  --c-sea-light: #7fd8e4;
+
+  /* Typographie */
+  --font-main: 'Montserrat', 'Montserrat Fallback', system-ui, sans-serif;
+  --font-script: 'Kaushan Script', cursive;
+
+  /* Mise en page */
+  --gutter: 5%;
+  --w-content: 1100px;
+  --w-wide: 1200px;
+  --header-h: 80px;
+
+  /* Rayons */
+  --r-pill: 999px;
+  --r-card: 20px;
+  --r-card-lg: 22px;
+}

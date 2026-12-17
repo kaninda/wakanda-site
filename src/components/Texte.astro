@@ -1,0 +1,29 @@
+---
+/**
+ * Affiche un texte de src/content/ en remplaçant chaque valeur provisoire (entre crochets, en majuscules)
+ * par « Infos à venir » dans la langue de la page (`aVenir` dans src/content/<langue>/interface.json).
+ * Le crochet reste dans le fichier de contenu : `npm run todo` continue de le lister.
+ *
+ * Sans `valeur`, affiche seulement « Infos à venir » ; avec `bloc`, en un seul message pour toute une section.
+ */
+import { contenu, keepStars } from '../lib/content';
+import { morceaux } from '../lib/site';
+
+interface Props {
+  valeur?: string;
+  bloc?: boolean;
+}
+
+const { valeur, bloc = false } = Astro.props;
+const { t } = contenu(Astro.currentLocale);
+---
+
+{
+  bloc ? (
+    <p class="a-venir a-venir--bloc reveal">{t.aVenir}</p>
+  ) : valeur === undefined ? (
+    <span class="a-venir">{t.aVenir}</span>
+  ) : (
+    morceaux(valeur).map((m) => (m.provisoire ? <span class="a-venir">{t.aVenir}</span> : keepStars(m.texte)))
+  )
+}

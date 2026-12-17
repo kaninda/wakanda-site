@@ -1,0 +1,24 @@
+{
+  "bachata": [
+    { "nom": "Diego & Giada", "affiche": "diego-et-giada.jpg" },
+    { "nom": "DJ Mak", "affiche": "dj-mak.jpg" },
+    { "nom": "DJ Nico", "affiche": "dj-nico.jpg" },
+    { "nom": "Serap & Emilio", "affiche": "serap-et-emilio.jpg" },
+    { "nom": "Tijana", "affiche": "tijana.jpg" },
+    { "nom": "DJ Yoss", "affiche": "dj-yoss.jpg" },
+    { "nom": "Yulia & Jhersy", "affiche": "yulia-et-jhersy.jpg" }
+  ],
+  "kizomba": [
+    { "nom": "Caarl", "affiche": "caarl.jpg" },
+    { "nom": "Dadié", "affiche": "dadie.jpg" },
+    { "nom": "Guy Tawa & Bicky", "affiche": "guy-tawa-et-bicky.jpg" },
+    { "nom": "DJ Ichigo", "affiche": "dj-ichigo.jpg" },
+    { "nom": "Jesus & Anni", "affiche": "jesus-et-anni.jpg" },
+    { "nom": "Kani", "affiche": "kani.jpg" },
+    { "nom": "DJ Le Grand Ti Wosh", "affiche": "dj-le-grand-ti-wosh.jpg" },
+    { "nom": "DJ Neiken", "affiche": "dj-neiken.jpg" },
+    { "nom": "DJ Paraïso", "affiche": "dj-paraiso.jpg" },
+    { "nom": "Paulina", "affiche": "paulina.jpg" },
+    { "nom": "DJ Shark", "affiche": "dj-shark.jpg" }
+  ]
+}

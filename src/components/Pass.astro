@@ -1,0 +1,133 @@
+---
+/**
+ * Billetterie : deux cartes de même hauteur, vendues séparément sur Billetweb.
+ *  - « Full Pass » : prix « à partir de », contenu, pré-party non incluse, prix par paliers ;
+ *  - « Chambre d'hôtel » : prix par nuit, contenu, hors taxe de séjour.
+ * Textes : src/content/<langue>/pass.json ; prix : src/content/prix.json ;
+ * lien Billetweb : « billetterie » et nom de l'hôtel dans src/content/site.json.
+ * Tant que le lien est provisoire, « Infos à venir » remplace les boutons.
+ */
+import { contenu, keepStars } from '../lib/content';
+import Texte from './Texte.astro';
+import { site, stars, link } from '../lib/site';
+
+const { t, billetterie } = contenu(Astro.currentLocale);
+const { chambre } = billetterie;
+const url = link(site.liens.billetterie);
+
+const cartes = [
+  { ...billetterie, sousTitre: undefined, exclu: billetterie.preParty, note: billetterie.prix, bouton: t.cta.book },
+  { ...chambre, sousTitre: `${site.lieu.nom} ${stars}`, exclu: chambre.horsTaxe, note: undefined, bouton: t.cta.room },
+];
+---
+
+<section id="pass" class="pass section section--alt">
+  <div class="container">
+    <h2 class="section-title reveal"><span class="gold">{billetterie.titre}</span></h2>
+    <p class="section-subtitle reveal">{billetterie.sousTitre}</p>
+
+    <div class="pass__grid">
+      {
+        cartes.map((c, i) => (
+          <article class="pass-card card reveal" style={`--reveal-delay:${i * 120}ms`}>
+            <h3 class="pass-card__name gold">{c.nom}</h3>
+            {c.sousTitre && <p class="pass-card__sub">{keepStars(c.sousTitre)}</p>}
+            <p class="pass-card__from"><Texte valeur={c.aPartirDe} /></p>
+            <ul class="pass-card__list">
+              {c.contenu.map((ligne) => (
+                <li><Texte valeur={ligne} /></li>
+              ))}
+            </ul>
+            <p class="pass-card__excl"><Texte valeur={c.exclu} /></p>
+            {c.note && <p class="pass-card__note"><Texte valeur={c.note} /></p>}
+            {url.todo ? (
+              <p class="pass-card__note"><Texte /></p>
+            ) : (
+              <a class="btn pulse pass-card__btn" href={url.href} target="_blank" rel="noopener">
+                {c.bouton}
+              </a>
+            )}
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Côte à côte sur ordinateur, l'une sous l'autre sur mobile ; toujours la même hauteur (lignes égales). */
+  .pass__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: 1fr;
+    gap: 24px;
+    max-width: 520px;
+    margin-inline: auto;
+  }
+  @media (min-width: 860px) {
+    .pass__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      max-width: 1000px;
+    }
+  }
+
+  .pass-card {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: clamp(24px, 7vw, 36px);
+    border-radius: var(--r-card-lg);
+    background: var(--c-night);
+    border: 2px solid var(--c-gold-deep);
+  }
+
+  .pass-card__name {
+    margin: 0;
+    font-size: clamp(30px, 9vw, 38px);
+    font-weight: 900;
+    line-height: 1.1;
+    text-align: center;
+  }
+  .pass-card__sub {
+    margin: -8px 0 0;
+    text-align: center;
+    color: var(--c-text-2);
+  }
+  .pass-card__from {
+    margin: -8px 0 0;
+    font-size: 20px;
+    font-weight: 800;
+    text-align: center;
+  }
+  .pass-card__excl {
+    margin: 0;
+    font-size: 14px;
+    font-style: italic;
+    color: var(--c-text-3);
+  }
+  .pass-card__list {
+    margin: 0;
+    padding-left: 20px;
+    line-height: 1.7;
+    color: var(--c-text-3);
+  }
+  .pass-card__list li + li {
+    margin-top: 6px;
+  }
+  .pass-card__list li::marker {
+    color: var(--c-gold);
+  }
+  .pass-card__note {
+    margin: 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--c-border-2);
+    font-weight: 600;
+    text-align: center;
+    color: var(--c-text);
+  }
+  .pass-card__btn {
+    align-self: center;
+    margin-top: auto;
+    font-size: 15px;
+  }
+</style>

@@ -1,0 +1,81 @@
+{
+  "skipLink": "Zum Inhalt springen",
+  "aVenir": "Infos folgen in Kürze",
+  "nav": {
+    "label": "Hauptmenü",
+    "home": "Malta Dance Congress – Startseite",
+    "open": "Menü öffnen",
+    "close": "Menü schließen",
+    "items": [
+      { "href": "#artistes", "label": "Künstler" },
+      { "href": "#programme", "label": "Programm" },
+      { "href": "#lieu", "label": "Ort" },
+      { "href": "#videos", "label": "Videos" },
+      { "href": "#contact", "label": "Kontakt" }
+    ],
+    "langue": "Sprache wählen"
+  },
+  "cta": {
+    "book": "Pass buchen",
+    "bookShort": "Buchen",
+    "room": "Zimmer buchen"
+  },
+  "etoiles": "Sterne",
+  "hero": {
+    "book": "Sichere dir deinen Platz",
+    "links": "Alle unsere Links",
+    "countdown": {
+      "label": "Countdown bis zum Festival",
+      "units": [
+        { "one": "Tag", "other": "Tage" },
+        { "one": "Stunde", "other": "Stunden" },
+        { "one": "Minute", "other": "Minuten" },
+        { "one": "Sekunde", "other": "Sekunden" }
+      ],
+      "live": "Das Festival hat begonnen: Lasst uns tanzen!"
+    }
+  },
+  "marquee": {
+    "label": "Auf einen Blick"
+  },
+  "artistes": {
+    "carrousel": "Karussell",
+    "precedent": "Vorheriger Künstler",
+    "suivant": "Nächster Künstler",
+    "pause": "Pause",
+    "lecture": "Abspielen",
+    "affiche": "Plakat: {nom}",
+    "agrandir": "Plakat vergrößern: {nom}",
+    "centrer": "Plakat anzeigen: {nom}",
+    "point": "Plakat {n} von {total}: {nom}",
+    "fermer": "Schließen"
+  },
+  "programme": {
+    "dressCode": "Dresscode"
+  },
+  "lieu": {
+    "acces": "Anreise",
+    "hebergement": "Unterkunft",
+    "maps": "Auf Google Maps ansehen",
+    "newTab": "(öffnet in einem neuen Tab)"
+  },
+  "videos": {
+    "play": "Video abspielen"
+  },
+  "contact": {
+    "nom": "Name",
+    "email": "E-Mail",
+    "sujet": "Betreff",
+    "message": "Nachricht",
+    "envoyer": "Nachricht senden",
+    "envoi": "Wird gesendet…",
+    "succes": "Danke! Deine Nachricht wurde gesendet, wir melden uns so schnell wie möglich.",
+    "erreur": "Deine Nachricht konnte nicht gesendet werden. Versuche es gleich noch einmal oder kontaktiere uns über unsere Links.",
+    "pasPret": "Das Formular ist noch nicht aktiv: Kontaktiere uns in der Zwischenzeit über unsere Links.",
+    "objetEmail": "Nachricht von der Website (DE)",
+    "qrAlt": "QR-Code zu"
+  },
+  "footer": {
+    "social": "Soziale Netzwerke"
+  }
+}

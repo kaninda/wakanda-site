@@ -1,0 +1,118 @@
+---
+/**
+ * Squelette HTML commun : <head> (SEO, aperçu des liens, favicon), polices, styles globaux.
+ * Les textes viennent de src/content/site.json et src/content/<langue>/site.json.
+ * Chaque langue a son adresse, sa balise « canonique », son aperçu de lien (Open Graph) et des balises
+ * hreflang qui signalent à Google les versions dans les autres langues.
+ */
+// Graisses du titre du hero, téléchargées en priorité (préchargement dans le <head>)
+import montserrat800 from '@fontsource/montserrat/files/montserrat-latin-800-normal.woff2?url';
+import montserrat900 from '@fontsource/montserrat/files/montserrat-latin-900-normal.woff2?url';
+import cyrillic800 from '@fontsource/montserrat/files/montserrat-cyrillic-800-normal.woff2?url';
+import cyrillic900 from '@fontsource/montserrat/files/montserrat-cyrillic-900-normal.woff2?url';
+
+import '../styles/fonts.css';
+import '../styles/tokens.css';
+import '../styles/global.css';
+import '../styles/animations.css';
+
+import { getAbsoluteLocaleUrl } from 'astro:i18n';
+import { site, link } from '../lib/site';
+import { contenu, LANGUES, LANGUE_PAR_DEFAUT } from '../lib/content';
+
+const { t, langue, site: textes } = contenu(Astro.currentLocale);
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = textes.seo.titre, description = textes.seo.description } = Astro.props;
+
+// Le russe et l'ukrainien ont aussi besoin des fichiers cyrilliques dès le premier affichage
+const policesPrioritaires = [montserrat800, montserrat900, ...(langue.alphabet === 'cyrillic' ? [cyrillic800, cyrillic900] : [])];
+
+// Adresse de cette page dans chaque langue (ex. https://maltadancecongress.com/ et …/fr/)
+const urlDe = (code: string) => getAbsoluteLocaleUrl(code, '');
+const canonical = urlDe(langue.code);
+const autresLangues = LANGUES.filter((l) => l.code !== langue.code);
+// Image d'aperçu propre à chaque langue (dates et pays traduits), générée par `npm run icons`
+const ogImage = new URL(`/og-image-${langue.code}.jpg`, Astro.site);
+const ogAlt = `${site.nom} ${site.edition} · ${textes.dates} · ${site.lieu.nom}, ${textes.pays}`;
+
+// Données structurées « Événement » : aident Google à afficher dates et lieu dans les résultats
+const billetterie = link(site.liens.billetterie);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'DanceEvent',
+  name: `${site.nom} ${site.edition}`,
+  description,
+  inLanguage: langue.code,
+  startDate: site.dates.debut,
+  endDate: site.dates.fin,
+  eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  image: [ogImage.href],
+  url: canonical,
+  location: {
+    '@type': 'Place',
+    name: site.lieu.nom,
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: site.lieu.ville,
+      addressCountry: 'MT',
+    },
+  },
+  organizer: { '@type': 'Organization', name: site.organisateur },
+  ...(billetterie.todo ? {} : { offers: { '@type': 'Offer', url: billetterie.href, availability: 'https://schema.org/InStock' } }),
+};
+---
+
+<!doctype html>
+<html lang={langue.code}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Signale que le JavaScript est actif (le menu mobile n'est replié qu'à cette condition) -->
+    <script is:inline>document.documentElement.classList.add('js');</script>
+
+    {policesPrioritaires.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <!-- Versions dans les autres langues ; x-default : version proposée aux autres visiteurs -->
+    {LANGUES.map((l) => <link rel="alternate" hreflang={l.code} href={urlDe(l.code)} />)}
+    <link rel="alternate" hreflang="x-default" href={urlDe(LANGUE_PAR_DEFAUT)} />
+    <!-- Avant le lancement : demande à Google de ne pas afficher le site ("visibleSurGoogle" dans site.json) -->
+    {!site.seo.visibleSurGoogle && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#07141c" />
+    <meta name="color-scheme" content="dark" />
+
+    <!-- Icônes -->
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Aperçu du lien (WhatsApp, Instagram, Facebook…) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={langue.ogLocale} />
+    {autresLangues.map((l) => <meta property="og:locale:alternate" content={l.ogLocale} />)}
+    <meta property="og:site_name" content={site.nom} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenu">{t.skipLink}</a>
+    <slot />
+  </body>
+</html>

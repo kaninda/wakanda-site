@@ -1,0 +1,9 @@
+{
+  "titre": "Program i dress code",
+  "sousTitre": "W dzień zajęcia, co noc imprezy tematyczne.",
+  "soirees": [
+    { "nom": "Pool Party", "jour": "[JOUR À CONFIRMER]", "dressCode": "[DRESS CODE À COMPLÉTER]", "couleur": "mer" },
+    { "nom": "Beach Party", "jour": "[JOUR À CONFIRMER]", "dressCode": "[DRESS CODE À COMPLÉTER]", "couleur": "or" },
+    { "nom": "Boat Party", "jour": "[JOUR À CONFIRMER]", "dressCode": "[DRESS CODE À COMPLÉTER]", "couleur": "blanc" }
+  ]
+}

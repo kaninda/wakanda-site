@@ -1,0 +1,81 @@
+{
+  "skipLink": "Ir al contenido",
+  "aVenir": "Próximamente",
+  "nav": {
+    "label": "Menú principal",
+    "home": "Malta Dance Congress – inicio",
+    "open": "Abrir el menú",
+    "close": "Cerrar el menú",
+    "items": [
+      { "href": "#artistes", "label": "Artistas" },
+      { "href": "#programme", "label": "Programa" },
+      { "href": "#lieu", "label": "Lugar" },
+      { "href": "#videos", "label": "Vídeos" },
+      { "href": "#contact", "label": "Contacto" }
+    ],
+    "langue": "Elegir idioma"
+  },
+  "cta": {
+    "book": "Reservar mi pase",
+    "bookShort": "Reservar",
+    "room": "Reservar mi habitación"
+  },
+  "etoiles": "estrellas",
+  "hero": {
+    "book": "¡Reserva tu plaza!",
+    "links": "Todos nuestros enlaces",
+    "countdown": {
+      "label": "Cuenta atrás para el festival",
+      "units": [
+        { "one": "día", "other": "días" },
+        { "one": "hora", "other": "horas" },
+        { "one": "minuto", "other": "minutos" },
+        { "one": "segundo", "other": "segundos" }
+      ],
+      "live": "¡El festival ha empezado: a bailar!"
+    }
+  },
+  "marquee": {
+    "label": "En resumen"
+  },
+  "artistes": {
+    "carrousel": "carrusel",
+    "precedent": "Artista anterior",
+    "suivant": "Artista siguiente",
+    "pause": "Pausa",
+    "lecture": "Reproducir",
+    "affiche": "Cartel: {nom}",
+    "agrandir": "Ampliar el cartel: {nom}",
+    "centrer": "Mostrar el cartel: {nom}",
+    "point": "Cartel {n} de {total}: {nom}",
+    "fermer": "Cerrar"
+  },
+  "programme": {
+    "dressCode": "Dress code"
+  },
+  "lieu": {
+    "acces": "Cómo llegar",
+    "hebergement": "Alojamiento",
+    "maps": "Ver en Google Maps",
+    "newTab": "(se abre en una pestaña nueva)"
+  },
+  "videos": {
+    "play": "Ver el vídeo"
+  },
+  "contact": {
+    "nom": "Nombre",
+    "email": "Email",
+    "sujet": "Asunto",
+    "message": "Mensaje",
+    "envoyer": "Enviar un mensaje",
+    "envoi": "Enviando…",
+    "succes": "¡Gracias! Tu mensaje ha llegado, te responderemos muy pronto.",
+    "erreur": "No se ha podido enviar el mensaje. Inténtalo de nuevo en un momento o escríbenos a través de nuestros enlaces.",
+    "pasPret": "El formulario todavía no está activo: mientras tanto, escríbenos a través de nuestros enlaces.",
+    "objetEmail": "Mensaje de la web (ES)",
+    "qrAlt": "Código QR hacia"
+  },
+  "footer": {
+    "social": "Redes sociales"
+  }
+}

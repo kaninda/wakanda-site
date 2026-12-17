@@ -1,0 +1,81 @@
+{
+  "skipLink": "Ir para o conteúdo",
+  "aVenir": "Informações em breve",
+  "nav": {
+    "label": "Menu principal",
+    "home": "Malta Dance Congress – início",
+    "open": "Abrir o menu",
+    "close": "Fechar o menu",
+    "items": [
+      { "href": "#artistes", "label": "Artistas" },
+      { "href": "#programme", "label": "Programa" },
+      { "href": "#lieu", "label": "Local" },
+      { "href": "#videos", "label": "Vídeos" },
+      { "href": "#contact", "label": "Contacto" }
+    ],
+    "langue": "Escolher o idioma"
+  },
+  "cta": {
+    "book": "Reservar o meu passe",
+    "bookShort": "Reservar",
+    "room": "Reservar o meu quarto"
+  },
+  "etoiles": "estrelas",
+  "hero": {
+    "book": "Reserva o teu lugar",
+    "links": "Todos os nossos links",
+    "countdown": {
+      "label": "Contagem decrescente para o festival",
+      "units": [
+        { "one": "dia", "other": "dias" },
+        { "one": "hora", "other": "horas" },
+        { "one": "minuto", "other": "minutos" },
+        { "one": "segundo", "other": "segundos" }
+      ],
+      "live": "O festival já começou: vamos dançar!"
+    }
+  },
+  "marquee": {
+    "label": "Em resumo"
+  },
+  "artistes": {
+    "carrousel": "carrossel",
+    "precedent": "Artista anterior",
+    "suivant": "Artista seguinte",
+    "pause": "Pausa",
+    "lecture": "Reproduzir",
+    "affiche": "Cartaz: {nom}",
+    "agrandir": "Ampliar o cartaz: {nom}",
+    "centrer": "Mostrar o cartaz: {nom}",
+    "point": "Cartaz {n} de {total}: {nom}",
+    "fermer": "Fechar"
+  },
+  "programme": {
+    "dressCode": "Dress code"
+  },
+  "lieu": {
+    "acces": "Como chegar",
+    "hebergement": "Alojamento",
+    "maps": "Ver no Google Maps",
+    "newTab": "(abre num novo separador)"
+  },
+  "videos": {
+    "play": "Ver o vídeo"
+  },
+  "contact": {
+    "nom": "Nome",
+    "email": "Email",
+    "sujet": "Assunto",
+    "message": "Mensagem",
+    "envoyer": "Enviar uma mensagem",
+    "envoi": "A enviar…",
+    "succes": "Obrigado! A tua mensagem foi enviada, vamos responder o mais depressa possível.",
+    "erreur": "Não foi possível enviar a mensagem. Tenta novamente daqui a pouco ou contacta-nos através dos nossos links.",
+    "pasPret": "O formulário ainda não está ativo: entretanto, contacta-nos através dos nossos links.",
+    "objetEmail": "Mensagem do site (PT)",
+    "qrAlt": "Código QR para"
+  },
+  "footer": {
+    "social": "Redes sociais"
+  }
+}

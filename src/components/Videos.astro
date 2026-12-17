@@ -1,0 +1,115 @@
+---
+/**
+ * Vidéos : une carte YouTube par vidéo, liens et titres dans src/content/videos.json
+ * (titre et sous-titre de la section : src/content/<langue>/videos.json).
+ * Chargement différé : la page n'affiche qu'une image et un bouton « lecture » ;
+ * le lecteur YouTube (lourd) n'est chargé qu'au clic, via lite-youtube-embed,
+ * sur le domaine youtube-nocookie.com.
+ * Vidéo dont le lien est provisoire : « Infos à venir » dans sa carte ;
+ * si tous les liens le sont, un seul « Infos à venir » pour toute la section.
+ */
+import 'lite-youtube-embed/src/lite-yt-embed.css';
+import { contenu } from '../lib/content';
+import { site, isTodo } from '../lib/site';
+import Texte from './Texte.astro';
+
+const { t, videos, deuxPoints } = contenu(Astro.currentLocale);
+
+/** Vidéo en ligne dont le titre n'est pas encore connu : nom du festival. */
+const titre = (t: string) => (isTodo(t) ? site.nom : t);
+---
+
+<section id="videos" class="videos section section--alt">
+  <div class="container">
+    <h2 class="section-title reveal"><span class="gold">{videos.titre}</span></h2>
+    <p class="section-subtitle reveal">{videos.sousTitre}</p>
+
+    {
+      videos.videos.some((v) => v.id) ? (
+        <ul class="videos__grid">
+          {videos.videos.map((v, i) => (
+            <li class="video card reveal" style={`--reveal-delay:${i * 120}ms`}>
+              {v.id ? (
+                <lite-youtube videoid={v.id} title={titre(v.titre)} params="rel=0">
+                  {/* Sans JavaScript, le bouton reste un simple lien vers la vidéo sur YouTube */}
+                  <a class="lyt-playbtn" href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noopener" title={`${t.videos.play}${deuxPoints} ${titre(v.titre)}`}>
+                    <span class="lyt-visually-hidden">{t.videos.play}{deuxPoints} {titre(v.titre)}</span>
+                  </a>
+                </lite-youtube>
+              ) : (
+                <div class="video__soon">
+                  <Texte />
+                </div>
+              )}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <Texte bloc />
+      )
+    }
+  </div>
+</section>
+
+<script>
+  // Le composant <lite-youtube> n'est activé qu'à l'approche de la section :
+  // l'image d'aperçu n'est téléchargée que si le visiteur descend jusqu'aux vidéos
+  // (et, sur iPhone, le lecteur que la bibliothèque prépare à l'avance aussi).
+  const section = document.getElementById('videos');
+  const load = () => import('lite-youtube-embed');
+
+  if (section?.querySelector('lite-youtube')) {
+    if (!('IntersectionObserver' in window)) {
+      load();
+    } else {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            observer.disconnect();
+            load();
+          }
+        },
+        { rootMargin: '600px 0px' },
+      );
+      observer.observe(section);
+    }
+  }
+</script>
+
+<style>
+  .videos__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .video {
+    overflow: hidden;
+    border-radius: 18px;
+    background: var(--c-card);
+    border: 1px solid var(--c-border);
+  }
+
+  .video lite-youtube {
+    max-width: none;
+    background-color: var(--c-card);
+  }
+  /* Titre de la vidéo affiché sur l'aperçu, dans la police du site */
+  .video lite-youtube::before {
+    font-family: var(--font-main);
+    font-size: 15px;
+    font-weight: 600;
+    padding: 16px 18px;
+  }
+  .video__soon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 16 / 9;
+    padding: 16px;
+    text-align: center;
+  }
+</style>

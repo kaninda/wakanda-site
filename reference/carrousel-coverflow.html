@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carrousels artistes – démo</title>
+<meta name="claude:search" content="Page de démonstration qui compare quatre façons d'afficher des affiches d'artistes de festival de danse : coverflow 3D, bandeau infini, slider classique et grille animée. Chaque style est animé et cliquable, sur un fond nuit doré. Sert à choisir le carrousel d'un site de festival.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#07141c;--bg2:#0b1d27;--card:#0e2430;--line:#1f4250;--ink:#f3efe6;--mute:#c9d3d6;--gold:#f5c542;--gold2:#e0a325}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+h1,h2{line-height:1.08;margin:0}
+.gold{background:linear-gradient(100deg,#c8871a,#f5c542 30%,#fff6c2 45%,#f5c542 60%,#c8871a);-webkit-background-clip:text;background-clip:text;color:transparent}
+button{font:inherit;cursor:pointer}
+.btn{min-height:44px;min-width:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(245,197,66,.6);background:rgba(8,10,12,.85);color:var(--ink);font-weight:700}
+.btn:hover,.btn:focus-visible{border-color:var(--gold);color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:48px 16px 28px;text-align:center;background:radial-gradient(ellipse at top,#164a5c 0%,var(--bg) 70%)}
+header h1{font-size:clamp(30px,5vw,48px);font-weight:900}
+header p{max-width:640px;margin:14px auto 0;color:var(--mute)}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:22px}
+nav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;padding:10px 16px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+nav a:hover{border-color:var(--gold);color:var(--gold)}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+</style>
+<header>
+<h1><span class="gold">Quel carrousel pour tes artistes ?</span></h1>
+<p>Quatre styles, avec tes vraies affiches. Teste chacun sur ordinateur et sur téléphone : survole, glisse, clique sur une affiche pour l'agrandir.</p>
+<nav><a href="#coverflow">1 · Coverflow 3D</a><a href="#bandeau">2 · Bandeau infini</a><a href="#slider">3 · Slider classique</a><a href="#grille">4 · Grille animée</a></nav>
+<p class="note">Démo : seulement 2 affiches (Tijana, DJ Ichigo), répétées pour remplir.</p>
+</header>
+
+<style>
+section{padding:56px 16px;border-top:1px solid var(--line)}
+section:nth-of-type(even){background:var(--bg2)}
+.head{max-width:1240px;margin:0 auto 26px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+.head h2{font-size:clamp(26px,4vw,38px);font-weight:900}
+.head p{margin:6px 0 0;color:var(--mute);max-width:560px}
+.pros{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pros span{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.pros .ok{border-color:#2f7a52;color:#9fe3bb}.pros .ko{border-color:#7a4a2f;color:#f0c09a}
+.ctrl{display:flex;gap:8px}
+.poster{display:block;width:100%;height:auto;border-radius:14px;border:1px solid rgba(245,197,66,.35);box-shadow:0 14px 30px rgba(0,0,0,.5)}
+.name{margin-top:10px;text-align:center;font-weight:800;letter-spacing:.5px;color:#f7e3b0}
+</style>
+
+<style>
+.cf{position:relative;height:clamp(380px,62vw,560px);perspective:1400px;max-width:1240px;margin:0 auto;touch-action:pan-y;user-select:none}
+.cf .it{position:absolute;left:50%;top:0;width:clamp(200px,34vw,330px);transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .7s,filter .7s;transform-style:preserve-3d}
+.cf .it button{all:unset;cursor:pointer;display:block}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:10px}
+.dots button{width:12px;height:12px;min-width:0;padding:0;border-radius:50%;border:1px solid var(--gold);background:transparent}
+.dots button[aria-current=true]{background:var(--gold)}
+</style>
+<section id="coverflow">
+<div class="head"><div><h2>1 · <span class="gold">Coverflow 3D</span></h2><p>L'affiche du centre en grand, les autres inclinées autour. Défilement automatique.</p>
+<div class="pros"><span class="ok">Le plus spectaculaire</span><span class="ok">Met chaque artiste en valeur</span><span class="ko">Une seule affiche lisible à la fois</span></div></div>
+<div class="ctrl"><button class="btn" id="cfPrev" aria-label="Précédent">❮</button><button class="btn" id="cfPause">⏸ Pause</button><button class="btn" id="cfNext" aria-label="Suivant">❯</button></div></div>
+<div class="cf" id="cf" aria-roledescription="carrousel"></div>
+<div class="dots" id="cfDots"></div>
+</section>
+
+<style>
+.mq{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.mqt{display:flex;gap:18px;width:max-content;animation:mq 45s linear infinite}
+.mq:hover .mqt,.mq:focus-within .mqt,.mq.paused .mqt{animation-play-state:paused}
+.mqt .it{width:clamp(170px,22vw,240px);transition:transform .35s}
+.mqt .it:hover{transform:translateY(-8px) scale(1.03)}
+.mqt button{all:unset;cursor:pointer;display:block}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<section id="bandeau">
+<div class="head"><div><h2>2 · <span class="gold">Bandeau infini</span></h2><p>Les affiches défilent en continu, comme le bandeau doré du site. Pause au survol.</p>
+<div class="pros"><span class="ok">Très « festival »</span><span class="ok">Montre beaucoup d'artistes</span><span class="ko">On ne choisit pas qui on voit</span></div></div>
+<div class="ctrl"><button class="btn" id="mqPause">⏸ Pause</button></div></div>
+<div class="mq" id="mq"><div class="mqt" id="mqt"></div></div>
+</section>
+
+<style>
+.sl{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;max-width:1240px;margin:0 auto;padding-bottom:12px;scrollbar-width:thin}
+.sl .it{flex:0 0 clamp(200px,calc((100% - 54px)/4),300px);scroll-snap-align:start}
+.sl button{all:unset;cursor:pointer;display:block}
+.sl .it:hover .poster{border-color:var(--gold)}
+</style>
+<section id="slider">
+<div class="head"><div><h2>3 · <span class="gold">Slider classique</span></h2><p>Le style de Paris Kizomba Congress : 3 à 4 affiches visibles, flèches, défilement automatique.</p>
+<div class="pros"><span class="ok">Familier, facile</span><span class="ok">Plusieurs artistes visibles</span><span class="ko">Le plus banal</span></div></div>
+<div class="ctrl"><button class="btn" id="slPrev" aria-label="Précédent">❮</button><button class="btn" id="slPause">⏸ Pause</button><button class="btn" id="slNext" aria-label="Suivant">❯</button></div></div>
+<div class="sl" id="sl" tabindex="0" aria-label="Slider des artistes"></div>
+</section>
+
+<style>
+.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(170px,42vw),1fr));gap:18px;max-width:1240px;margin:0 auto}
+.gr .it{opacity:0;transform:translateY(40px) scale(.96);transition:opacity .6s,transform .6s}
+.gr .it.in{opacity:1;transform:none}
+.gr button{all:unset;cursor:pointer;display:block;transition:transform .35s}
+.gr button:hover{transform:translateY(-8px)}
+.gr button:hover .poster{border-color:var(--gold);box-shadow:0 18px 36px rgba(0,0,0,.55),0 0 26px rgba(245,197,66,.35)}
+@media (prefers-reduced-motion:reduce){.gr .it{opacity:1;transform:none}}
+</style>
+<section id="grille">
+<div class="head"><div><h2>4 · <span class="gold">Grille animée</span></h2><p>Pas de carrousel : toutes les affiches visibles d'un coup, qui apparaissent en cascade quand on arrive dessus.</p>
+<div class="pros"><span class="ok">Le plus lisible</span><span class="ok">Tout le line-up d'un coup d'œil</span><span class="ko">Long sur mobile si beaucoup d'artistes</span></div></div>
+<div class="ctrl"><button class="btn" id="grReplay">↻ Rejouer</button></div></div>
+<div class="gr" id="gr"></div>
+</section>
+
+<style>
+dialog{border:0;padding:0;background:transparent;max-width:min(92vw,560px)}
+dialog::backdrop{background:rgba(3,8,12,.88)}
+dialog img{display:block;width:100%;height:auto;max-height:86vh;object-fit:contain;border-radius:14px}
+dialog .x{position:absolute;top:8px;right:8px}
+footer{padding:28px 16px;text-align:center;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+</style>
+<dialog id="lb"><button class="btn x" id="lbX" aria-label="Fermer">✕</button><img id="lbImg" alt=""></dialog>
+<footer>Choisis ton préféré, puis dis-le dans la conversation : Claude Code l'appliquera aux sections Bachata et Kizomba.</footer>
+
+<script>
+{
+const A=[{n:'Tijana',s:'img/tijana.jpg'},{n:'DJ Ichigo',s:'img/ichigo.jpg'}];
+const items=Array.from({length:8},(_,i)=>A[i%2]);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const card=(x,i)=>`<div class="it"><button data-i="${i}" aria-label="Agrandir l'affiche de ${x.n}"><img class="poster" src="${x.s}" alt="Affiche de ${x.n}" loading="lazy"></button><div class="name">${x.n}</div></div>`;
+
+const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg');
+const open=i=>{const x=items[i];lbImg.src=x.s;lbImg.alt='Affiche de '+x.n;try{lb.showModal()}catch(e){lb.setAttribute('open','')}};
+document.getElementById('lbX').onclick=()=>lb.close();
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+
+// 1. Coverflow
+const cf=document.getElementById('cf'),dots=document.getElementById('cfDots');
+cf.innerHTML=items.map(card).join('');
+dots.innerHTML=items.map((x,i)=>`<button aria-label="Affiche ${i+1}"></button>`).join('');
+const cfIt=[...cf.children];let cur=0,cfPaused=reduce;
+const draw=()=>{const N=items.length;cfIt.forEach((el,i)=>{let d=i-cur;if(d>N/2)d-=N;if(d<-N/2)d+=N;const a=Math.abs(d);
+el.style.transform=`translateX(calc(-50% + ${d*58}%)) translateZ(${-a*140}px) rotateY(${Math.max(-50,Math.min(50,-d*38))}deg)`;
+el.style.zIndex=10-a;el.style.opacity=a>3?0:1;el.style.filter=a?`brightness(${1-a*.18})`:'none';el.style.pointerEvents=a>3?'none':'auto'});
+[...dots.children].forEach((b,i)=>b.setAttribute('aria-current',i===cur))};
+const go=n=>{cur=(n+items.length)%items.length;draw()};
+cf.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;i===cur?open(i):go(i)});
+[...dots.children].forEach((b,i)=>b.onclick=()=>go(i));
+document.getElementById('cfPrev').onclick=()=>go(cur-1);
+document.getElementById('cfNext').onclick=()=>go(cur+1);
+const cfP=document.getElementById('cfPause');
+const setCf=p=>{cfPaused=p;cfP.textContent=p?'▶ Lecture':'⏸ Pause'};setCf(cfPaused);
+cfP.onclick=()=>setCf(!cfPaused);
+let x0=null;cf.addEventListener('pointerdown',e=>x0=e.clientX);
+cf.addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>40)go(cur+(dx<0?1:-1))});
+cf.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(cur-1);if(e.key==='ArrowRight')go(cur+1)});
+setInterval(()=>{if(!cfPaused&&!document.hidden)go(cur+1)},3200);
+draw();
+
+// 2. Bandeau
+const mq=document.getElementById('mq'),mqt=document.getElementById('mqt');
+mqt.innerHTML=[...items,...items].map((x,i)=>card(x,i%items.length)).join('');
+mqt.addEventListener('click',e=>{const b=e.target.closest('button');if(b)open(+b.dataset.i)});
+const mqP=document.getElementById('mqPause');
+mqP.onclick=()=>{const p=mq.classList.toggle('paused');mqP.textContent=p?'▶ Lecture':'⏸ Pause'};
+
+// 3. Slider
+const sl=document.getElementById('sl');
+sl.innerHTML=items.map(card).join('');
+sl.addEventListener('click',e=>{const b=e.target.closest('button');if(b)open(+b.dataset.i)});
+const step=()=>sl.children[0].getBoundingClientRect().width+18;
+const slGo=dir=>{const end=sl.scrollLeft+sl.clientWidth>=sl.scrollWidth-4;if(dir>0&&end)sl.scrollTo({left:0});else if(dir<0&&sl.scrollLeft<4)sl.scrollTo({left:sl.scrollWidth});else sl.scrollBy({left:dir*step()})};
+document.getElementById('slPrev').onclick=()=>slGo(-1);
+document.getElementById('slNext').onclick=()=>slGo(1);
+sl.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();slGo(-1)}if(e.key==='ArrowRight'){e.preventDefault();slGo(1)}});
+let slPaused=reduce,slHover=false;const slP=document.getElementById('slPause');
+const setSl=p=>{slPaused=p;slP.textContent=p?'▶ Lecture':'⏸ Pause'};setSl(slPaused);
+slP.onclick=()=>setSl(!slPaused);
+sl.addEventListener('pointerenter',()=>slHover=true);sl.addEventListener('pointerleave',()=>slHover=false);
+setInterval(()=>{if(!slPaused&&!slHover&&!document.hidden)slGo(1)},3000);
+
+// 4. Grille
+const gr=document.getElementById('gr');
+gr.innerHTML=items.map(card).join('');
+gr.addEventListener('click',e=>{const b=e.target.closest('button');if(b)open(+b.dataset.i)});
+const grIt=[...gr.children];grIt.forEach((el,i)=>el.style.transitionDelay=(i*90)+'ms');
+const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){grIt.forEach(el=>el.classList.add('in'));io.disconnect()}},{threshold:.2});
+io.observe(gr);
+document.getElementById('grReplay').onclick=()=>{grIt.forEach(el=>el.classList.remove('in'));requestAnimationFrame(()=>requestAnimationFrame(()=>grIt.forEach(el=>el.classList.add('in'))))};
+}
+</script>
+</body>
+</html>

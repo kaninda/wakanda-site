@@ -1,0 +1,81 @@
+{
+  "skipLink": "Vai al contenuto",
+  "aVenir": "Informazioni in arrivo",
+  "nav": {
+    "label": "Menu principale",
+    "home": "Malta Dance Congress – home",
+    "open": "Apri il menu",
+    "close": "Chiudi il menu",
+    "items": [
+      { "href": "#artistes", "label": "Artisti" },
+      { "href": "#programme", "label": "Programma" },
+      { "href": "#lieu", "label": "Location" },
+      { "href": "#videos", "label": "Video" },
+      { "href": "#contact", "label": "Contatti" }
+    ],
+    "langue": "Scegli la lingua"
+  },
+  "cta": {
+    "book": "Prenota il mio pass",
+    "bookShort": "Prenota",
+    "room": "Prenota la mia camera"
+  },
+  "etoiles": "stelle",
+  "hero": {
+    "book": "Prenota il tuo posto",
+    "links": "Tutti i nostri link",
+    "countdown": {
+      "label": "Conto alla rovescia per il festival",
+      "units": [
+        { "one": "giorno", "other": "giorni" },
+        { "one": "ora", "other": "ore" },
+        { "one": "minuto", "other": "minuti" },
+        { "one": "secondo", "other": "secondi" }
+      ],
+      "live": "Il festival è iniziato: si balla!"
+    }
+  },
+  "marquee": {
+    "label": "In breve"
+  },
+  "artistes": {
+    "carrousel": "carosello",
+    "precedent": "Artista precedente",
+    "suivant": "Artista successivo",
+    "pause": "Pausa",
+    "lecture": "Riproduci",
+    "affiche": "Locandina: {nom}",
+    "agrandir": "Ingrandisci la locandina: {nom}",
+    "centrer": "Mostra la locandina: {nom}",
+    "point": "Locandina {n} di {total}: {nom}",
+    "fermer": "Chiudi"
+  },
+  "programme": {
+    "dressCode": "Dress code"
+  },
+  "lieu": {
+    "acces": "Come arrivare",
+    "hebergement": "Alloggio",
+    "maps": "Vedi su Google Maps",
+    "newTab": "(si apre in una nuova scheda)"
+  },
+  "videos": {
+    "play": "Guarda il video"
+  },
+  "contact": {
+    "nom": "Nome",
+    "email": "Email",
+    "sujet": "Oggetto",
+    "message": "Messaggio",
+    "envoyer": "Invia un messaggio",
+    "envoi": "Invio in corso…",
+    "succes": "Grazie! Il tuo messaggio è stato inviato, ti risponderemo al più presto.",
+    "erreur": "Non è stato possibile inviare il messaggio. Riprova tra poco o contattaci tramite i nostri link.",
+    "pasPret": "Il modulo non è ancora attivo: nel frattempo contattaci tramite i nostri link.",
+    "objetEmail": "Messaggio dal sito (IT)",
+    "qrAlt": "Codice QR per"
+  },
+  "footer": {
+    "social": "Social"
+  }
+}

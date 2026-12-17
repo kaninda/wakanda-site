@@ -1,0 +1,9 @@
+{
+  "titre": "Programa y dress code",
+  "sousTitre": "Clases durante el día, fiestas temáticas y social dancing cada noche.",
+  "soirees": [
+    { "nom": "Pool Party", "jour": "[JOUR À CONFIRMER]", "dressCode": "[DRESS CODE À COMPLÉTER]", "couleur": "mer" },
+    { "nom": "Beach Party", "jour": "[JOUR À CONFIRMER]", "dressCode": "[DRESS CODE À COMPLÉTER]", "couleur": "or" },
+    { "nom": "Boat Party", "jour": "[JOUR À CONFIRMER]", "dressCode": "[DRESS CODE À COMPLÉTER]", "couleur": "blanc" }
+  ]
+}

@@ -1,0 +1,13 @@
+# Dépendances et fichiers générés
+node_modules/
+dist/
+.astro/
+
+# Fichiers sources lourds (vidéos originales…) : jamais versionnés
+sources/
+
+# Divers
+.DS_Store
+.env
+.env.*
+npm-debug.log*

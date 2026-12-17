@@ -1,0 +1,81 @@
+{
+  "skipLink": "Skip to content",
+  "aVenir": "Coming soon",
+  "nav": {
+    "label": "Main menu",
+    "home": "Malta Dance Congress – home",
+    "open": "Open menu",
+    "close": "Close menu",
+    "items": [
+      { "href": "#artistes", "label": "Artists" },
+      { "href": "#programme", "label": "Schedule" },
+      { "href": "#lieu", "label": "Venue" },
+      { "href": "#videos", "label": "Videos" },
+      { "href": "#contact", "label": "Contact" }
+    ],
+    "langue": "Choose language"
+  },
+  "cta": {
+    "book": "Book my pass",
+    "bookShort": "Book",
+    "room": "Book my room"
+  },
+  "etoiles": "stars",
+  "hero": {
+    "book": "Book your spot",
+    "links": "All our links",
+    "countdown": {
+      "label": "Countdown to the festival",
+      "units": [
+        { "one": "day", "other": "days" },
+        { "one": "hour", "other": "hours" },
+        { "one": "minute", "other": "minutes" },
+        { "one": "second", "other": "seconds" }
+      ],
+      "live": "The festival has started: let's dance!"
+    }
+  },
+  "marquee": {
+    "label": "At a glance"
+  },
+  "artistes": {
+    "carrousel": "carousel",
+    "precedent": "Previous artist",
+    "suivant": "Next artist",
+    "pause": "Pause",
+    "lecture": "Play",
+    "affiche": "Poster: {nom}",
+    "agrandir": "Enlarge the poster: {nom}",
+    "centrer": "Show the poster: {nom}",
+    "point": "Poster {n} of {total}: {nom}",
+    "fermer": "Close"
+  },
+  "programme": {
+    "dressCode": "Dress code"
+  },
+  "lieu": {
+    "acces": "Getting there",
+    "hebergement": "Accommodation",
+    "maps": "View on Google Maps",
+    "newTab": "(opens in a new tab)"
+  },
+  "videos": {
+    "play": "Play video"
+  },
+  "contact": {
+    "nom": "Name",
+    "email": "Email",
+    "sujet": "Subject",
+    "message": "Message",
+    "envoyer": "Send a message",
+    "envoi": "Sending…",
+    "succes": "Thank you! Your message has been sent, we'll get back to you as soon as possible.",
+    "erreur": "Your message could not be sent. Please try again in a moment, or reach us through our links.",
+    "pasPret": "The form is not active yet: please reach us through our links in the meantime.",
+    "objetEmail": "Website message (EN)",
+    "qrAlt": "QR code to"
+  },
+  "footer": {
+    "social": "Social media"
+  }
+}

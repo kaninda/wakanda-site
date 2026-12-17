@@ -1,0 +1,307 @@
+---
+/**
+ * Artistes d'une danse (Bachata ou Kizomba) : carrousel « coverflow 3D » des affiches,
+ * d'après reference/carrousel-coverflow.html (section 1).
+ *
+ * - Affiches : src/assets/artistes/<danse>/, listées dans src/content/artistes.json
+ *   (rangées automatiquement par ordre alphabétique, sans tenir compte de « DJ »).
+ * - Titres : src/content/<langue>/artistes.json ; boutons : « artistes » dans src/content/<langue>/interface.json.
+ * - Fonctionnement (src/scripts/coverflow.ts) : défilement automatique, bouton Pause, flèches, points,
+ *   glisser du doigt, flèches du clavier ; clic sur une affiche de côté = la centrer, clic au centre = l'agrandir.
+ *   « Moins d'animations » demandé par le système : pas de défilement automatique ni d'effet de glissement.
+ * - Sans JavaScript : les affiches s'affichent en bande que l'on fait défiler.
+ */
+import { Picture, getImage } from 'astro:assets';
+import { contenu, type Danse } from '../lib/content';
+
+interface Props {
+  danse: Danse;
+  /** Ancre de la section (le menu « Artistes » pointe sur #artistes). */
+  id?: string;
+}
+
+const { danse, id = danse } = Astro.props;
+const { t, artistes } = contenu(Astro.currentLocale);
+const section = artistes[danse];
+const txt = t.artistes;
+const remplir = (modele: string, valeurs: Record<string, string | number>) =>
+  modele.replace(/\{(\w+)\}/g, (_, cle: string) => String(valeurs[cle] ?? ''));
+
+const total = section.artistes.length;
+const items = await Promise.all(
+  section.artistes.map(async (a) => ({
+    ...a,
+    // Version agrandie, chargée seulement à l'ouverture
+    grand: (await getImage({ src: a.image, width: 1120, format: 'webp', quality: 80 })).src,
+  })),
+);
+---
+
+<section id={id} class="artistes section">
+  <div class="container container--wide">
+    <h2 class="section-title reveal"><span class="gold">{section.titre}</span></h2>
+    <p class="section-subtitle reveal">{section.sousTitre}</p>
+  </div>
+
+  <div
+    class="cf reveal"
+    data-coverflow
+    role="region"
+    aria-roledescription={txt.carrousel}
+    aria-label={section.titre}
+    tabindex="0"
+    data-txt-pause={txt.pause}
+    data-txt-lecture={txt.lecture}
+  >
+    <ul class="cf__stage">
+      {
+        items.map((a, i) => (
+          <li class="cf__it" data-i={i}>
+            <button
+              class="cf__btn"
+              type="button"
+              data-i={i}
+              data-grand={a.grand}
+              data-agrandir={remplir(txt.agrandir, { nom: a.nom })}
+              data-centrer={remplir(txt.centrer, { nom: a.nom })}
+              aria-label={remplir(txt.agrandir, { nom: a.nom })}
+            >
+              <Picture
+                class="cf__poster"
+                src={a.image}
+                formats={['avif', 'webp']}
+                widths={[220, 330, 440, 660]}
+                sizes="(min-width: 971px) 330px, (min-width: 648px) 34vw, 220px"
+                quality={72}
+                alt={remplir(txt.affiche, { nom: a.nom })}
+                loading="lazy"
+                decoding="async"
+                draggable="false"
+              />
+            </button>
+            <p class="cf__name">{a.nom}</p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="cf__ctrl" hidden>
+      <button class="btn btn--ghost cf__arrow" type="button" data-prev aria-label={txt.precedent}>
+        <span aria-hidden="true">❮</span>
+      </button>
+      <button class="btn btn--ghost cf__pause" type="button" data-pause>
+        <span aria-hidden="true" data-pause-icon>⏸</span>
+        <span data-pause-label>{txt.pause}</span>
+      </button>
+      <button class="btn btn--ghost cf__arrow" type="button" data-next aria-label={txt.suivant}>
+        <span aria-hidden="true">❯</span>
+      </button>
+    </div>
+    <div class="cf__dots" hidden>
+      {
+        items.map((a, i) => (
+          <button type="button" data-i={i} aria-label={remplir(txt.point, { n: i + 1, total, nom: a.nom })} />
+        ))
+      }
+    </div>
+
+    <dialog class="cf__lb">
+      <button class="btn btn--ghost cf__close" type="button" data-close aria-label={txt.fermer}>
+        <span aria-hidden="true">✕</span>
+      </button>
+      <img alt="" width="1120" height="1400" />
+    </dialog>
+  </div>
+</section>
+
+<script>
+  import '../scripts/coverflow';
+</script>
+
+<style>
+  .artistes {
+    /* les affiches inclinées dépassent sur les côtés : on les coupe au bord de l'écran */
+    overflow-x: clip;
+  }
+  .artistes + .artistes {
+    padding-top: 0;
+  }
+  .artistes .section-subtitle {
+    margin-bottom: 28px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--c-sea-light);
+  }
+
+  .cf {
+    --w: clamp(220px, 34vw, 330px);
+    max-width: 1240px;
+    margin-inline: auto;
+    border-radius: var(--r-card);
+  }
+  .cf:focus-visible {
+    outline-offset: 6px;
+  }
+
+  /* --- Sans JavaScript : bande que l'on fait défiler --- */
+  .cf__stage {
+    display: flex;
+    gap: 16px;
+    margin: 0;
+    padding: 0 var(--gutter) 12px;
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+  .cf__it {
+    flex: 0 0 var(--w);
+    scroll-snap-align: center;
+  }
+
+  /* --- Coverflow 3D (JavaScript actif) --- */
+  .cf.is-ready .cf__stage {
+    position: relative;
+    display: block;
+    height: calc(var(--w) * 1.25 + 52px);
+    padding: 0;
+    overflow: visible;
+    perspective: 1400px;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .cf.is-ready .cf__it {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: var(--w);
+    transform-style: preserve-3d;
+    transition:
+      transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
+      opacity 0.7s,
+      filter 0.7s;
+  }
+
+  .cf__btn {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    border-radius: 14px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .cf__btn :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: contain;
+    border-radius: 14px;
+    border: 1px solid rgba(245, 197, 66, 0.35);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
+    -webkit-user-drag: none;
+  }
+  .cf__it.is-current .cf__btn :global(img) {
+    border-color: rgba(245, 197, 66, 0.7);
+    cursor: zoom-in;
+  }
+
+  .cf__name {
+    margin: 10px 0 0;
+    text-align: center;
+    font-size: clamp(13px, 3.6vw, 15px);
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--c-cream);
+  }
+
+  /* --- Boutons --- */
+  .cf__ctrl {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .cf__ctrl .btn {
+    min-width: 48px;
+    padding-inline: 18px;
+    font-size: 14px;
+  }
+  .cf__ctrl .btn:hover {
+    transform: none;
+  }
+  .cf__ctrl .cf__pause {
+    min-width: 132px;
+  }
+
+  .cf__dots {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2px;
+    margin-top: 8px;
+    padding-inline: var(--gutter);
+  }
+  .cf__dots button {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .cf__dots button::before {
+    content: '';
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    border: 1px solid var(--c-gold);
+    transition: background-color 0.3s;
+  }
+  .cf__dots button[aria-current='true']::before {
+    background: var(--c-gold);
+  }
+
+  /* --- Affiche agrandie --- */
+  .cf__lb {
+    max-width: min(92vw, 560px);
+    max-height: 92vh;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    overflow: visible;
+  }
+  .cf__lb::backdrop {
+    background: rgba(3, 8, 12, 0.9);
+  }
+  .cf__lb img {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 86vh;
+    object-fit: contain;
+    border-radius: 14px;
+  }
+  .cf__close {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    min-width: 48px;
+    padding: 0;
+    background: rgba(8, 10, 12, 0.85);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cf.is-ready .cf__it,
+    .cf__dots button::before {
+      transition: none;
+    }
+  }
+</style>

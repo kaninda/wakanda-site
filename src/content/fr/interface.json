@@ -1,0 +1,108 @@
+{
+  "skipLink": "Aller au contenu",
+  "aVenir": "Infos à venir",
+  "nav": {
+    "label": "Menu principal",
+    "home": "Malta Dance Congress – accueil",
+    "open": "Ouvrir le menu",
+    "close": "Fermer le menu",
+    "items": [
+      {
+        "href": "#artistes",
+        "label": "Artistes"
+      },
+      {
+        "href": "#programme",
+        "label": "Programme"
+      },
+      {
+        "href": "#lieu",
+        "label": "Lieu"
+      },
+      {
+        "href": "#videos",
+        "label": "Vidéos"
+      },
+      {
+        "href": "#contact",
+        "label": "Contact"
+      }
+    ],
+    "langue": "Choix de la langue"
+  },
+  "cta": {
+    "book": "Réserver mon pass",
+    "bookShort": "Réserver",
+    "room": "Réserver ma chambre"
+  },
+  "etoiles": "étoiles",
+  "hero": {
+    "book": "Réservez votre place",
+    "links": "Tous nos liens",
+    "countdown": {
+      "label": "Compte à rebours avant le festival",
+      "units": [
+        {
+          "one": "jour",
+          "other": "jours"
+        },
+        {
+          "one": "heure",
+          "other": "heures"
+        },
+        {
+          "one": "minute",
+          "other": "minutes"
+        },
+        {
+          "one": "seconde",
+          "other": "secondes"
+        }
+      ],
+      "live": "Le festival a commencé : on danse !"
+    }
+  },
+  "marquee": {
+    "label": "En bref"
+  },
+  "artistes": {
+    "carrousel": "carrousel",
+    "precedent": "Artiste précédent",
+    "suivant": "Artiste suivant",
+    "pause": "Pause",
+    "lecture": "Lecture",
+    "affiche": "Affiche : {nom}",
+    "agrandir": "Agrandir l'affiche : {nom}",
+    "centrer": "Afficher l'affiche : {nom}",
+    "point": "Affiche {n} sur {total} : {nom}",
+    "fermer": "Fermer"
+  },
+  "programme": {
+    "dressCode": "Dress code"
+  },
+  "lieu": {
+    "acces": "Accès",
+    "hebergement": "Hébergement",
+    "maps": "Voir sur Google Maps",
+    "newTab": "(s'ouvre dans un nouvel onglet)"
+  },
+  "videos": {
+    "play": "Lire la vidéo"
+  },
+  "contact": {
+    "nom": "Nom",
+    "email": "Email",
+    "sujet": "Sujet",
+    "message": "Message",
+    "envoyer": "Envoyer un message",
+    "envoi": "Envoi en cours…",
+    "succes": "Merci ! Votre message est bien parti, nous vous répondons au plus vite.",
+    "erreur": "Le message n'a pas pu partir. Réessayez dans un instant, ou contactez-nous via nos liens.",
+    "pasPret": "Le formulaire n'est pas encore activé : contactez-nous via nos liens en attendant.",
+    "objetEmail": "Message du site",
+    "qrAlt": "QR code vers"
+  },
+  "footer": {
+    "social": "Réseaux sociaux"
+  }
+}

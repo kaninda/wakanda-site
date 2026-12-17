@@ -1,0 +1,7 @@
+{
+  "videos": [
+    { "titre": "[TITRE VIDÉO 1]", "youtube": "[LIEN YOUTUBE VIDÉO 1]" },
+    { "titre": "[TITRE VIDÉO 2]", "youtube": "[LIEN YOUTUBE VIDÉO 2]" },
+    { "titre": "[TITRE VIDÉO 3]", "youtube": "[LIEN YOUTUBE VIDÉO 3]" }
+  ]
+}

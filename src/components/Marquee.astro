@@ -1,0 +1,84 @@
+---
+/**
+ * Bandeau doré défilant sous le hero. Les mots viennent de « bandeau » dans src/content/<langue>/site.json.
+ * La liste est écrite deux fois à la suite : quand la première moitié a fini de défiler,
+ * l'animation repart du début sans saut visible (boucle infinie). En pause au survol.
+ */
+import { contenu } from '../lib/content';
+
+const { t, site: textes, deuxPoints } = contenu(Astro.currentLocale);
+const words = textes.bandeau;
+---
+
+<div class="marquee">
+  <div class="marquee__band">
+    <!-- Version lue par les lecteurs d'écran (le texte animé, répété, leur est masqué) -->
+    <p class="sr-only">{t.marquee.label}{deuxPoints} {words.join(', ')}.</p>
+    <div class="marquee__track" aria-hidden="true">
+      {
+        [0, 1].map(() => (
+          <ul class="marquee__list">
+            {words.map((w) => (
+              <li>{w}</li>
+            ))}
+          </ul>
+        ))
+      }
+    </div>
+  </div>
+</div>
+
+<style>
+  /*
+   * Le bandeau est légèrement penché et plus large que l'écran : le cadre extérieur
+   * coupe ce qui dépasse sur les côtés (sinon la page défilerait horizontalement)
+   * et laisse assez de marge en haut et en bas pour les coins penchés.
+   */
+  .marquee {
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    padding-block: 28px 48px; /* place pour les coins penchés et l'ombre */
+    margin-block: -44px -38px; /* chevauche le bas du hero, comme sur la maquette */
+    pointer-events: none;
+  }
+  .marquee__band {
+    margin-inline: -3%;
+    padding-block: clamp(12px, 2.5vw, 16px);
+    background: var(--gradient-gold-btn);
+    color: var(--c-on-gold);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    transform: rotate(-1.5deg);
+    pointer-events: auto;
+  }
+  .marquee__track {
+    display: flex;
+    width: max-content;
+    animation: marquee 30s linear infinite;
+  }
+  .marquee__band:hover .marquee__track {
+    animation-play-state: paused;
+  }
+  .marquee__list {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-weight: 900;
+    font-size: clamp(16px, 4.5vw, 22px);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  /* MOT ── ✦ ── MOT : même espace de part et d'autre de l'étoile */
+  .marquee__list li {
+    --space: clamp(14px, 3vw, 22px);
+    display: flex;
+    align-items: center;
+    gap: var(--space);
+    padding-right: var(--space);
+  }
+  .marquee__list li::after {
+    content: '✦';
+  }
+</style>

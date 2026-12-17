@@ -1,0 +1,212 @@
+---
+/**
+ * Contact : formulaire (Nom, Email, Sujet, Message) + QR code vers Linktree.
+ * Le site n'a pas de serveur : les messages passent par un service externe
+ * (Web3Forms ou Formspree) qui les renvoie par email. Service et clé : src/content/contact.json,
+ * textes : src/content/<langue>/contact.json.
+ * Avec JavaScript, l'envoi se fait sans quitter la page (src/scripts/contact.ts) ;
+ * sans JavaScript, le formulaire est envoyé normalement à l'adresse du service.
+ * Tant que la clé est provisoire, rien n'est envoyé et un message le signale.
+ */
+import qr from '../assets/img/qr-linktree.png';
+import { contenu } from '../lib/content';
+import Texte from './Texte.astro';
+import { site, link, isTodo } from '../lib/site';
+
+const { t, contact } = contenu(Astro.currentLocale);
+
+const ready = !isTodo(contact.cle);
+const cle = contact.cle.trim();
+const action = !ready
+  ? undefined
+  : contact.service === 'web3forms'
+    ? 'https://api.web3forms.com/submit'
+    : `https://formspree.io/f/${cle}`;
+
+const linktree = link(site.liens.linktree, '#contact');
+const linktreeLabel = linktree.href.replace(/^https:\/\/(www\.)?/, '');
+const subject = `${t.contact.objetEmail} · ${site.nom}`;
+---
+
+<section id="contact" class="contact section">
+  <div class="contact__inner container">
+    <form
+      class="contact__form reveal"
+      method="post"
+      action={action}
+      data-contact-form
+      data-ready={ready ? 'true' : 'false'}
+      data-subject={subject}
+    >
+      <h2 class="section-title"><span class="gold">{contact.titre}</span></h2>
+
+      {/* Champs techniques propres à chaque service (titre de l'email, clé, piège à robots) */}
+      {
+        contact.service === 'web3forms' ? (
+          <>
+            {ready && <input type="hidden" name="access_key" value={cle} />}
+            <input type="hidden" name="subject" value={subject} />
+            <input type="hidden" name="from_name" value={site.nom} />
+            <input type="checkbox" name="botcheck" class="contact__trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          </>
+        ) : (
+          <>
+            <input type="hidden" name="_subject" value={subject} />
+            <input type="text" name="_gotcha" class="contact__trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          </>
+        )
+      }
+
+      <label class="contact__field">
+        {t.contact.nom}
+        <input type="text" name="nom" autocomplete="name" maxlength="120" required />
+      </label>
+      <label class="contact__field">
+        {t.contact.email}
+        <input type="email" name="email" autocomplete="email" maxlength="200" required />
+      </label>
+      <label class="contact__field">
+        {t.contact.sujet}
+        <input type="text" name="sujet" maxlength="200" required />
+      </label>
+      <label class="contact__field">
+        {t.contact.message}
+        <textarea name="message" rows="5" maxlength="5000" required></textarea>
+      </label>
+
+      <button type="submit" class="btn contact__submit" data-label={t.contact.envoyer} data-sending={t.contact.envoi}>
+        {t.contact.envoyer}
+      </button>
+
+      <p
+        class="contact__status"
+        role="status"
+        aria-live="polite"
+        data-success={t.contact.succes}
+        data-error={t.contact.erreur}
+        data-not-ready={t.contact.pasPret}
+      >
+      </p>
+    </form>
+
+    <div class="contact__qr card reveal" style="--reveal-delay:120ms">
+      <p class="contact__qr-title">{contact.qrTitre}</p>
+      {/* Fichier d'origine servi tel quel : 8 ko, plus léger et plus net qu'une version redimensionnée */}
+      <img src={qr.src} alt={`${t.contact.qrAlt} ${linktreeLabel}`} width="180" height="180" loading="lazy" decoding="async" />
+      {linktree.todo ? <Texte /> : <a href={linktree.href} target="_blank" rel="noopener">{linktreeLabel}</a>}
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../scripts/contact';
+</script>
+
+<style>
+  .contact__inner {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 40px;
+    align-items: center;
+  }
+
+  .contact__form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .contact__form .section-title {
+    margin-bottom: 6px;
+    text-align: left;
+  }
+
+  .contact__field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .contact__field input,
+  .contact__field textarea {
+    width: 100%;
+    font-size: 16px; /* 16 px minimum : l'iPhone ne zoome pas sur le champ */
+    font-weight: 400;
+    transition: border-color 0.2s;
+  }
+  .contact__field textarea {
+    resize: vertical;
+  }
+  .contact__field input:focus,
+  .contact__field textarea:focus {
+    border-color: var(--c-gold);
+  }
+
+  /* Champ piège : invisible pour les visiteurs, rempli par les robots (le message est alors ignoré) */
+  .contact__trap {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+
+  .contact__submit {
+    align-self: flex-start;
+    margin-top: 4px;
+    font-size: 15px;
+  }
+  .contact__submit:disabled {
+    cursor: progress;
+    opacity: 0.7;
+    transform: none;
+  }
+
+  .contact__status {
+    min-height: 1.5em;
+    margin: 0;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .contact__status[data-state='success'] {
+    color: var(--c-sea-light);
+  }
+  .contact__status[data-state='error'],
+  .contact__status[data-state='not-ready'] {
+    color: var(--c-gold-light);
+  }
+
+  .contact__qr {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 32px;
+    border-radius: var(--r-card-lg);
+    background: var(--c-card);
+    border: 1px solid var(--c-border);
+    text-align: center;
+  }
+  .contact__qr-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+  }
+  .contact__qr img {
+    width: 180px;
+    height: 180px;
+    border-radius: 12px;
+    border: 6px solid #fff;
+  }
+  /* Le QR code doit rester net et lisible : pas de zoom au survol de la carte */
+  @media (hover: hover) {
+    .contact__qr:hover img {
+      transform: none;
+    }
+  }
+  .contact__qr a {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+</style>

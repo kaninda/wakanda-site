@@ -1,0 +1,311 @@
+---
+/**
+ * Menu fixe : logo, liens vers les sections, bouton « Réserver mon pass ».
+ * Sur mobile (< 900 px), les liens passent dans un menu burger.
+ * Le sélecteur de langue (globe + menu déroulant, LangSwitch.astro) termine la liste des liens.
+ * Le comportement (ouvrir/fermer) est dans src/scripts/menu.ts.
+ */
+import { Image } from 'astro:assets';
+import logo from '../assets/img/logo-malta.png';
+import { contenu } from '../lib/content';
+import LangSwitch from './LangSwitch.astro';
+
+const { t } = contenu(Astro.currentLocale);
+---
+
+<header class="header" data-header>
+  <div class="header__inner">
+    <a href="#top" class="header__logo">
+      <Image src={logo} alt={t.nav.home} height={52} densities={[1, 2]} quality={60} loading="eager" />
+    </a>
+
+    <nav class="nav" aria-label={t.nav.label}>
+      <button
+        class="nav__toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="menu-principal"
+        data-menu-toggle
+        data-label-open={t.nav.open}
+        data-label-close={t.nav.close}
+      >
+        <span class="sr-only" data-menu-label>{t.nav.open}</span>
+        <span class="nav__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+
+      <ul class="nav__list" id="menu-principal" data-menu>
+        {
+          t.nav.items.map((item) => (
+            <li>
+              <a class="nav__link" href={item.href}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+        <li class="nav__lang">
+          <LangSwitch />
+        </li>
+      </ul>
+    </nav>
+
+    <a class="btn header__cta" href="#pass" aria-label={t.cta.book}>
+      <span class="header__cta-long" aria-hidden="true">{t.cta.book}</span>
+      <span class="header__cta-short" aria-hidden="true">{t.cta.bookShort}</span>
+    </a>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 100;
+    /* transparent sur le hero, opaque dès qu'on défile (classe ajoutée par menu.ts) */
+    background: linear-gradient(180deg, rgba(7, 20, 28, 0.75), rgba(7, 20, 28, 0));
+    /* le dégradé doit couvrir aussi la bordure : sinon il se répète dessous et dessine un trait sombre */
+    background-origin: border-box;
+    border-bottom: 1px solid transparent;
+    transition: background-color 0.3s, border-color 0.3s, box-shadow 0.3s;
+  }
+  .header.is-scrolled,
+  .header.is-open {
+    background: rgba(7, 20, 28, 0.96);
+    border-bottom-color: rgba(245, 197, 66, 0.25);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  }
+  @supports (backdrop-filter: blur(8px)) {
+    .header.is-scrolled {
+      background: rgba(7, 20, 28, 0.85);
+      backdrop-filter: blur(8px);
+    }
+  }
+
+  .header__inner {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: var(--header-h);
+    padding-inline: var(--gutter);
+    max-width: 1400px;
+    margin-inline: auto;
+  }
+
+  .header__logo {
+    display: flex;
+    flex-shrink: 0;
+    margin-right: auto;
+  }
+  .header__logo img {
+    height: 40px;
+    width: auto;
+  }
+
+  /* --- Navigation mobile (par défaut) --- */
+  .nav {
+    order: 3; /* le burger passe à droite du bouton */
+  }
+  .nav__toggle {
+    display: none;
+  }
+  :global(.js) .nav__toggle {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 1px solid rgba(245, 197, 66, 0.45);
+    border-radius: 12px;
+    background: rgba(8, 10, 12, 0.6);
+    color: var(--c-text);
+    cursor: pointer;
+  }
+  .nav__bars {
+    display: grid;
+    gap: 5px;
+    width: 22px;
+  }
+  .nav__bars span {
+    display: block;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform 0.3s, opacity 0.2s;
+  }
+  [aria-expanded='true'] .nav__bars span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+  [aria-expanded='true'] .nav__bars span:nth-child(2) {
+    opacity: 0;
+  }
+  [aria-expanded='true'] .nav__bars span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .nav__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+  }
+  /* Avec JS : la liste devient un panneau déroulant sous le menu */
+  :global(.js) .nav__list {
+    position: absolute;
+    inset: 100% 0 auto;
+    flex-direction: column;
+    gap: 0;
+    padding: 8px var(--gutter) 24px;
+    background: var(--c-night);
+    border-bottom: 1px solid rgba(245, 197, 66, 0.25);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    /* replié */
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-12px);
+    transition: opacity 0.25s, transform 0.25s, visibility 0s 0.25s;
+  }
+  :global(.js) .header.is-open .nav__list {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.25s, transform 0.25s;
+  }
+  /* Liste des langues ouverte : le panneau peut dépasser la hauteur du téléphone, il défile alors sur lui-même */
+  @media (max-width: 899px) {
+    :global(.js) .nav__list {
+      flex-wrap: nowrap;
+      max-height: calc(100vh - var(--header-h));
+      max-height: calc(100dvh - var(--header-h));
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+  }
+  :global(.js) .nav__list li + li {
+    border-top: 1px solid rgba(31, 66, 80, 0.8);
+  }
+  :global(.js) .nav__list .nav__link {
+    display: block;
+    padding: 16px 0;
+    font-size: 20px;
+    font-weight: 800;
+  }
+
+  /* Sélecteur de langue dans le panneau mobile : sous les liens, la liste s'ouvre dans le panneau */
+  :global(.js) .nav__lang {
+    padding-top: 16px;
+  }
+
+  .nav__link {
+    position: relative;
+    color: var(--c-text);
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+  }
+  .nav__link:hover {
+    color: var(--c-gold-light);
+  }
+
+  /* --- Bouton « Réserver » --- */
+  .header__cta {
+    min-height: 44px;
+    padding-inline: 18px;
+    font-size: 13px;
+  }
+  .header__cta-long {
+    display: none;
+  }
+
+  @media (min-width: 480px) {
+    .header__cta-long {
+      display: inline;
+    }
+    .header__cta-short {
+      display: none;
+    }
+  }
+
+  /* Petits ordinateurs (900 – 1099 px) : liens + sélecteur de langue + bouton tiennent sur une ligne
+     grâce au libellé court « Réserver » */
+  @media (min-width: 900px) and (max-width: 1099px) {
+    .header__cta-long {
+      display: none;
+    }
+    .header__cta-short {
+      display: inline;
+    }
+  }
+
+  /* --- Navigation ordinateur (≥ 900 px) --- */
+  @media (min-width: 900px) {
+    .header__logo img {
+      height: 52px;
+    }
+    .nav {
+      order: 0;
+      margin-right: 18px;
+    }
+    :global(.js) .nav__toggle {
+      display: none;
+    }
+    :global(.js) .nav__list,
+    :global(.js) .header.is-open .nav__list {
+      position: static;
+      flex-direction: row;
+      gap: 26px;
+      padding: 0;
+      background: none;
+      border: 0;
+      box-shadow: none;
+      visibility: visible;
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+    :global(.js) .nav__list li + li {
+      border: 0;
+    }
+    .nav__list {
+      flex-wrap: nowrap;
+      align-items: center;
+      white-space: nowrap;
+    }
+    :global(.js) .nav__lang {
+      padding: 0;
+    }
+    :global(.js) .nav__list .nav__link {
+      display: inline;
+      padding: 0;
+      font-size: 15px;
+      font-weight: 600;
+    }
+    /* Soulignement doré animé au survol */
+    .nav__link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -5px;
+      height: 2px;
+      width: 100%;
+      background: var(--c-gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s;
+    }
+    .nav__link:hover::after,
+    .nav__link:focus-visible::after {
+      transform: scaleX(1);
+    }
+    .header__cta {
+      min-height: 48px;
+      padding-inline: 24px;
+      font-size: 14px;
+    }
+  }
+</style>
+
+<script>
+  import '../scripts/menu';
+</script>

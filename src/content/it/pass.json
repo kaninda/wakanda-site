@@ -1,0 +1,23 @@
+{
+  "titre": "Biglietti",
+  "sousTitre": "Biglietteria ufficiale su Billetweb",
+  "nom": "Full Pass",
+  "aPartirDe": "da {prix}",
+  "contenu": [
+    "Accesso a tutto il festival, da venerdì a lunedì",
+    "Bachata e Kizomba: accesso a entrambe le aree",
+    "Pass Uomo, Donna o Coppia"
+  ],
+  "preParty": "Pre-party del giovedì non incluso.",
+  "prix": "I prezzi aumentano a fasce: prenota presto per avere il prezzo migliore.",
+  "chambre": {
+    "nom": "Camera d'hotel",
+    "aPartirDe": "da {prix} / notte",
+    "contenu": [
+      "Camere nella sede del festival",
+      "Camere singole o doppie (letto matrimoniale o letti singoli)",
+      "Soggiorni da 2 a 4 notti"
+    ],
+    "horsTaxe": "Tassa di soggiorno esclusa."
+  }
+}
