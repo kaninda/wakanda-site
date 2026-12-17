@@ -3,18 +3,18 @@
   "edition": "2027",
   "organisateur": "Danse Thérapie No Limit",
   "alliance": "Tokoos Festival Alliance",
-  "styles": ["Kizomba", "Bachata"],
+  "styles": ["Kizomba"],
   "formule": "All in one",
 
   "dates": {
-    "debut": "2027-05-27T00:00:00+02:00",
-    "fin": "2027-05-31T23:59:00+02:00"
+    "debut": "2027-02-19T16:00:00+01:00",
+    "fin": "2027-02-22T23:59:00+01:00"
   },
 
   "lieu": {
-    "nom": "Paradise Bay Resort",
+    "nom": "Van der Valk Hotel Paris CDG Airport",
     "etoiles": 4,
-    "ville": "Cirkewwa – Mellieha"
+    "ville": "Paris"
   },
 
   "seo": {
@@ -22,7 +22,6 @@
   },
 
   "liens": {
-    "linktree": "https://linktr.ee/maltadancecongress",
     "facebook": "[LIEN FACEBOOK À FOURNIR]",
     "instagram": "[LIEN INSTAGRAM À FOURNIR]",
     "youtube": "[LIEN YOUTUBE À FOURNIR]",

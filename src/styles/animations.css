@@ -30,33 +30,6 @@
   70% { box-shadow: 0 0 0 18px transparent; }
 }
 
-/* Zoom lent (image de secours du hero) */
-.kenburns {
-  animation: kenburns 22s ease-in-out infinite alternate;
-}
-@keyframes kenburns {
-  from { transform: scale(1); }
-  to { transform: scale(1.14) translateY(-2%); }
-}
-
-/* Reflets lumineux sur l'eau (image de secours du hero) */
-@keyframes glint {
-  to { background-position: 560px 0; }
-}
-
-/* Confettis dorés qui tombent sur toute la hauteur du hero (100cqh = hauteur du hero) */
-@keyframes confetti-fall {
-  to {
-    transform: translate(var(--drift, 40px), 110vh) rotate(720deg); /* navigateurs anciens */
-    transform: translate(var(--drift, 40px), calc(100cqh + 20px)) rotate(720deg);
-  }
-}
-
-/* Bandeau défilant : la liste est doublée, on la décale de la moitié puis on recommence */
-@keyframes marquee {
-  to { transform: translateX(-50%); }
-}
-
 /* Logo qui flotte */
 .float {
   animation: float 5s ease-in-out infinite;

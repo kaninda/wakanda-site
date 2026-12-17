@@ -1,12 +1,11 @@
 /**
  * Accueil (hero) :
- *  - vidéo de fond : choisit la version mobile ou ordinateur, ne la lance pas si le visiteur
- *    a demandé moins d'animations ou économise ses données, et la met en pause hors écran ;
+ *  - éclairs lumineux : s'allument un par un, au hasard, tant que le hero est à l'écran ;
  *  - compte à rebours jusqu'au début du festival (dates de src/content/site.json),
  *    dont les chiffres défilent de 0 à leur valeur à l'arrivée sur la page ;
  *  - parallaxe : en défilant, le fond descend moins vite que la page et le contenu
  *    s'efface doucement.
- * Les deux animations utilisent GSAP et sont coupées si le visiteur a demandé moins d'animations.
+ * Ces animations utilisent GSAP et sont coupées si le visiteur a demandé moins d'animations.
  */
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -15,41 +14,50 @@ gsap.registerPlugin(ScrollTrigger);
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-// ---------------------------------------------------------------- Vidéo de fond
 const hero = document.querySelector<HTMLElement>('[data-hero]');
-const video = document.querySelector<HTMLVideoElement>('[data-hero-video]');
 
-if (hero && video) {
-  const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-  let visible = true;
+// ---------------------------------------------------------------- Éclairs
+const bolts = gsap.utils.toArray<SVGElement>('[data-bolt]');
 
-  const load = () => {
-    if (video.src) return;
-    const mobile = window.matchMedia('(max-width: 767px)').matches;
-    video.src = (mobile ? video.dataset.srcMobile : video.dataset.src) ?? '';
-  };
+if (hero && bolts.length) {
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+    const flash = hero.querySelector('[data-hero-flash]');
+    const REPOS = 0.16; // opacité au repos, comme .bolt dans Hero.astro
+    const suivant = gsap.utils.random(bolts, true); // jamais deux fois le même d'affilée ou presque
+    let enCours: gsap.core.Timeline | undefined;
+    let attente: gsap.core.Tween | undefined;
 
-  const update = () => {
-    if (reducedMotion.matches || !visible) {
-      video.pause();
-      return;
-    }
-    load();
-    // play() peut être refusé (iPhone en mode économie d'énergie…) : l'image reste alors affichée
-    video.play().catch(() => {});
-  };
+    // Deux éclats au plus par éclair, espacés d'au moins 1,5 s : sans danger pour les personnes photosensibles
+    const frapper = () => {
+      const bolt = suivant();
+      enCours = gsap
+        .timeline({ onComplete: () => void (attente = gsap.delayedCall(gsap.utils.random(0.6, 2.4), frapper)) })
+        .set(bolt, { scaleX: gsap.utils.random([-1, 1]), clipPath: 'inset(0% -60% 100% -60%)', opacity: 1 })
+        .to(bolt, { clipPath: 'inset(0% -60% 0% -60%)', duration: 0.16, ease: 'power2.in' })
+        .to(flash, { opacity: 0.55, duration: 0.08 }, '<0.1')
+        .to(bolt, { opacity: 0.45, duration: 0.1 })
+        .to(bolt, { opacity: 0.9, duration: 0.08 })
+        .to(bolt, { opacity: REPOS, duration: 0.9, ease: 'power2.out' })
+        .to(flash, { opacity: 0, duration: 0.9, ease: 'power2.out' }, '<');
+    };
+    const arreter = () => {
+      enCours?.kill();
+      attente?.kill();
+      gsap.set([...bolts, flash], { clearProps: 'opacity,clipPath,transform' });
+    };
 
-  video.addEventListener('playing', () => hero.classList.add('is-playing'));
-  video.addEventListener('error', () => hero.classList.remove('is-playing'));
+    // Seulement lorsque le hero est à l'écran (économise batterie et processeur)
+    const observer = new IntersectionObserver(([entry]) => {
+      arreter();
+      if (entry.isIntersecting) attente = gsap.delayedCall(0.5, frapper);
+    });
+    observer.observe(hero);
 
-  if (!saveData) {
-    // La vidéo ne tourne que lorsque le hero est à l'écran (économise batterie et processeur)
-    new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      update();
-    }).observe(hero);
-    reducedMotion.addEventListener('change', update);
-  }
+    return () => {
+      observer.disconnect();
+      arreter();
+    };
+  });
 }
 
 // ---------------------------------------------------------------- Compte à rebours
@@ -124,8 +132,8 @@ if (hero) {
     // Le hero sort de l'écran : de « haut du hero en haut de l'écran » à « bas du hero en haut de l'écran »
     const scrollTrigger = { trigger: hero, start: 'top top', end: 'bottom top', scrub: true };
 
-    // Photo et vidéo : on ne déplace pas le voile sombre, qui fait le fondu vers la section suivante
-    gsap.to(hero.querySelectorAll('.hero__media'), { yPercent: 30, ease: 'none', scrollTrigger });
+    // On ne déplace que les éclairs, pas le fondu vers la section suivante
+    gsap.to(hero.querySelector('[data-hero-bolts]'), { yPercent: 20, ease: 'none', scrollTrigger });
     gsap.to(hero.querySelector('.hero__content'), { yPercent: -10, opacity: 0.15, ease: 'none', scrollTrigger: { ...scrollTrigger } });
   });
 }

@@ -215,11 +215,9 @@ function chargerLangue(langue: Langue) {
   const textes = lire(
     'site',
     z.object({
-      /** Dates affichées, ex. « 27 – 31 mai 2027 ». */
+      /** Dates affichées, ex. « 19 – 22 fév. 2027 ». */
       dates: z.string(),
       pays: z.string(),
-      /** Mots du bandeau doré défilant, dans l'ordre (affichés en majuscules). */
-      bandeau: z.array(z.string()).min(2),
       seo: z.object({
         titre: z.string().max(70, 'titre trop long pour Google (70 caractères max)'),
         description: z.string().max(200),
@@ -276,7 +274,6 @@ function chargerLangue(langue: Langue) {
     presentation: lire(
       'presentation',
       z.object({
-        titre: z.string(),
         paragraphes: z.array(z.string()).min(1),
         /** Une carte par soirée ; le premier mot est écrit en doré, le reste en dessous. */
         soirees: z.array(z.string()).min(1),

@@ -10,8 +10,7 @@
  */
 import qr from '../assets/img/qr-linktree.png';
 import { contenu } from '../lib/content';
-import Texte from './Texte.astro';
-import { site, link, isTodo } from '../lib/site';
+import { site, isTodo, LINKTREE_URL } from '../lib/site';
 
 const { t, contact } = contenu(Astro.currentLocale);
 
@@ -23,8 +22,7 @@ const action = !ready
     ? 'https://api.web3forms.com/submit'
     : `https://formspree.io/f/${cle}`;
 
-const linktree = link(site.liens.linktree, '#contact');
-const linktreeLabel = linktree.href.replace(/^https:\/\/(www\.)?/, '');
+const linktreeLabel = LINKTREE_URL.replace(/^https:\/\/(www\.)?/, '');
 const subject = `${t.contact.objetEmail} · ${site.nom}`;
 ---
 
@@ -93,7 +91,7 @@ const subject = `${t.contact.objetEmail} · ${site.nom}`;
       <p class="contact__qr-title">{contact.qrTitre}</p>
       {/* Fichier d'origine servi tel quel : 8 ko, plus léger et plus net qu'une version redimensionnée */}
       <img src={qr.src} alt={`${t.contact.qrAlt} ${linktreeLabel}`} width="180" height="180" loading="lazy" decoding="async" />
-      {linktree.todo ? <Texte /> : <a href={linktree.href} target="_blank" rel="noopener">{linktreeLabel}</a>}
+      <a href={LINKTREE_URL} target="_blank" rel="noopener">{linktreeLabel}</a>
     </div>
   </div>
 </section>

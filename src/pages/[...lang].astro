@@ -9,8 +9,6 @@ import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Hero from '../components/Hero.astro';
-import Marquee from '../components/Marquee.astro';
-import Presentation from '../components/Presentation.astro';
 import Pass from '../components/Pass.astro';
 import Artistes from '../components/Artistes.astro';
 import Programme from '../components/Programme.astro';
@@ -27,8 +25,7 @@ export function getStaticPaths() {
   <Header />
   <main id="contenu">
     <Hero />
-    <Marquee />
-    <Presentation />
+    {/* Presentation.astro : section masquée en attendant le texte Wakanda (étape 2b de CLAUDE.md) */}
     <Pass />
     <Artistes danse="bachata" id="artistes" />
     <Artistes danse="kizomba" />

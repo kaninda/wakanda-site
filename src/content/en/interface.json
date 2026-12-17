@@ -35,9 +35,6 @@
       "live": "The festival has started: let's dance!"
     }
   },
-  "marquee": {
-    "label": "At a glance"
-  },
   "artistes": {
     "carrousel": "carousel",
     "precedent": "Previous artist",

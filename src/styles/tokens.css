@@ -34,6 +34,14 @@
   /* Violet éclair : lueurs, animations éclairs */
   --c-bolt: #a78bfa;
   --c-bolt-light: #c4b5fd;
+  --c-bolt-core: #f3ecff;    /* cœur des éclairs, presque blanc */
+
+  /* Hero : fond, lueur des éclairs, halo clair autour du logo */
+  --gradient-hero:
+    radial-gradient(90% 55% at 50% 92%, color-mix(in srgb, var(--c-magenta) 22%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--c-night) 0%, var(--c-card) 85%);
+  --gradient-flash: radial-gradient(80% 70% at 50% 25%, color-mix(in srgb, var(--c-bolt) 45%, transparent), transparent 75%);
+  --halo-logo: drop-shadow(0 0 1px color-mix(in srgb, var(--c-bolt-core) 70%, transparent)) drop-shadow(0 0 16px color-mix(in srgb, var(--c-bolt-light) 55%, transparent));
 
   /* Typographie */
   --font-main: 'Montserrat', 'Montserrat Fallback', system-ui, sans-serif;

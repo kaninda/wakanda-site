@@ -35,9 +35,6 @@
       "live": "¡El festival ha empezado: a bailar!"
     }
   },
-  "marquee": {
-    "label": "En resumen"
-  },
   "artistes": {
     "carrousel": "carrusel",
     "precedent": "Artista anterior",

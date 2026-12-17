@@ -62,9 +62,6 @@
       "live": "Le festival a commencé : on danse !"
     }
   },
-  "marquee": {
-    "label": "En bref"
-  },
   "artistes": {
     "carrousel": "carrousel",
     "precedent": "Artiste précédent",

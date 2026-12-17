@@ -38,7 +38,8 @@ Tout contenu propre à Malte (nom, dates, Paradise Bay, maltadancecongress.com, 
 ## Feuille de route
 - [x] 0. Audit des traces Malte + design tokens + config (nom, site URL, métadonnées)
 - [x] 1. Header / navigation / sélecteur de langue
-- [ ] 2. Hero (titre, dates, lieu, CTA billetterie)
+- [x] 2. Hero (titre, dates, lieu, CTA billetterie)
+- [ ] 2b. Présentation (texte Wakanda à fournir)
 - [ ] 3. Line-up artistes
 - [ ] 4. Programme
 - [ ] 5. Hôtel / lieu / accès (CDG)
@@ -50,10 +51,10 @@ Tout contenu propre à Malte (nom, dates, Paradise Bay, maltadancecongress.com, 
 ## Traces de Malte par étape
 | Étape | Traces |
 |---|---|
-| 2. Hero | 27–31 mai 2027 (dont le compte à rebours), pays, logo (`logo-malta.png` → réexporter `../LOGOPNG.png` en grand, `logo-wakanda.png` ne fait que 160 px de haut), vidéos `hero*.mp4`, `hero-poster.jpg`, `hero-plage.jpg`, confettis, reflets sur l'eau, bandeau Pool/Beach/Boat Party, « 5 days in the Maltese sun » |
+| 2b. Présentation | Section masquée dans `[...lang].astro`. Paragraphes Malte et cartes Pool/Beach/Boat Party dans `presentation.json` (titre déjà supprimé) |
 | 3. Line-up | 18 artistes et leurs affiches Malte, sections Bachata et Kizomba (Kani, DJ Ichigo et DJ Paraïso semblent aussi être sur l'affiche Wakanda : visuels à refaire) |
 | 4. Programme | Pool, Beach et Boat Party |
-| 5. Hôtel | Paradise Bay, Cirkewwa – Mellieha, `hotel-paradise-bay.jpg`, Google Maps, accès, pays `MT` dans `Base.astro` |
+| 5. Hôtel | Paradise Bay et Cirkewwa dans `lieu.json`, `hotel-paradise-bay.jpg`, Google Maps, accès (nom, ville et pays déjà corrigés dans `site.json` et `Base.astro`) |
 | 6. Pass | Prix Malte (107,39 € et 100 €/nuit), pré-party du jeudi, pass du vendredi au lundi |
-| 8. Footer / contact | `linktr.ee/maltadancecongress` (aussi dans le hero), `qr-linktree.png`, « Malta » dans `contact.ts` |
-| 9. SEO | `logo-malta.png` (encore dans `og.html`, à supprimer ensuite), favicon « M », 3 images OG, `og.html`, `package.json`, `package-lock.json`, `README.md` |
+| 8. Footer / contact | « Malta » dans `contact.ts` |
+| 9. SEO | `og.html` à refaire : il pointe vers `logo-malta.png` et `hero-poster.jpg`, supprimés à l'étape 2 (ne pas lancer `npm run icons` avant), favicon « M », 3 images OG, `package.json`, `package-lock.json`, `README.md` |

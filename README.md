@@ -50,13 +50,12 @@ src/content/          ← informations communes à toutes les langues (fichiers 
 src/content/en/       ← tous les textes en anglais (langue par défaut, site à la racine /)
 src/content/fr/       ← tous les textes en français (site sous /fr/)
 src/content/es/       ← tous les textes en espagnol (site sous /es/)
-  site.json           ← dates affichées, pays, mots du bandeau doré, titre et description pour Google
+  site.json           ← dates affichées, pays, titre et description pour Google
   interface.json      ← menu, boutons, compte à rebours, messages du formulaire…
   presentation.json, pass.json, artistes.json, programme.json, lieu.json, videos.json, contact.json
                       ← titres et textes de chaque section
 src/i18n/langues.mjs  ← liste des langues du site (voir « Langues » ci-dessous)
 src/assets/           ← images (optimisées automatiquement en WebP/AVIF à la compilation)
-public/video/    ← vidéos du hero (servies telles quelles)
 src/components/  ← une section du site = un fichier
 src/styles/      ← couleurs (tokens.css), styles globaux, animations
 sources/         ← fichiers originaux lourds, NON versionnés (voir .gitignore)
@@ -199,13 +198,13 @@ Un prix inconnu peut s'écrire `"[PRIX]"` : le site affiche « Infos à venir »
 
 ## Animations
 
-- **En boucle (CSS, `src/styles/animations.css`)** : reflet doré, onde du bouton, logo qui flotte, confettis, bandeau défilant, zoom lent de l'image du hero.
+- **En boucle (CSS, `src/styles/animations.css`)** : reflet doré, onde du bouton, logo qui flotte.
 - **Apparition au défilement** (`src/scripts/reveal.ts`) : tout élément qui porte la classe `reveal` monte en fondu en arrivant à l'écran ;
   `style="--reveal-delay:120ms"` le décale (cascade des cartes). Sans JavaScript, tout reste affiché.
-- **Hero (GSAP, `src/scripts/hero.ts`)** : parallaxe (le fond descend moins vite, le contenu s'efface en quittant l'écran)
+- **Hero (GSAP, `src/scripts/hero.ts`)** : éclairs lumineux qui s'allument un par un, parallaxe (le fond descend moins vite, le contenu s'efface en quittant l'écran)
   et chiffres du compte à rebours qui défilent de 0 à leur valeur à l'arrivée.
 - **Moins d'animations** : si le visiteur l'a demandé dans son système (iPhone : Réglages › Accessibilité › Mouvement ;
-  Mac : Réglages › Accessibilité › Affichage), tout est coupé : pas de vidéo, de confettis, de parallaxe ni d'apparition, la page reste fixe et lisible.
+  Mac : Réglages › Accessibilité › Affichage), tout est coupé : éclairs fixes, pas de parallaxe ni d'apparition, la page reste fixe et lisible.
   Pour tester sans changer ses réglages : Chrome › outils de développement › ⋮ › More tools › Rendering › « Emulate CSS media feature prefers-reduced-motion ».
 
 ## Qualité (Lighthouse)
@@ -282,6 +281,4 @@ Redirection `www`, dans le tableau de bord Cloudflare :
 
 ## Médias
 
-- `public/video/hero.mp4` (1920 px, < 5 Mo) et `hero-mobile.mp4` (720 px, < 2 Mo) : H.264, sans son, 15 s.
-- `src/assets/img/hero-poster.jpg` : première image de la vidéo, affichée pendant le chargement.
-- Source actuelle : vidéo YouTube `Eoo4HzILB-M` (copie d'une vidéo Pexels). **Droits à confirmer avant la mise en ligne** : remplacer de préférence par l'original téléchargé sur pexels.com.
+- `src/assets/img/logo-wakanda-hero.png` : logo du hero, exporté de `Wakanda-vecto.pdf` (vectoriel) en 1600 px de large.

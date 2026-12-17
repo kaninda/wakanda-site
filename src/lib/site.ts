@@ -58,7 +58,6 @@ const schema = z.object({
     visibleSurGoogle: z.boolean(),
   }),
   liens: z.object({
-    linktree: urlOrTodo,
     facebook: urlOrTodo,
     instagram: urlOrTodo,
     youtube: urlOrTodo,
@@ -74,6 +73,9 @@ const schema = z.object({
  * et du hero mènent à la section Billetterie, qui affiche « Infos à venir ».
  */
 export const TODO_BILLETWEB_URL = urlOrTodo.parse('[TODO_BILLETWEB_URL]');
+
+/** Page Linktree du festival (tous nos liens) : hero et contact. Le QR code src/assets/img/qr-linktree.png y mène aussi. */
+export const LINKTREE_URL = 'https://linktr.ee/wakandafestival';
 
 const parsed = schema.safeParse(raw);
 if (!parsed.success) {
