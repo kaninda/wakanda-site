@@ -1,23 +1,22 @@
 ---
 /**
- * Billetterie : deux cartes de même hauteur, vendues séparément sur Billetweb.
- *  - « Full Pass » : prix « à partir de », contenu, pré-party non incluse, prix par paliers ;
- *  - « Chambre d'hôtel » : prix par nuit, contenu, hors taxe de séjour.
- * Textes : src/content/<langue>/pass.json ; prix : src/content/prix.json ;
+ * Pass & tarifs : trois pass (le Duo mis en avant), puis les chambres de l'hôtel et les extras.
+ * Tout se réserve sur Billetweb. Textes : src/content/<langue>/pass.json ; prix : src/content/prix.json ;
  * lien Billetweb : TODO_BILLETWEB_URL dans src/lib/site.ts ; nom de l'hôtel : src/content/site.json.
- * Tant que le lien est provisoire, « Infos à venir » remplace les boutons.
  */
 import { contenu, keepStars } from '../lib/content';
 import Texte from './Texte.astro';
 import { site, stars, link, TODO_BILLETWEB_URL } from '../lib/site';
 
 const { t, billetterie } = contenu(Astro.currentLocale);
-const { chambre } = billetterie;
+const { duo, homme, femme } = billetterie.pass;
+const { chambres, extras } = billetterie;
 const url = link(TODO_BILLETWEB_URL);
 
 const cartes = [
-  { ...billetterie, sousTitre: undefined, exclu: billetterie.preParty, note: billetterie.prix, bouton: t.cta.book },
-  { ...chambre, sousTitre: `${site.lieu.nom} ${stars}`, exclu: chambre.horsTaxe, note: undefined, bouton: t.cta.room },
+  { ...duo, vedette: true },
+  { ...homme, detail: undefined, badge: undefined, vedette: false },
+  { ...femme, detail: undefined, badge: undefined, vedette: false },
 ];
 ---
 
@@ -29,105 +28,225 @@ const cartes = [
     <div class="pass__grid">
       {
         cartes.map((c, i) => (
-          <article class="pass-card card reveal" style={`--reveal-delay:${i * 120}ms`}>
-            <h3 class="pass-card__name gold">{c.nom}</h3>
-            {c.sousTitre && <p class="pass-card__sub">{keepStars(c.sousTitre)}</p>}
-            <p class="pass-card__from"><Texte valeur={c.aPartirDe} /></p>
-            <ul class="pass-card__list">
-              {c.contenu.map((ligne) => (
-                <li><Texte valeur={ligne} /></li>
-              ))}
-            </ul>
-            <p class="pass-card__excl"><Texte valeur={c.exclu} /></p>
-            {c.note && <p class="pass-card__note"><Texte valeur={c.note} /></p>}
+          <article class:list={['pass-card card reveal', { 'pass-card--vedette': c.vedette }]} style={`--reveal-delay:${i * 120}ms`}>
+            {c.badge && <p class="pass-card__badge">{c.badge}</p>}
+            <h3 class="pass-card__name">{c.nom}</h3>
+            {c.detail && <p class="pass-card__detail">{c.detail}</p>}
+            <p class="pass-card__price gold"><Texte valeur={c.prix} /></p>
+            <p class="pass-card__period">{billetterie.periode}</p>
             {url.todo ? (
-              <p class="pass-card__note"><Texte /></p>
+              <p class="pass-card__period"><Texte /></p>
             ) : (
-              <a class="btn pulse pass-card__btn" href={url.href} target="_blank" rel="noopener">
-                {c.bouton}
+              <a class:list={['btn pass-card__btn', { pulse: c.vedette }]} href={url.href} target="_blank" rel="noopener">
+                {t.cta.book}
               </a>
             )}
           </article>
         ))
       }
     </div>
+
+    <h3 class="pass__heading reveal">{keepStars(chambres.titre.replace('{hotel}', `${site.lieu.nom} ${stars}`))}</h3>
+    <p class="pass__included reveal">{chambres.inclus}</p>
+    <div class="rooms">
+      {
+        chambres.liste.map((c, i) => (
+          <article class="room card reveal" style={`--reveal-delay:${i * 120}ms`}>
+            <h4 class="room__name">{c.nom}</h4>
+            <ul class="room__list">
+              {c.sejours.map((s) => (
+                <li class="room__stay">
+                  <span>
+                    <strong class="room__nights">{s.duree}</strong>
+                    <span class="room__detail">{s.detail}</span>
+                  </span>
+                  <strong class="room__price"><Texte valeur={s.prix} /></strong>
+                </li>
+              ))}
+            </ul>
+            {!url.todo && (
+              <a class="btn pass-card__btn" href={url.href} target="_blank" rel="noopener">
+                {t.cta.room}
+              </a>
+            )}
+          </article>
+        ))
+      }
+    </div>
+
+    <p class="pass__fees reveal">{billetterie.frais}</p>
+
+    <div class="extras reveal">
+      <h3 class="extras__title">{extras.titre}</h3>
+      <ul class="extras__list">
+        {extras.liste.map((e) => <li><Texte valeur={e} /></li>)}
+      </ul>
+    </div>
   </div>
 </section>
 
 <style>
-  /* Côte à côte sur ordinateur, l'une sous l'autre sur mobile ; toujours la même hauteur (lignes égales). */
-  .pass__grid {
+  /* Mobile : le Duo en premier, pleine largeur. Ordinateur : trois colonnes, le Duo plus large. */
+  .pass__grid,
+  .rooms {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    grid-auto-rows: 1fr;
     gap: 24px;
     max-width: 520px;
     margin-inline: auto;
   }
   @media (min-width: 860px) {
     .pass__grid {
+      grid-template-columns: minmax(0, 1.3fr) repeat(2, minmax(0, 1fr));
+      max-width: none;
+    }
+    .rooms {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      max-width: 1000px;
+      max-width: none;
     }
   }
 
-  .pass-card {
+  .pass-card,
+  .room {
     display: flex;
     flex-direction: column;
-    gap: 18px;
-    padding: clamp(24px, 7vw, 36px);
+    gap: 14px;
+    padding: clamp(24px, 3vw, 36px);
     border-radius: var(--r-card-lg);
     background: var(--c-night);
-    border: 2px solid var(--c-gold-deep);
+    border: 2px solid var(--c-border);
+  }
+  .pass-card {
+    justify-content: center;
+    padding-inline: 18px;
+    text-align: center;
+  }
+  .pass-card--vedette {
+    background: var(--c-card);
+    border-color: var(--c-gold);
+    box-shadow: 0 0 44px color-mix(in srgb, var(--c-bolt) 35%, transparent);
   }
 
+  .pass-card__badge {
+    align-self: center;
+    margin: 0;
+    padding: 6px 16px;
+    border-radius: var(--r-pill);
+    background: var(--gradient-gold-btn);
+    color: var(--c-on-gold);
+    font-size: 14px;
+    font-weight: 800;
+  }
   .pass-card__name {
     margin: 0;
-    font-size: clamp(30px, 9vw, 38px);
-    font-weight: 900;
-    line-height: 1.1;
-    text-align: center;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.2;
   }
-  .pass-card__sub {
-    margin: -8px 0 0;
-    text-align: center;
+  .pass-card--vedette .pass-card__name {
+    font-size: 32px;
+    font-weight: 900;
+  }
+  .pass-card__detail {
+    margin: -6px 0 0;
+    font-weight: 600;
     color: var(--c-text-2);
   }
-  .pass-card__from {
-    margin: -8px 0 0;
-    font-size: 20px;
-    font-weight: 800;
-    text-align: center;
-  }
-  .pass-card__excl {
+  .pass-card__price {
     margin: 0;
-    font-size: 14px;
-    font-style: italic;
+    font-size: 36px;
+    font-weight: 900;
+    line-height: 1.1;
+  }
+  .pass-card--vedette .pass-card__price {
+    font-size: clamp(44px, 5vw, 56px);
+  }
+  .pass-card__period {
+    margin: 0;
+    font-size: 15px;
+    text-wrap: balance;
     color: var(--c-text-3);
-  }
-  .pass-card__list {
-    margin: 0;
-    padding-left: 20px;
-    line-height: 1.7;
-    color: var(--c-text-3);
-  }
-  .pass-card__list li + li {
-    margin-top: 6px;
-  }
-  .pass-card__list li::marker {
-    color: var(--c-gold);
-  }
-  .pass-card__note {
-    margin: 0;
-    padding-top: 16px;
-    border-top: 1px solid var(--c-border-2);
-    font-weight: 600;
-    text-align: center;
-    color: var(--c-text);
   }
   .pass-card__btn {
     align-self: center;
-    margin-top: auto;
+    margin-top: 8px;
     font-size: 15px;
+  }
+
+  .pass__heading {
+    margin: 56px 0 0;
+    font-size: clamp(22px, 5vw, 28px);
+    font-weight: 800;
+    line-height: 1.3;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .pass__included {
+    margin: 8px 0 24px;
+    text-align: center;
+    color: var(--c-text-2);
+  }
+
+  .room__name {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 800;
+  }
+  .room__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .room__stay {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 14px;
+    border-top: 1px solid var(--c-border);
+  }
+  .room__nights,
+  .room__detail {
+    display: block;
+  }
+  .room__detail {
+    font-size: 15px;
+    color: var(--c-text-3);
+  }
+  .room__price {
+    flex-shrink: 0;
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--c-gold);
+  }
+  .room .pass-card__btn {
+    margin-top: auto;
+  }
+
+  .pass__fees {
+    margin: 32px 0 0;
+    font-weight: 600;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .extras {
+    margin-top: 32px;
+    text-align: center;
+  }
+  .extras__title {
+    margin: 0 0 8px;
+    font-size: 18px;
+    font-weight: 800;
+  }
+  .extras__list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 32px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--c-text-3);
   }
 </style>

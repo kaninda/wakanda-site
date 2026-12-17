@@ -1,23 +1,50 @@
 {
-  "titre": "Tickets",
-  "sousTitre": "Official ticketing on Billetweb",
-  "nom": "Full Pass",
-  "aPartirDe": "from {prix}",
-  "contenu": [
-    "Access to the whole festival, Friday to Monday",
-    "Bachata and Kizomba: both areas open to you",
-    "Man, Woman or Couple pass"
-  ],
-  "preParty": "Thursday pre-party not included.",
-  "prix": "Prices go up in tiers: book early to get the best price.",
-  "chambre": {
-    "nom": "Hotel room",
-    "aPartirDe": "from {prix} / night",
-    "contenu": [
-      "Rooms right at the festival venue",
-      "Single or double rooms (king bed or twin beds)",
-      "Stays of 2 to 4 nights"
-    ],
-    "horsTaxe": "Excluding tourist tax."
+  "titre": "Passes & prices",
+  "sousTitre": "Kizomba from Friday 4 pm to Monday 6 am.",
+  "periode": "Friday 4 pm → Monday 6 am, no pre-party",
+  "pass": {
+    "duo": {
+      "nom": "Duo Pass",
+      "detail": "1 man + 1 woman",
+      "badge": "Best price for two"
+    },
+    "homme": {
+      "nom": "Full Pass Men"
+    },
+    "femme": {
+      "nom": "Full Pass Women"
+    }
+  },
+  "chambres": {
+    "titre": "Rooms at {hotel}",
+    "inclus": "Breakfast included, city tax not included.",
+    "simple": {
+      "nom": "Single room",
+      "nuits2": {
+        "duree": "2 nights",
+        "detail": "Fri–Sun or Sat–Mon"
+      },
+      "nuits3": {
+        "duree": "3 nights",
+        "detail": "Fri–Mon"
+      }
+    },
+    "double": {
+      "nom": "Double room",
+      "nuits2": {
+        "duree": "2 nights",
+        "detail": "Fri–Sun or Sat–Mon, king or twin beds"
+      },
+      "nuits3": {
+        "duree": "3 nights",
+        "detail": "Fri–Mon, king bed"
+      }
+    }
+  },
+  "frais": "Prices include booking fees. Book rooms with your pass on Billetweb.",
+  "extras": {
+    "titre": "Extras",
+    "boissons": "Drink cards: {petite} or {grande}",
+    "changementNom": "Name change: {prix}"
   }
 }

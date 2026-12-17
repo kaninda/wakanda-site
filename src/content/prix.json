@@ -1,4 +1,22 @@
 {
-  "fullPass": "107,39",
-  "chambreParNuit": "100"
+  "pass": {
+    "duo": "267,53",
+    "homme": "137,99",
+    "femme": "137,99"
+  },
+  "chambres": {
+    "simple": {
+      "nuits2": "284",
+      "nuits3": "424"
+    },
+    "double": {
+      "nuits2": "321",
+      "nuits3": "479"
+    }
+  },
+  "extras": {
+    "boissonPetite": "5",
+    "boissonGrande": "10",
+    "changementNom": "20,69"
+  }
 }

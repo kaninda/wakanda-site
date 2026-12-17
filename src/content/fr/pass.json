@@ -1,23 +1,50 @@
 {
-  "titre": "Billetterie",
-  "sousTitre": "Billetterie officielle sur Billetweb",
-  "nom": "Full Pass",
-  "aPartirDe": "à partir de {prix}",
-  "contenu": [
-    "Accès à tout le festival, du vendredi au lundi",
-    "Bachata et Kizomba : accès aux deux espaces",
-    "Pass Homme, Femme ou Couple"
-  ],
-  "preParty": "Pré-party du jeudi non incluse.",
-  "prix": "Prix évolutifs par paliers : réserve tôt pour avoir le meilleur prix.",
-  "chambre": {
-    "nom": "Chambre d'hôtel",
-    "aPartirDe": "à partir de {prix} / nuit",
-    "contenu": [
-      "Chambres sur le lieu du festival",
-      "Chambres simples ou doubles (grand lit ou lits jumeaux)",
-      "Séjours de 2 à 4 nuits"
-    ],
-    "horsTaxe": "Hors taxe de séjour."
+  "titre": "Pass & tarifs",
+  "sousTitre": "Kizomba du vendredi 16 h au lundi 6 h.",
+  "periode": "Vendredi 16 h → lundi 6 h, sans pré-party",
+  "pass": {
+    "duo": {
+      "nom": "Pass Duo",
+      "detail": "1 homme + 1 femme",
+      "badge": "Le meilleur prix à deux"
+    },
+    "homme": {
+      "nom": "Full Pass Homme"
+    },
+    "femme": {
+      "nom": "Full Pass Femme"
+    }
+  },
+  "chambres": {
+    "titre": "Chambres au {hotel}",
+    "inclus": "Petit-déjeuner inclus, taxe de séjour non incluse.",
+    "simple": {
+      "nom": "Chambre simple",
+      "nuits2": {
+        "duree": "2 nuits",
+        "detail": "ven.–dim. ou sam.–lun."
+      },
+      "nuits3": {
+        "duree": "3 nuits",
+        "detail": "ven.–lun."
+      }
+    },
+    "double": {
+      "nom": "Chambre double",
+      "nuits2": {
+        "duree": "2 nuits",
+        "detail": "ven.–dim. ou sam.–lun., lit king size ou lits jumeaux"
+      },
+      "nuits3": {
+        "duree": "3 nuits",
+        "detail": "ven.–lun., lit king size"
+      }
+    }
+  },
+  "frais": "Les prix incluent les frais de réservation. Réserve ta chambre avec ton pass sur Billetweb.",
+  "extras": {
+    "titre": "Extras",
+    "boissons": "Cartes boissons : {petite} ou {grande}",
+    "changementNom": "Changement de nom : {prix}"
   }
 }

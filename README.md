@@ -43,7 +43,7 @@ Cahier des charges : [BRIEF.md](docs/archive-malta/BRIEF.md) · Maquette validé
 ```
 src/content/          ← informations communes à toutes les langues (fichiers JSON)
   site.json           ← nom, dates exactes, hôtel, liens (réseaux, email, Google Maps), « visibleSurGoogle »
-  prix.json           ← prix « à partir de » : Full Pass et chambre par nuit (à mettre à jour à chaque palier Billetweb)
+  prix.json           ← prix des pass, des chambres et des extras (à recopier depuis Billetweb)
   artistes.json       ← line-up (professeurs et DJs) : noms et photos
   videos.json         ← vidéos : liens YouTube et titres
   contact.json        ← service et clé du formulaire
@@ -132,42 +132,23 @@ Deux sections, **Professeurs** puis **DJs**, chacune avec un carrousel « coverf
 
 ## Billetterie (Billetweb)
 
-La billetterie est sur **Billetweb** : https://www.billetweb.fr/malta-dance-congress-2027-1st-edition-all-in-one
-(constante `TODO_BILLETWEB_URL` dans `src/lib/site.ts`, utilisée par les boutons du menu, du hero et de la section Billetterie).
+La billetterie est sur **Billetweb** : https://www.billetweb.fr/wakanda-festival-2027-6th-edition-all-in-one
+(constante `TODO_BILLETWEB_URL` dans `src/lib/site.ts`, utilisée par les boutons du menu, du hero et de la section Pass & tarifs).
 
-Sur Billetweb, il y a **deux achats séparés** : le **Full Pass** (Homme, Femme ou Couple) et les **chambres** du Paradise Bay
-(prix par nuit). L'hôtel n'est **pas** inclus dans le pass.
+- La section affiche les **pass** (Duo mis en avant, Homme, Femme), les **chambres** (prix du séjour de 2 ou 3 nuits) et les **extras**.
+- Textes : `src/content/<langue>/pass.json`, dans les 3 langues.
+- Prix : `src/content/prix.json`, une seule fois pour toutes les langues, sans le symbole €, avec une virgule ou un point.
+  Ils s'affichent au format de la langue (« 137,99 € » en français et en espagnol, « €137.99 » en anglais).
 
-- La section affiche **deux cartes de même hauteur** (côte à côte sur ordinateur, l'une sous l'autre sur mobile),
-  chacune avec un bouton vers Billetweb :
-  - **Full Pass** : « à partir de X € », ce qu'il comprend, « pré-party du jeudi non incluse », « prix évolutifs, réserve tôt » ;
-  - **Chambre d'hôtel** : « à partir de X € / nuit », types de chambres, durée des séjours, « hors taxe de séjour »
-    (rubrique `"chambre"` de `pass.json`).
-- Textes (nom du pass, liste « ce que comprend le pass », pré-party, phrase sur les prix, carte chambre) :
-  `src/content/<langue>/pass.json`, dans les 3 langues ; `{prix}` y est remplacé automatiquement par le prix, au format de la langue
-  (« 107,39 € » en français et en espagnol, « €107.39 » en anglais).
+### Mettre à jour les prix
 
-### Mettre à jour les prix à chaque palier
-
-Les prix augmentent par paliers sur Billetweb (la page de l'événement annonce la date du prochain palier). Après chaque palier :
-
-1. ouvrir la boutique : https://www.billetweb.fr/shop.php?event=malta-dance-congress-2027-1st-edition-all-in-one ;
-2. **Full Pass** : relever le prix du « Full Pass Man » ou « Full Pass Woman » (le même pour les deux ; le pass Couple n'est pas pris) ;
-3. **Chambre par nuit** : le site affiche un prix rond, **100 € / nuit, hors taxe de séjour**, choisi par l'organisateur.
-   Ne le modifier que si ce prix d'appel change. Pour le comparer à la boutique, diviser le prix d'une chambre par son nombre de nuits
-   (au 15/12/2026, la moins chère : chambre simple 4 nuits à 417 €, soit 104,25 € / nuit) ;
-4. écrire les deux nombres dans `src/content/prix.json`, sans le symbole €, avec une virgule ou un point :
-   ```
-   {
-     "fullPass": "107,39",
-     "chambreParNuit": "100"
-   }
-   ```
-5. `npm run dev` pour vérifier, puis commit + push (ex. `git commit -m "Prix palier 2"`).
+1. ouvrir la boutique : https://www.billetweb.fr/shop.php?event=wakanda-festival-2027-6th-edition-all-in-one ;
+2. recopier les prix dans `src/content/prix.json` ;
+3. `npm run dev` pour vérifier, puis commit + push.
 
 Un prix inconnu peut s'écrire `"[PRIX]"` : le site affiche « Infos à venir » à la place du prix et `npm run todo` le signale.
 - Textes des boutons : `"cta"` dans `src/content/<langue>/interface.json` (`book` = pass, `room` = chambre).
-- Le bouton « Réserver mon pass » du menu descend à cette section ; les liens vers d'autres sites (Billetweb, Linktree,
+- Le bouton « Réserver mon pass » du menu ouvre Billetweb ; les liens vers d'autres sites (Billetweb, Linktree,
   réseaux sociaux, Google Maps, YouTube) s'ouvrent dans un nouvel onglet.
 
 ## Programme et lieu

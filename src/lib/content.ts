@@ -3,7 +3,7 @@
  * un champ manquant arrête `npm run build` avec un message clair.
  *
  * Deux sortes de fichiers :
- *  - src/content/*.json : informations communes à toutes les langues (prix « à partir de », photos, liens YouTube, clé du formulaire) ;
+ *  - src/content/*.json : informations communes à toutes les langues (prix, photos, liens YouTube, clé du formulaire) ;
  *  - src/content/<langue>/*.json : les textes d'une langue (titres, paragraphes, boutons…),
  *    avec les mêmes fichiers dans chaque dossier de langue.
  *
@@ -37,17 +37,21 @@ const httpsOrTodo = z.string().refine((v) => isTodo(v) || /^https:\/\//.test(v),
 
 // ------------------------------------------------------------------ Informations communes
 
-/** Prix « à partir de », à recopier depuis la boutique Billetweb à chaque palier (voir README). */
+/** Prix à recopier depuis la boutique Billetweb, frais de réservation inclus (voir README). */
 const prixNombre = z.string().refine((v) => isTodo(v) || /^\d+([,.]\d{1,2})?$/.test(v.trim()), {
   message: 'doit être un nombre en euros, sans le symbole (ex. 107,39 ou 99) ou une valeur provisoire entre crochets',
 });
 const prix = parse(
   'prix.json',
   z.object({
-    /** Full Pass le moins cher (Homme ou Femme), en euros. */
-    fullPass: prixNombre,
-    /** Chambre : prix d'appel par nuit, en euros, hors taxe de séjour. */
-    chambreParNuit: prixNombre,
+    pass: z.object({ duo: prixNombre, homme: prixNombre, femme: prixNombre }),
+    /** Prix du séjour entier (2 ou 3 nuits), petit-déjeuner inclus, hors taxe de séjour. */
+    chambres: z.object({
+      simple: z.object({ nuits2: prixNombre, nuits3: prixNombre }),
+      double: z.object({ nuits2: prixNombre, nuits3: prixNombre }),
+    }),
+    /** Cartes boissons (valeur de la carte) et changement de nom sur un pass. */
+    extras: z.object({ boissonPetite: prixNombre, boissonGrande: prixNombre, changementNom: prixNombre }),
   }),
   prixCommun,
 );
@@ -61,8 +65,8 @@ function euros(valeur: string, locale: string) {
   const decimales = Number.isInteger(n) ? 0 : 2;
   return new Intl.NumberFormat(locale, { style: 'currency', currency: 'EUR', currencyDisplay: 'narrowSymbol', minimumFractionDigits: decimales, maximumFractionDigits: decimales }).format(n);
 }
-/** Remplace {prix} dans un texte. Prix provisoire : tout le texte le devient (« Infos à venir » plutôt que « à partir de … »). */
-const avecPrix = (texte: string, valeur: string, locale: string) => isTodo(valeur) ? valeur : texte.replace('{prix}', euros(valeur, locale));
+/** Prix prêt à afficher. Un prix provisoire reste tel quel (« Infos à venir » à l'écran). */
+const afficherPrix = (valeur: string, locale: string) => (isTodo(valeur) ? valeur : euros(valeur, locale));
 
 /** Toutes les images d'un dossier de src/assets, indexées par nom de fichier (ex. « dj-shark.jpg »). */
 function imagesIn(modules: Record<string, { default: ImageMetadata }>) {
@@ -202,27 +206,35 @@ function chargerLangue(langue: Langue) {
     }),
   );
 
+  const sejour = z.object({ duree: z.string(), detail: z.string() });
+  const chambreTextes = z.object({ nom: z.string(), nuits2: sejour, nuits3: sejour });
   const pass = lire(
     'pass',
     z.object({
       titre: z.string(),
       sousTitre: z.string(),
-      nom: z.string(),
-      /** Prix sous le nom, avec {prix} remplacé par le Full Pass de src/content/prix.json. */
-      aPartirDe: z.string().includes('{prix}'),
-      /** Ce que comprend le pass, une ligne par élément. */
-      contenu: z.array(z.string()).min(1),
-      /** Ce qui n'est pas inclus (pré-party du jeudi). */
-      preParty: z.string(),
-      /** Phrase sous la liste : prix évolutifs, réserver tôt. */
-      prix: z.string(),
-      /** Carte « chambre d'hôtel », vendue à part sur Billetweb. */
-      chambre: z.object({
-        nom: z.string(),
-        /** {prix} = chambre par nuit de src/content/prix.json. */
-        aPartirDe: z.string().includes('{prix}'),
-        contenu: z.array(z.string()).min(1),
-        horsTaxe: z.string(),
+      /** Validité des pass, affichée sur chaque carte. */
+      periode: z.string(),
+      pass: z.object({
+        /** Pass mis en avant. */
+        duo: z.object({ nom: z.string(), detail: z.string(), badge: z.string() }),
+        homme: z.object({ nom: z.string() }),
+        femme: z.object({ nom: z.string() }),
+      }),
+      chambres: z.object({
+        /** {hotel} = nom de l'hôtel de src/content/site.json. */
+        titre: z.string().includes('{hotel}'),
+        /** Petit-déjeuner et taxe de séjour. */
+        inclus: z.string(),
+        simple: chambreTextes,
+        double: chambreTextes,
+      }),
+      /** Frais de réservation inclus, chambres à réserver avec le pass. */
+      frais: z.string(),
+      extras: z.object({
+        titre: z.string(),
+        boissons: z.string().includes('{petite}').includes('{grande}'),
+        changementNom: z.string().includes('{prix}'),
       }),
     }),
   );
@@ -246,11 +258,34 @@ function chargerLangue(langue: Langue) {
         cartes: z.array(z.object({ titre: z.string(), texte: z.string() })).min(1),
       }),
     ),
-    /** Billetterie : un seul Full Pass, prix « à partir de » (src/content/prix.json), chambres vendues à part. */
+    /** Pass, chambres et extras : textes de pass.json, prix de src/content/prix.json. */
     billetterie: {
       ...pass,
-      aPartirDe: avecPrix(pass.aPartirDe, prix.fullPass, locale),
-      chambre: { ...pass.chambre, aPartirDe: avecPrix(pass.chambre.aPartirDe, prix.chambreParNuit, locale) },
+      pass: {
+        duo: { ...pass.pass.duo, prix: afficherPrix(prix.pass.duo, locale) },
+        homme: { ...pass.pass.homme, prix: afficherPrix(prix.pass.homme, locale) },
+        femme: { ...pass.pass.femme, prix: afficherPrix(prix.pass.femme, locale) },
+      },
+      chambres: {
+        titre: pass.chambres.titre,
+        inclus: pass.chambres.inclus,
+        liste: (['simple', 'double'] as const).map((type) => ({
+          nom: pass.chambres[type].nom,
+          sejours: (['nuits2', 'nuits3'] as const).map((n) => ({
+            ...pass.chambres[type][n],
+            prix: afficherPrix(prix.chambres[type][n], locale),
+          })),
+        })),
+      },
+      extras: {
+        titre: pass.extras.titre,
+        liste: [
+          pass.extras.boissons
+            .replace('{petite}', afficherPrix(prix.extras.boissonPetite, locale))
+            .replace('{grande}', afficherPrix(prix.extras.boissonGrande, locale)),
+          pass.extras.changementNom.replace('{prix}', afficherPrix(prix.extras.changementNom, locale)),
+        ],
+      },
     },
     artistes: {
       profs: { ...artistesTextes.profs, artistes: artistesListe.profs },

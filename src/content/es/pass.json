@@ -1,23 +1,50 @@
 {
-  "titre": "Entradas",
-  "sousTitre": "Venta oficial de entradas en Billetweb",
-  "nom": "Full Pass",
-  "aPartirDe": "desde {prix}",
-  "contenu": [
-    "Acceso a todo el festival, de viernes a lunes",
-    "Bachata y Kizomba: acceso a las dos áreas",
-    "Pase Hombre, Mujer o Pareja"
-  ],
-  "preParty": "Pre-party del jueves no incluida.",
-  "prix": "Los precios suben por tramos: reserva pronto para conseguir el mejor precio.",
-  "chambre": {
-    "nom": "Habitación de hotel",
-    "aPartirDe": "desde {prix} / noche",
-    "contenu": [
-      "Habitaciones en el mismo lugar del festival",
-      "Habitaciones individuales o dobles (cama king o dos camas)",
-      "Estancias de 2 a 4 noches"
-    ],
-    "horsTaxe": "Tasa turística no incluida."
+  "titre": "Pases y precios",
+  "sousTitre": "Kizomba del viernes a las 16:00 al lunes a las 6:00.",
+  "periode": "Viernes 16:00 → lunes 6:00, sin pre-party",
+  "pass": {
+    "duo": {
+      "nom": "Pase Dúo",
+      "detail": "1 hombre + 1 mujer",
+      "badge": "El mejor precio para dos"
+    },
+    "homme": {
+      "nom": "Full Pass Hombre"
+    },
+    "femme": {
+      "nom": "Full Pass Mujer"
+    }
+  },
+  "chambres": {
+    "titre": "Habitaciones en el {hotel}",
+    "inclus": "Desayuno incluido, tasa turística no incluida.",
+    "simple": {
+      "nom": "Habitación individual",
+      "nuits2": {
+        "duree": "2 noches",
+        "detail": "vie.–dom. o sáb.–lun."
+      },
+      "nuits3": {
+        "duree": "3 noches",
+        "detail": "vie.–lun."
+      }
+    },
+    "double": {
+      "nom": "Habitación doble",
+      "nuits2": {
+        "duree": "2 noches",
+        "detail": "vie.–dom. o sáb.–lun., cama king o dos camas"
+      },
+      "nuits3": {
+        "duree": "3 noches",
+        "detail": "vie.–lun., cama king"
+      }
+    }
+  },
+  "frais": "Los precios incluyen los gastos de gestión. Reserva tu habitación con tu pase en Billetweb.",
+  "extras": {
+    "titre": "Extras",
+    "boissons": "Tarjetas de bebidas: {petite} o {grande}",
+    "changementNom": "Cambio de nombre: {prix}"
   }
 }

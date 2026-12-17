@@ -6,7 +6,7 @@
 - Lieu : **Van der Valk Hotel Paris CDG Airport ★★★★**
 - Organisateur : **Danse Thérapie No Limit**
 - Danse : Kizomba uniquement. Jamais de Bachata (héritage Malte à supprimer).
-- Billetterie : Billetweb — lien pas encore connu → utiliser `TODO_BILLETWEB_URL` (une seule constante, jamais en dur dans les composants)
+- Billetterie : https://www.billetweb.fr/wakanda-festival-2027-6th-edition-all-in-one → constante `TODO_BILLETWEB_URL` de `src/lib/site.ts` (jamais en dur dans les composants)
 - URL provisoire : `https://wakanda-site.pages.dev` (domaine définitif décidé plus tard)
 
 ## Origine du code
@@ -46,7 +46,7 @@ Tout contenu propre à Malte (nom, dates, Paradise Bay, maltadancecongress.com, 
 - [x] 3. Line-up artistes
 - [x] 4. Programme
 - [x] 5. Hôtel / lieu / accès (CDG)
-- [ ] 6. Pass & tarifs (lien Billetweb) ; T-shirt Wakanda officiel : option payante, non incluse dans le pass, en vente au stand et sur la billetterie
+- [x] 6. Pass & tarifs (lien Billetweb) ; T-shirt Wakanda officiel : option payante, non incluse dans le pass, disponible au stand du festival
 - [ ] 7. FAQ
 - [ ] 8. Footer (Danse Thérapie No Limit, réseaux)
 - [ ] 9. SEO, favicon, images OG, nettoyage final, npm audit (4 vulnérabilités modérées), Repasser visibleSurGoogle à true, Horaires des soirées et des cours (à fournir)
@@ -54,6 +54,5 @@ Tout contenu propre à Malte (nom, dates, Paradise Bay, maltadancecongress.com, 
 ## Traces de Malte par étape
 | Étape | Traces |
 |---|---|
-| 6. Pass | « Bachata et Kizomba » dans `pass.json` (3 langues), prix Malte (107,39 € et 100 €/nuit), pré-party du jeudi, pass du vendredi au lundi |
 | 8. Footer / contact | « Malta » dans `contact.ts` |
 | 9. SEO | `og.html` à refaire : il pointe vers `logo-malta.png` et `hero-poster.jpg`, supprimés à l'étape 2 (ne pas lancer `npm run icons` avant), favicon « M », 3 images OG, `package.json`, `package-lock.json`, `README.md` |

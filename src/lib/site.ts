@@ -70,10 +70,8 @@ const schema = z.object({
 
 /**
  * Lien de la billetterie Billetweb : la seule adresse à changer, utilisée par tous les boutons de réservation.
- * Provisoire : remplacer le texte entre crochets par l'adresse https:// de la boutique. D'ici là, les boutons du menu
- * et du hero mènent à la section Billetterie, qui affiche « Infos à venir ».
  */
-export const TODO_BILLETWEB_URL = urlOrTodo.parse('[TODO_BILLETWEB_URL]');
+export const TODO_BILLETWEB_URL = urlOrTodo.parse('https://www.billetweb.fr/wakanda-festival-2027-6th-edition-all-in-one');
 
 /** Page Linktree du festival (tous nos liens) : hero et contact. Le QR code src/assets/img/qr-linktree.png y mène aussi. */
 export const LINKTREE_URL = 'https://linktr.ee/wakandafestival';
