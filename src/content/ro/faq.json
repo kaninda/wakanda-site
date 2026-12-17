@@ -1,0 +1,93 @@
+{
+  "titre": "FAQ",
+  "themes": [
+    {
+      "titre": "Festival",
+      "questions": [
+        {
+          "question": "Când începe și când se termină festivalul?",
+          "reponse": "De vineri, 19 februarie 2027, ora 16:00, până luni, 22 februarie, ora 6:00. Nu există pre-party."
+        },
+        {
+          "question": "Ce dans se dansează?",
+          "reponse": "100% Kizomba."
+        },
+        {
+          "question": "Ce înseamnă „All in One”?",
+          "reponse": "Camera ta, atelierele și petrecerile sunt toate în același hotel: {hotel}."
+        },
+        {
+          "question": "Sunt la început. Pot să vin?",
+          "reponse": "Da, începătorii sunt bineveniți."
+        },
+        {
+          "question": "Există o vârstă minimă?",
+          "reponse": "Nu."
+        }
+      ]
+    },
+    {
+      "titre": "Pass-uri și plată",
+      "questions": [
+        {
+          "question": "Ce este Duo Pass?",
+          "reponse": "Un singur pass pentru un bărbat și o femeie împreună. Nu este valabil pentru doi bărbați sau două femei."
+        },
+        {
+          "question": "Pot plăti în rate?",
+          "reponse": "Nu, plătești integral la rezervare."
+        },
+        {
+          "question": "Am cumpărat un pass, dar nu pot veni. Îl pot ceda?",
+          "reponse": "Da, cu opțiunea „Schimbare de nume” de pe Billetweb ({changementNom})."
+        },
+        {
+          "question": "Pot primi banii înapoi?",
+          "reponse": "Nu, pass-urile nu sunt rambursabile. Îți poți ceda pass-ul cu opțiunea „Schimbare de nume”."
+        }
+      ]
+    },
+    {
+      "titre": "Camere și acces",
+      "questions": [
+        {
+          "question": "Cum rezerv o cameră?",
+          "reponse": "Adaug-o la pass-ul tău pe Billetweb. Camerele sunt disponibile pentru 2 nopți (vin.–dum. sau sâm.–lun.) sau 3 nopți (vin.–lun.), cu mic dejun inclus. Taxa de oraș nu este inclusă."
+        },
+        {
+          "question": "Cum ajung de la aeroport?",
+          "reponse": "Hotelul este la aproximativ 13 minute de Paris-CDG și oferă transfer gratuit.",
+          "lien": {
+            "href": "#lieu",
+            "texte": "Vezi secțiunea Locație"
+          }
+        },
+        {
+          "question": "Există parcare?",
+          "reponse": "Da, pe loc. Rezerv-o pe Billetweb: tot weekendul (8 tichete intrare/ieșire) sau o singură ieșire."
+        }
+      ]
+    },
+    {
+      "titre": "La fața locului",
+      "questions": [
+        {
+          "question": "Există un dress code?",
+          "reponse": "Da, câte o temă pentru fiecare petrecere. Vezi secțiunea Program."
+        },
+        {
+          "question": "Unde găsesc tricoul oficial Wakanda?",
+          "reponse": "La standul festivalului."
+        },
+        {
+          "question": "Cum plătesc băuturile?",
+          "reponse": "Cu cardul bancar la bar sau cu carduri de băuturi cumpărate în avans pe Billetweb.",
+          "lien": {
+            "href": "#pass",
+            "texte": "Vezi secțiunea Pass-uri"
+          }
+        }
+      ]
+    }
+  ]
+}

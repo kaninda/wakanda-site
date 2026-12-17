@@ -1,0 +1,27 @@
+{
+  "titre": "La location",
+  "photoAlt": "L'atrio dell'hotel con il tetto in vetro e i tavoli del ristorante tra gli alberi",
+  "accroche": "All-in-one: camera, lezioni e serate nello stesso hotel.",
+  "acces": {
+    "avion": {
+      "titre": "In aereo",
+      "infos": [
+        "Aeroporto Paris-CDG: a ~13 min",
+        "Navetta dell'hotel gratuita"
+      ]
+    },
+    "train": {
+      "titre": "In treno",
+      "infos": [
+        "Stazione TGV Aéroport CDG: ~7 min in auto",
+        "RER B Parc des Expositions: ~3 min in auto"
+      ]
+    },
+    "voiture": {
+      "titre": "In auto",
+      "infos": [
+        "Parcheggio in loco, prenotabile su Billetweb"
+      ]
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "titre": "FAQ",
+  "themes": [
+    {
+      "titre": "Festival",
+      "questions": [
+        {
+          "question": "Quando inizia e finisce il festival?",
+          "reponse": "Da venerdì 19 febbraio 2027 alle 16:00 a lunedì 22 febbraio alle 6:00. Non c'è pre-party."
+        },
+        {
+          "question": "Che ballo si balla?",
+          "reponse": "100% Kizomba."
+        },
+        {
+          "question": "Cosa vuol dire “All in One”?",
+          "reponse": "La tua camera, i workshop e le serate sono tutti nello stesso hotel: {hotel}."
+        },
+        {
+          "question": "Sono alle prime armi. Posso venire?",
+          "reponse": "Sì, i principianti sono i benvenuti."
+        },
+        {
+          "question": "C'è un'età minima?",
+          "reponse": "No."
+        }
+      ]
+    },
+    {
+      "titre": "Pass e pagamento",
+      "questions": [
+        {
+          "question": "Cos'è il Duo Pass?",
+          "reponse": "Un unico pass per un uomo e una donna insieme. Non è valido per due uomini o due donne."
+        },
+        {
+          "question": "Posso pagare a rate?",
+          "reponse": "No, paghi l'intero importo al momento della prenotazione."
+        },
+        {
+          "question": "Ho comprato un pass ma non posso venire. Posso cederlo?",
+          "reponse": "Sì, con l'opzione “Cambio nome” su Billetweb ({changementNom})."
+        },
+        {
+          "question": "Posso avere un rimborso?",
+          "reponse": "No, i pass non sono rimborsabili. Puoi cedere il tuo pass con l'opzione “Cambio nome”."
+        }
+      ]
+    },
+    {
+      "titre": "Camere e come arrivare",
+      "questions": [
+        {
+          "question": "Come si prenota una camera?",
+          "reponse": "Aggiungila al tuo pass su Billetweb. Le camere sono disponibili per 2 notti (ven–dom o sab–lun) o 3 notti (ven–lun), colazione inclusa. La tassa di soggiorno non è inclusa."
+        },
+        {
+          "question": "Come ci arrivo dall'aeroporto?",
+          "reponse": "L'hotel è a circa 13 minuti da Paris-CDG e offre una navetta gratuita.",
+          "lien": {
+            "href": "#lieu",
+            "texte": "Vai alla sezione Location"
+          }
+        },
+        {
+          "question": "C'è un parcheggio?",
+          "reponse": "Sì, in loco. Prenotalo su Billetweb: tutto il weekend (8 ticket entrata/uscita) o una sola uscita."
+        }
+      ]
+    },
+    {
+      "titre": "In loco",
+      "questions": [
+        {
+          "question": "C'è un dress code?",
+          "reponse": "Sì, un tema per ogni serata. Vai alla sezione Programma."
+        },
+        {
+          "question": "Dove trovo la maglietta ufficiale Wakanda?",
+          "reponse": "Allo stand del festival."
+        },
+        {
+          "question": "Come pago le bevande?",
+          "reponse": "Con carta al bar, oppure con le drink card acquistate in anticipo su Billetweb.",
+          "lien": {
+            "href": "#pass",
+            "texte": "Vai alla sezione Pass"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "titre": "Willkommen in Wakanda",
+  "paragraphes": [
+    "Vier Tage lang wird das Van der Valk Hotel Paris CDG Airport zu einem Königreich, und seine Sprache ist Kizomba.",
+    "In seiner 6. Edition bringt das Wakanda Festival Tänzer aus aller Welt zu einem All-in-one-Erlebnis zusammen: dein Zimmer, deine Workshops und deine Partys, alles unter einem Dach. Keine Taxis, keine verlorene Zeit. Nur Tanzen, vom ersten Kurs bis zum letzten Song.",
+    "Betritt das Königreich, zieh dich passend an und lass dich von der Musik mitreißen."
+  ],
+  "cartes": [
+    {
+      "titre": "Workshops",
+      "texte": "Lerne von einigen der beliebtesten Kizomba-Paare der Szene."
+    },
+    {
+      "titre": "Partys",
+      "texte": "12 DJs halten die Tanzfläche am Leben, Nacht für Nacht."
+    },
+    {
+      "titre": "Dresscode",
+      "texte": "Jede Party hat ihr Motto, von der Vibranium Night bis zur Royal Assembly. Schau ins Programm und pack deine Outfits ein."
+    }
+  ]
+}

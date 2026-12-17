@@ -1,0 +1,27 @@
+{
+  "titre": "Die Location",
+  "photoAlt": "Das Atrium des Hotels mit Glasdach und Restauranttischen zwischen Bäumen",
+  "accroche": "All-in-one: Zimmer, Kurse und Partys im selben Hotel.",
+  "acces": {
+    "avion": {
+      "titre": "Mit dem Flugzeug",
+      "infos": [
+        "Flughafen Paris-CDG: ca. 13 Min.",
+        "Kostenloser Hotel-Shuttle"
+      ]
+    },
+    "train": {
+      "titre": "Mit dem Zug",
+      "infos": [
+        "TGV-Bahnhof Aéroport CDG: ca. 7 Min. mit dem Auto",
+        "RER B Parc des Expositions: ca. 3 Min. mit dem Auto"
+      ]
+    },
+    "voiture": {
+      "titre": "Mit dem Auto",
+      "infos": [
+        "Parkplatz vor Ort, buchbar auf Billetweb"
+      ]
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "titre": "Locația",
+  "photoAlt": "Atriumul hotelului cu acoperiș de sticlă și mesele restaurantului printre copaci",
+  "accroche": "All-in-one: cameră, cursuri și petreceri în același hotel.",
+  "acces": {
+    "avion": {
+      "titre": "Cu avionul",
+      "infos": [
+        "Aeroportul Paris-CDG: la ~13 min",
+        "Transfer gratuit al hotelului"
+      ]
+    },
+    "train": {
+      "titre": "Cu trenul",
+      "infos": [
+        "Gara TGV Aéroport CDG: ~7 min cu mașina",
+        "RER B Parc des Expositions: ~3 min cu mașina"
+      ]
+    },
+    "voiture": {
+      "titre": "Cu mașina",
+      "infos": [
+        "Parcare pe loc, rezervabilă pe Billetweb"
+      ]
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "titre": "Pass-uri și prețuri",
+  "sousTitre": "Kizomba de vineri de la 16:00 până luni la 6:00.",
+  "periode": "Vineri 16:00 → luni 6:00, fără pre-party",
+  "pass": {
+    "duo": {
+      "nom": "Duo Pass",
+      "detail": "1 bărbat + 1 femeie",
+      "badge": "Cel mai bun preț în doi"
+    },
+    "homme": {
+      "nom": "Full Pass Bărbați"
+    },
+    "femme": {
+      "nom": "Full Pass Femei"
+    }
+  },
+  "chambres": {
+    "titre": "Camere: {hotel}",
+    "inclus": "Mic dejun inclus, taxa de oraș neinclusă.",
+    "simple": {
+      "nom": "Cameră single",
+      "nuits2": {
+        "duree": "2 nopți",
+        "detail": "vin.–dum. sau sâm.–lun."
+      },
+      "nuits3": {
+        "duree": "3 nopți",
+        "detail": "vin.–lun."
+      }
+    },
+    "double": {
+      "nom": "Cameră dublă",
+      "nuits2": {
+        "duree": "2 nopți",
+        "detail": "vin.–dum. sau sâm.–lun., pat king size sau două paturi single"
+      },
+      "nuits3": {
+        "duree": "3 nopți",
+        "detail": "vin.–lun., pat king size"
+      }
+    }
+  },
+  "frais": "Prețurile includ taxele de rezervare. Rezervă camera și parcarea odată cu pass-ul pe Billetweb.",
+  "extras": {
+    "titre": "Extra",
+    "boisson": "Card de băuturi {valeur} → {prix}",
+    "changementNom": "Schimbare de nume: {prix}",
+    "parkingWeekend": "Parcare, tot weekendul (8 tichete intrare/ieșire): {prix}",
+    "parkingSortie": "Parcare, o singură ieșire: {prix}"
+  }
+}

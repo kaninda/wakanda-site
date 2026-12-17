@@ -1,0 +1,93 @@
+{
+  "titre": "FAQ",
+  "themes": [
+    {
+      "titre": "Festiwal",
+      "questions": [
+        {
+          "question": "Kiedy festiwal się zaczyna i kończy?",
+          "reponse": "Od piątku 19 lutego 2027 o 16:00 do poniedziałku 22 lutego o 6:00. Nie ma pre-party."
+        },
+        {
+          "question": "Jaki taniec tu tańczymy?",
+          "reponse": "100% Kizomba."
+        },
+        {
+          "question": "Co znaczy „All in One”?",
+          "reponse": "Twój pokój, warsztaty i imprezy są w tym samym hotelu: {hotel}."
+        },
+        {
+          "question": "Dopiero zaczynam. Mogę przyjechać?",
+          "reponse": "Tak, początkujący są mile widziani."
+        },
+        {
+          "question": "Czy jest limit wieku?",
+          "reponse": "Nie."
+        }
+      ]
+    },
+    {
+      "titre": "Karnety i płatność",
+      "questions": [
+        {
+          "question": "Czym jest Duo Pass?",
+          "reponse": "Jeden karnet dla mężczyzny i kobiety razem. Nie obowiązuje dla dwóch mężczyzn ani dwóch kobiet."
+        },
+        {
+          "question": "Czy mogę płacić w ratach?",
+          "reponse": "Nie, płacisz całość przy rezerwacji."
+        },
+        {
+          "question": "Mam karnet, ale nie mogę przyjechać. Czy mogę go przekazać?",
+          "reponse": "Tak, dzięki opcji „Zmiana nazwiska” na Billetweb ({changementNom})."
+        },
+        {
+          "question": "Czy mogę dostać zwrot pieniędzy?",
+          "reponse": "Nie, karnety nie podlegają zwrotowi. Możesz przekazać swój karnet dzięki opcji „Zmiana nazwiska”."
+        }
+      ]
+    },
+    {
+      "titre": "Pokoje i dojazd",
+      "questions": [
+        {
+          "question": "Jak zarezerwować pokój?",
+          "reponse": "Dodaj go do swojego karnetu na Billetweb. Pokoje są dostępne na 2 noce (pt.–niedz. lub sob.–pon.) lub 3 noce (pt.–pon.), śniadanie w cenie. Opłata miejscowa nie jest wliczona."
+        },
+        {
+          "question": "Jak dojechać z lotniska?",
+          "reponse": "Hotel znajduje się około 13 minut od Paris-CDG i oferuje bezpłatny transfer.",
+          "lien": {
+            "href": "#lieu",
+            "texte": "Zobacz sekcję Miejsce"
+          }
+        },
+        {
+          "question": "Czy jest parking?",
+          "reponse": "Tak, na miejscu. Zarezerwuj go na Billetweb: cały weekend (8 biletów wjazd/wyjazd) lub jeden wyjazd."
+        }
+      ]
+    },
+    {
+      "titre": "Na miejscu",
+      "questions": [
+        {
+          "question": "Czy obowiązuje dress code?",
+          "reponse": "Tak, każda impreza ma swój motyw. Zajrzyj do sekcji Program."
+        },
+        {
+          "question": "Gdzie dostanę oficjalną koszulkę Wakanda?",
+          "reponse": "Na stoisku festiwalu."
+        },
+        {
+          "question": "Jak płacić za napoje?",
+          "reponse": "Kartą płatniczą przy barze albo kartami na napoje kupionymi wcześniej na Billetweb.",
+          "lien": {
+            "href": "#pass",
+            "texte": "Zobacz sekcję Karnety"
+          }
+        }
+      ]
+    }
+  ]
+}

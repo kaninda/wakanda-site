@@ -1,0 +1,93 @@
+{
+  "titre": "FAQ",
+  "themes": [
+    {
+      "titre": "Festival",
+      "questions": [
+        {
+          "question": "Wann beginnt und endet das Festival?",
+          "reponse": "Von Freitag, 19. Februar 2027, 16:00 Uhr, bis Montag, 22. Februar, 6:00 Uhr. Es gibt keine Pre-Party."
+        },
+        {
+          "question": "Welcher Tanz steht auf dem Programm?",
+          "reponse": "100 % Kizomba."
+        },
+        {
+          "question": "Was bedeutet „All in One“?",
+          "reponse": "Dein Zimmer, deine Workshops und deine Partys sind alle im selben Hotel: {hotel}."
+        },
+        {
+          "question": "Ich bin Anfänger. Kann ich kommen?",
+          "reponse": "Ja, Anfänger sind willkommen."
+        },
+        {
+          "question": "Gibt es ein Mindestalter?",
+          "reponse": "Nein."
+        }
+      ]
+    },
+    {
+      "titre": "Pässe & Bezahlung",
+      "questions": [
+        {
+          "question": "Was ist der Duo Pass?",
+          "reponse": "Ein Pass für einen Mann und eine Frau zusammen. Er gilt nicht für zwei Männer oder zwei Frauen."
+        },
+        {
+          "question": "Kann ich in Raten zahlen?",
+          "reponse": "Nein, du zahlst den vollen Betrag bei der Buchung."
+        },
+        {
+          "question": "Ich habe einen Pass, kann aber nicht kommen. Kann ich ihn weitergeben?",
+          "reponse": "Ja, mit der Option „Namensänderung“ auf Billetweb ({changementNom})."
+        },
+        {
+          "question": "Kann ich mein Geld zurückbekommen?",
+          "reponse": "Nein, die Pässe werden nicht erstattet. Du kannst deinen Pass mit der Option „Namensänderung“ weitergeben."
+        }
+      ]
+    },
+    {
+      "titre": "Zimmer & Anreise",
+      "questions": [
+        {
+          "question": "Wie buche ich ein Zimmer?",
+          "reponse": "Füge es auf Billetweb zu deinem Pass hinzu. Zimmer gibt es für 2 Nächte (Fr–So oder Sa–Mo) oder 3 Nächte (Fr–Mo), Frühstück inklusive. Die Kurtaxe ist nicht inbegriffen."
+        },
+        {
+          "question": "Wie komme ich vom Flughafen dorthin?",
+          "reponse": "Das Hotel liegt etwa 13 Minuten von Paris-CDG entfernt und bietet einen kostenlosen Shuttle.",
+          "lien": {
+            "href": "#lieu",
+            "texte": "Zum Abschnitt Location"
+          }
+        },
+        {
+          "question": "Gibt es Parkplätze?",
+          "reponse": "Ja, direkt vor Ort. Buche auf Billetweb: ganzes Wochenende (8 Ein-/Ausfahrtickets) oder eine Ausfahrt."
+        }
+      ]
+    },
+    {
+      "titre": "Vor Ort",
+      "questions": [
+        {
+          "question": "Gibt es einen Dresscode?",
+          "reponse": "Ja, jede Party hat ihr eigenes Motto. Schau in den Abschnitt Programm."
+        },
+        {
+          "question": "Wo bekomme ich das offizielle Wakanda-Shirt?",
+          "reponse": "Am Stand des Festivals."
+        },
+        {
+          "question": "Wie bezahle ich meine Getränke?",
+          "reponse": "Mit Bankkarte an der Bar oder mit Getränkekarten, die du vorab auf Billetweb kaufst.",
+          "lien": {
+            "href": "#pass",
+            "texte": "Zum Abschnitt Pässe"
+          }
+        }
+      ]
+    }
+  ]
+}

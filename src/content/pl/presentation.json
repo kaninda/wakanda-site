@@ -1,0 +1,22 @@
+{
+  "titre": "Witaj w Wakandzie",
+  "paragraphes": [
+    "Przez cztery dni Van der Valk Hotel Paris CDG Airport staje się królestwem, którego językiem jest kizomba.",
+    "Wakanda Festival, już po raz 6., gromadzi tancerzy z całego świata na imprezie all-in-one: twój pokój, warsztaty i imprezy pod jednym dachem. Żadnych taksówek, żadnego tracenia czasu. Tylko taniec, od pierwszej lekcji do ostatniej piosenki.",
+    "Wejdź do królestwa, ubierz się zgodnie z motywem i daj się ponieść muzyce."
+  ],
+  "cartes": [
+    {
+      "titre": "Warsztaty",
+      "texte": "Ucz się od jednych z najbardziej lubianych par kizombowych na scenie."
+    },
+    {
+      "titre": "Imprezy",
+      "texte": "12 DJ-ów rozgrzewa parkiet noc po nocy."
+    },
+    {
+      "titre": "Dress code",
+      "texte": "Każda impreza ma swój motyw, od Vibranium Night po The Royal Assembly. Sprawdź program i spakuj stroje."
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "titre": "FAQ",
+  "themes": [
+    {
+      "titre": "Festival",
+      "questions": [
+        {
+          "question": "Quando começa e acaba o festival?",
+          "reponse": "De sexta-feira, 19 de fevereiro de 2027, às 16:00, até segunda-feira, 22 de fevereiro, às 6:00. Não há pre-party."
+        },
+        {
+          "question": "Que dança é?",
+          "reponse": "100% Kizomba."
+        },
+        {
+          "question": "O que quer dizer “All in One”?",
+          "reponse": "O teu quarto, os workshops e as festas são todos no mesmo hotel: {hotel}."
+        },
+        {
+          "question": "Estou a começar. Posso ir?",
+          "reponse": "Sim, os principiantes são bem-vindos."
+        },
+        {
+          "question": "Há uma idade mínima?",
+          "reponse": "Não."
+        }
+      ]
+    },
+    {
+      "titre": "Passes e pagamento",
+      "questions": [
+        {
+          "question": "O que é o Duo Pass?",
+          "reponse": "Um passe para um homem e uma mulher em conjunto. Não é válido para dois homens nem para duas mulheres."
+        },
+        {
+          "question": "Posso pagar em prestações?",
+          "reponse": "Não, pagas a totalidade no momento da reserva."
+        },
+        {
+          "question": "Comprei um passe mas não posso ir. Posso cedê-lo?",
+          "reponse": "Sim, com a opção “Mudança de nome” no Billetweb ({changementNom})."
+        },
+        {
+          "question": "Posso ser reembolsado?",
+          "reponse": "Não, os passes não são reembolsáveis. Podes ceder o teu passe com a opção “Mudança de nome”."
+        }
+      ]
+    },
+    {
+      "titre": "Quartos e acessos",
+      "questions": [
+        {
+          "question": "Como reservo um quarto?",
+          "reponse": "Adiciona-o ao teu passe no Billetweb. Os quartos estão disponíveis por 2 noites (sex–dom ou sáb–seg) ou 3 noites (sex–seg), com pequeno-almoço incluído. A taxa turística não está incluída."
+        },
+        {
+          "question": "Como chego lá a partir do aeroporto?",
+          "reponse": "O hotel fica a cerca de 13 minutos de Paris-CDG e tem transfer gratuito.",
+          "lien": {
+            "href": "#lieu",
+            "texte": "Ver a secção Local"
+          }
+        },
+        {
+          "question": "Há estacionamento?",
+          "reponse": "Sim, no local. Reserva no Billetweb: fim de semana completo (8 bilhetes de entrada/saída) ou uma única saída."
+        }
+      ]
+    },
+    {
+      "titre": "No local",
+      "questions": [
+        {
+          "question": "Há um dress code?",
+          "reponse": "Sim, um tema por festa. Vê a secção Programa."
+        },
+        {
+          "question": "Onde encontro a T-shirt oficial Wakanda?",
+          "reponse": "Na banca do festival."
+        },
+        {
+          "question": "Como pago as bebidas?",
+          "reponse": "Com cartão bancário no bar ou com cartões de bebidas comprados antecipadamente no Billetweb.",
+          "lien": {
+            "href": "#pass",
+            "texte": "Ver a secção Passes"
+          }
+        }
+      ]
+    }
+  ]
+}

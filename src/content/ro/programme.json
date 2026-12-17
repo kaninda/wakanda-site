@@ -1,0 +1,58 @@
+{
+  "titre": "Program și dress code",
+  "sousTitre": "Cursuri ziua, petreceri tematice de vineri până duminică.",
+  "jours": [
+    {
+      "jour": "Vineri 19",
+      "moments": [
+        {
+          "heure": "16:00",
+          "nom": "Deschiderea festivalului",
+          "couleur": "or"
+        },
+        {
+          "heure": "Noapte",
+          "nom": "Vibranium Night",
+          "dressCode": "Mov și alb",
+          "couleur": "violet"
+        }
+      ]
+    },
+    {
+      "jour": "Sâmbătă 20",
+      "moments": [
+        {
+          "heure": "15:00",
+          "nom": "United Nations of Wakanda",
+          "dressCode": "Arată-ți steagul",
+          "couleur": "or"
+        },
+        {
+          "heure": "Noapte",
+          "nom": "The Royal Assembly",
+          "dressCode": "Covorul roșu",
+          "couleur": "violet"
+        }
+      ]
+    },
+    {
+      "jour": "Duminică 21",
+      "moments": [
+        {
+          "heure": "15:00",
+          "nom": "Wakanda Street",
+          "dressCode": "Tricou Wakanda",
+          "note": "Tricoul oficial Wakanda este disponibil la standul festivalului.",
+          "couleur": "or"
+        },
+        {
+          "heure": "Noapte",
+          "nom": "The Colours of Wakanda",
+          "dressCode": "Culoarea ta preferată",
+          "couleur": "violet"
+        }
+      ]
+    }
+  ],
+  "bientot": "Programul complet (ateliere și ore) în curând"
+}

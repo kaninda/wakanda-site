@@ -1,0 +1,52 @@
+{
+  "titre": "Karnety i ceny",
+  "sousTitre": "Kizomba od piątku 16:00 do poniedziałku 6:00.",
+  "periode": "Piątek 16:00 → poniedziałek 6:00, bez pre-party",
+  "pass": {
+    "duo": {
+      "nom": "Duo Pass",
+      "detail": "1 mężczyzna + 1 kobieta",
+      "badge": "Najlepsza cena we dwoje"
+    },
+    "homme": {
+      "nom": "Full Pass Mężczyźni"
+    },
+    "femme": {
+      "nom": "Full Pass Kobiety"
+    }
+  },
+  "chambres": {
+    "titre": "Pokoje: {hotel}",
+    "inclus": "Śniadanie w cenie, opłata miejscowa niewliczona.",
+    "simple": {
+      "nom": "Pokój jednoosobowy",
+      "nuits2": {
+        "duree": "2 noce",
+        "detail": "pt.–niedz. lub sob.–pon."
+      },
+      "nuits3": {
+        "duree": "3 noce",
+        "detail": "pt.–pon."
+      }
+    },
+    "double": {
+      "nom": "Pokój dwuosobowy",
+      "nuits2": {
+        "duree": "2 noce",
+        "detail": "pt.–niedz. lub sob.–pon., łóżko king size lub dwa pojedyncze"
+      },
+      "nuits3": {
+        "duree": "3 noce",
+        "detail": "pt.–pon., łóżko king size"
+      }
+    }
+  },
+  "frais": "Ceny zawierają opłaty rezerwacyjne. Zarezerwuj pokój i parking razem z karnetem na Billetweb.",
+  "extras": {
+    "titre": "Dodatki",
+    "boisson": "Karta na napoje {valeur} → {prix}",
+    "changementNom": "Zmiana nazwiska: {prix}",
+    "parkingWeekend": "Parking, cały weekend (8 biletów wjazd/wyjazd): {prix}",
+    "parkingSortie": "Parking, jeden wyjazd: {prix}"
+  }
+}

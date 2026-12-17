@@ -1,0 +1,103 @@
+{
+  "skipLink": "Saltar para o conteúdo",
+  "aVenir": "Informações em breve",
+  "nav": {
+    "label": "Menu principal",
+    "home": "Wakanda Festival – início",
+    "open": "Abrir menu",
+    "close": "Fechar menu",
+    "items": [
+      {
+        "href": "#artistes",
+        "label": "Artistas"
+      },
+      {
+        "href": "#programme",
+        "label": "Programa"
+      },
+      {
+        "href": "#lieu",
+        "label": "Local"
+      },
+      {
+        "href": "#contact",
+        "label": "Contacto"
+      }
+    ],
+    "langue": "Escolher idioma"
+  },
+  "cta": {
+    "book": "Reservar passe",
+    "bookShort": "Reservar",
+    "room": "Reservar quarto"
+  },
+  "hero": {
+    "titre": "Wakanda Festival 2027 – 19–22 fev. – Van der Valk Paris CDG",
+    "flyerAlt": "Flyer do Wakanda Festival, 6.ª edição: 19–22 de fevereiro de 2027, Van der Valk Hotel Paris CDG Airport, 4 estrelas. Professores: {profs}. DJs: {djs}.",
+    "book": "Reserva o teu lugar",
+    "links": "Todos os nossos links",
+    "countdown": {
+      "label": "Contagem decrescente para o festival",
+      "units": [
+        {
+          "one": "dia",
+          "other": "dias"
+        },
+        {
+          "one": "hora",
+          "other": "horas"
+        },
+        {
+          "one": "minuto",
+          "other": "minutos"
+        },
+        {
+          "one": "segundo",
+          "other": "segundos"
+        }
+      ],
+      "live": "O festival começou: vamos dançar!"
+    }
+  },
+  "artistes": {
+    "carrousel": "carrossel",
+    "precedent": "Artista anterior",
+    "suivant": "Artista seguinte",
+    "pause": "Pausa",
+    "lecture": "Reproduzir",
+    "affiche": "Cartaz: {nom}",
+    "agrandir": "Ampliar o cartaz: {nom}",
+    "centrer": "Mostrar o cartaz: {nom}",
+    "point": "Cartaz {n} de {total}: {nom}",
+    "fermer": "Fechar"
+  },
+  "programme": {
+    "dressCode": "Dress code"
+  },
+  "lieu": {
+    "acces": "Como chegar",
+    "maps": "Ver no Google Maps",
+    "newTab": "(abre num novo separador)"
+  },
+  "videos": {
+    "play": "Reproduzir vídeo"
+  },
+  "contact": {
+    "nom": "Nome",
+    "email": "E-mail",
+    "sujet": "Assunto",
+    "message": "Mensagem",
+    "envoyer": "Enviar mensagem",
+    "envoi": "A enviar…",
+    "succes": "Obrigado! A tua mensagem foi enviada, vamos responder-te o mais depressa possível.",
+    "erreur": "Não foi possível enviar a mensagem. Tenta novamente daqui a pouco ou contacta-nos através dos nossos links.",
+    "pasPret": "O formulário ainda não está ativo: entretanto, contacta-nos através dos nossos links.",
+    "objetEmail": "Mensagem do site (PT)",
+    "qrAlt": "Código QR para"
+  },
+  "footer": {
+    "social": "Redes sociais",
+    "organisateur": "Organizado por",
+    "arobase": "arroba"
+  }
+}

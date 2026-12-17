@@ -1,0 +1,52 @@
+{
+  "titre": "Pass e prezzi",
+  "sousTitre": "Kizomba da venerdì alle 16:00 a lunedì alle 6:00.",
+  "periode": "Venerdì 16:00 → lunedì 6:00, senza pre-party",
+  "pass": {
+    "duo": {
+      "nom": "Duo Pass",
+      "detail": "1 uomo + 1 donna",
+      "badge": "Il miglior prezzo in due"
+    },
+    "homme": {
+      "nom": "Full Pass Uomo"
+    },
+    "femme": {
+      "nom": "Full Pass Donna"
+    }
+  },
+  "chambres": {
+    "titre": "Camere: {hotel}",
+    "inclus": "Colazione inclusa, tassa di soggiorno esclusa.",
+    "simple": {
+      "nom": "Camera singola",
+      "nuits2": {
+        "duree": "2 notti",
+        "detail": "ven–dom o sab–lun"
+      },
+      "nuits3": {
+        "duree": "3 notti",
+        "detail": "ven–lun"
+      }
+    },
+    "double": {
+      "nom": "Camera doppia",
+      "nuits2": {
+        "duree": "2 notti",
+        "detail": "ven–dom o sab–lun, letto king size o due letti singoli"
+      },
+      "nuits3": {
+        "duree": "3 notti",
+        "detail": "ven–lun, letto king size"
+      }
+    }
+  },
+  "frais": "I prezzi includono le spese di prenotazione. Prenota camera e parcheggio insieme al tuo pass su Billetweb.",
+  "extras": {
+    "titre": "Extra",
+    "boisson": "Drink card {valeur} → {prix}",
+    "changementNom": "Cambio nome: {prix}",
+    "parkingWeekend": "Parcheggio, tutto il weekend (8 ticket entrata/uscita): {prix}",
+    "parkingSortie": "Parcheggio, una sola uscita: {prix}"
+  }
+}

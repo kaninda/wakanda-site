@@ -1,0 +1,58 @@
+{
+  "titre": "Programm & Dresscode",
+  "sousTitre": "Tagsüber Kurse, Mottopartys von Freitag bis Sonntag.",
+  "jours": [
+    {
+      "jour": "Freitag 19.",
+      "moments": [
+        {
+          "heure": "16:00",
+          "nom": "Festivaleröffnung",
+          "couleur": "or"
+        },
+        {
+          "heure": "Nacht",
+          "nom": "Vibranium Night",
+          "dressCode": "Violett & Weiß",
+          "couleur": "violet"
+        }
+      ]
+    },
+    {
+      "jour": "Samstag 20.",
+      "moments": [
+        {
+          "heure": "15:00",
+          "nom": "United Nations of Wakanda",
+          "dressCode": "Zeig deine Flagge",
+          "couleur": "or"
+        },
+        {
+          "heure": "Nacht",
+          "nom": "The Royal Assembly",
+          "dressCode": "Roter Teppich",
+          "couleur": "violet"
+        }
+      ]
+    },
+    {
+      "jour": "Sonntag 21.",
+      "moments": [
+        {
+          "heure": "15:00",
+          "nom": "Wakanda Street",
+          "dressCode": "Wakanda-Shirt",
+          "note": "Offizielles Wakanda-Shirt am Festivalstand erhältlich.",
+          "couleur": "or"
+        },
+        {
+          "heure": "Nacht",
+          "nom": "The Colours of Wakanda",
+          "dressCode": "Deine Lieblingsfarbe",
+          "couleur": "violet"
+        }
+      ]
+    }
+  ],
+  "bientot": "Komplettes Programm (Workshops & Uhrzeiten) folgt in Kürze"
+}

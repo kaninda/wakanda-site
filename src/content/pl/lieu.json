@@ -1,0 +1,27 @@
+{
+  "titre": "Miejsce",
+  "photoAlt": "Atrium hotelu ze szklanym dachem i stolikami restauracji wśród drzew",
+  "accroche": "All-in-one: pokój, lekcje i imprezy w jednym hotelu.",
+  "acces": {
+    "avion": {
+      "titre": "Samolotem",
+      "infos": [
+        "Lotnisko Paris-CDG: ok. 13 min",
+        "Bezpłatny transfer hotelowy"
+      ]
+    },
+    "train": {
+      "titre": "Pociągiem",
+      "infos": [
+        "Stacja TGV Aéroport CDG: ok. 7 min samochodem",
+        "RER B Parc des Expositions: ok. 3 min samochodem"
+      ]
+    },
+    "voiture": {
+      "titre": "Samochodem",
+      "infos": [
+        "Parking na miejscu, rezerwacja na Billetweb"
+      ]
+    }
+  }
+}

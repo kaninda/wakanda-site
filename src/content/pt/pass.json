@@ -1,0 +1,52 @@
+{
+  "titre": "Passes e preços",
+  "sousTitre": "Kizomba de sexta às 16:00 até segunda às 6:00.",
+  "periode": "Sexta 16:00 → segunda 6:00, sem pre-party",
+  "pass": {
+    "duo": {
+      "nom": "Duo Pass",
+      "detail": "1 homem + 1 mulher",
+      "badge": "O melhor preço a dois"
+    },
+    "homme": {
+      "nom": "Full Pass Homem"
+    },
+    "femme": {
+      "nom": "Full Pass Mulher"
+    }
+  },
+  "chambres": {
+    "titre": "Quartos: {hotel}",
+    "inclus": "Pequeno-almoço incluído, taxa turística não incluída.",
+    "simple": {
+      "nom": "Quarto individual",
+      "nuits2": {
+        "duree": "2 noites",
+        "detail": "sex–dom ou sáb–seg"
+      },
+      "nuits3": {
+        "duree": "3 noites",
+        "detail": "sex–seg"
+      }
+    },
+    "double": {
+      "nom": "Quarto duplo",
+      "nuits2": {
+        "duree": "2 noites",
+        "detail": "sex–dom ou sáb–seg, cama king size ou duas camas individuais"
+      },
+      "nuits3": {
+        "duree": "3 noites",
+        "detail": "sex–seg, cama king size"
+      }
+    }
+  },
+  "frais": "Os preços incluem as taxas de reserva. Reserva o quarto e o estacionamento com o teu passe no Billetweb.",
+  "extras": {
+    "titre": "Extras",
+    "boisson": "Cartão de bebidas {valeur} → {prix}",
+    "changementNom": "Mudança de nome: {prix}",
+    "parkingWeekend": "Estacionamento, fim de semana completo (8 bilhetes de entrada/saída): {prix}",
+    "parkingSortie": "Estacionamento, uma única saída: {prix}"
+  }
+}

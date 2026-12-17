@@ -1,0 +1,58 @@
+{
+  "titre": "Програма та дрес-код",
+  "sousTitre": "Удень заняття, з п'ятниці по неділю — тематичні вечірки.",
+  "jours": [
+    {
+      "jour": "П'ятниця 19",
+      "moments": [
+        {
+          "heure": "16:00",
+          "nom": "Відкриття фестивалю",
+          "couleur": "or"
+        },
+        {
+          "heure": "Ніч",
+          "nom": "Vibranium Night",
+          "dressCode": "Фіолетовий і білий",
+          "couleur": "violet"
+        }
+      ]
+    },
+    {
+      "jour": "Субота 20",
+      "moments": [
+        {
+          "heure": "15:00",
+          "nom": "United Nations of Wakanda",
+          "dressCode": "Покажи свій прапор",
+          "couleur": "or"
+        },
+        {
+          "heure": "Ніч",
+          "nom": "The Royal Assembly",
+          "dressCode": "Червона доріжка",
+          "couleur": "violet"
+        }
+      ]
+    },
+    {
+      "jour": "Неділя 21",
+      "moments": [
+        {
+          "heure": "15:00",
+          "nom": "Wakanda Street",
+          "dressCode": "Футболка Wakanda",
+          "note": "Офіційна футболка Wakanda доступна на стенді фестивалю.",
+          "couleur": "or"
+        },
+        {
+          "heure": "Ніч",
+          "nom": "The Colours of Wakanda",
+          "dressCode": "Твій улюблений колір",
+          "couleur": "violet"
+        }
+      ]
+    }
+  ],
+  "bientot": "Повна програма (майстер-класи та години) незабаром"
+}

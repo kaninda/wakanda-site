@@ -35,6 +35,57 @@ export const LANGUES = [
     ogLocale: 'es_ES',
     deuxPoints: ':',
   },
+  {
+    code: 'de',
+    court: 'DE',
+    nom: 'Deutsch',
+    ogLocale: 'de_DE',
+    deuxPoints: ':',
+  },
+  {
+    code: 'it',
+    court: 'IT',
+    nom: 'Italiano',
+    ogLocale: 'it_IT',
+    deuxPoints: ':',
+  },
+  {
+    code: 'pl',
+    court: 'PL',
+    nom: 'Polski',
+    ogLocale: 'pl_PL',
+    deuxPoints: ':',
+  },
+  {
+    code: 'pt',
+    court: 'PT',
+    nom: 'Português',
+    ogLocale: 'pt_PT',
+    deuxPoints: ':',
+  },
+  {
+    code: 'ro',
+    court: 'RO',
+    nom: 'Română',
+    ogLocale: 'ro_RO',
+    deuxPoints: ':',
+  },
+  {
+    code: 'ru',
+    court: 'RU',
+    nom: 'Русский',
+    ogLocale: 'ru_RU',
+    deuxPoints: ':',
+    alphabet: 'cyrillic',
+  },
+  {
+    code: 'uk',
+    court: 'UK',
+    nom: 'Українська',
+    ogLocale: 'uk_UA',
+    deuxPoints: ':',
+    alphabet: 'cyrillic',
+  },
 ];
 
 export const LANGUE_PAR_DEFAUT = LANGUES[0].code;

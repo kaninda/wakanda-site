@@ -16,7 +16,7 @@ Tout contenu propre à Malte (nom, dates, Paradise Bay, maltadancecongress.com, 
 ## Stack
 - Astro + GSAP (garder les patterns d'animation existants, ne pas changer de librairie)
 - Déploiement : Cloudflare Pages, build `npm run build`, sortie `dist/`
-- i18n : **anglais par défaut**, puis français et espagnol — même structure que Malte. Tout nouveau texte doit exister dans les 3 langues.
+- Langues : 10 (en par défaut, fr, es, de, it, pl, pt, ro, ru, uk). Tout nouveau texte doit exister dans les 10 langues.
 
 ## Identité visuelle
 - Palette violet et doré, inspirée de l'affiche : `docs/brief/affiche.jpg`
@@ -34,7 +34,7 @@ Tout contenu propre à Malte (nom, dates, Paradise Bay, maltadancecongress.com, 
 - Pas de nouvelle dépendance sans me demander.
 - Avant de dire « terminé » : `npm run build` doit passer.
 - Réponses courtes : ce qui a changé, fichiers touchés, ce qui reste à faire.
-- Ton : tutoiement FR (tu) et ES (tú).
+- Ton : tutoiement dans toutes les langues (tu, tú, du, tu, ty, tu, tu, ты, ти).
 - En fin d'étape, mettre à jour la feuille de route ci-dessous.
 
 ## Feuille de route
@@ -54,4 +54,4 @@ Tout contenu propre à Malte (nom, dates, Paradise Bay, maltadancecongress.com, 
 ## Traces de Malte par étape
 | Étape | Traces |
 |---|---|
-| 9. SEO | `og.html` à refaire : il pointe vers `logo-malta.png` et `hero-poster.jpg`, supprimés à l'étape 2 (ne pas lancer `npm run icons` avant), favicon « M », 3 images OG, `package.json`, `package-lock.json`, `README.md` |
+| 9. SEO | `og.html` à refaire : il pointe vers `logo-malta.png` et `hero-poster.jpg`, supprimés à l'étape 2 (ne pas lancer `npm run icons` avant), favicon « M », 10 images OG (les 7 de de, it, pl, pt, ro, ru, uk n'existent pas encore), `package.json`, `package-lock.json`, `README.md` |

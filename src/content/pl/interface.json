@@ -1,0 +1,107 @@
+{
+  "skipLink": "Przejdź do treści",
+  "aVenir": "Informacje wkrótce",
+  "nav": {
+    "label": "Menu główne",
+    "home": "Wakanda Festival – strona główna",
+    "open": "Otwórz menu",
+    "close": "Zamknij menu",
+    "items": [
+      {
+        "href": "#artistes",
+        "label": "Artyści"
+      },
+      {
+        "href": "#programme",
+        "label": "Program"
+      },
+      {
+        "href": "#lieu",
+        "label": "Miejsce"
+      },
+      {
+        "href": "#contact",
+        "label": "Kontakt"
+      }
+    ],
+    "langue": "Wybierz język"
+  },
+  "cta": {
+    "book": "Rezerwuj karnet",
+    "bookShort": "Rezerwuj",
+    "room": "Rezerwuj pokój"
+  },
+  "hero": {
+    "titre": "Wakanda Festival 2027 – 19–22 lut – Van der Valk Paris CDG",
+    "flyerAlt": "Ulotka Wakanda Festival, 6. edycja: 19–22 lutego 2027, Van der Valk Hotel Paris CDG Airport, 4 gwiazdki. Instruktorzy: {profs}. DJs: {djs}.",
+    "book": "Zarezerwuj swoje miejsce",
+    "links": "Wszystkie nasze linki",
+    "countdown": {
+      "label": "Odliczanie do festiwalu",
+      "units": [
+        {
+          "one": "dzień",
+          "few": "dni",
+          "other": "dni"
+        },
+        {
+          "one": "godzina",
+          "few": "godziny",
+          "other": "godzin"
+        },
+        {
+          "one": "minuta",
+          "few": "minuty",
+          "other": "minut"
+        },
+        {
+          "one": "sekunda",
+          "few": "sekundy",
+          "other": "sekund"
+        }
+      ],
+      "live": "Festiwal się rozpoczął: tańczymy!"
+    }
+  },
+  "artistes": {
+    "carrousel": "karuzela",
+    "precedent": "Poprzedni artysta",
+    "suivant": "Następny artysta",
+    "pause": "Pauza",
+    "lecture": "Odtwórz",
+    "affiche": "Plakat: {nom}",
+    "agrandir": "Powiększ plakat: {nom}",
+    "centrer": "Pokaż plakat: {nom}",
+    "point": "Plakat {n} z {total}: {nom}",
+    "fermer": "Zamknij"
+  },
+  "programme": {
+    "dressCode": "Dress code"
+  },
+  "lieu": {
+    "acces": "Dojazd",
+    "maps": "Zobacz w Google Maps",
+    "newTab": "(otwiera się w nowej karcie)"
+  },
+  "videos": {
+    "play": "Odtwórz film"
+  },
+  "contact": {
+    "nom": "Imię",
+    "email": "E-mail",
+    "sujet": "Temat",
+    "message": "Wiadomość",
+    "envoyer": "Wyślij wiadomość",
+    "envoi": "Wysyłanie…",
+    "succes": "Dziękujemy! Twoja wiadomość została wysłana, odpowiemy ci najszybciej, jak to możliwe.",
+    "erreur": "Nie udało się wysłać wiadomości. Spróbuj ponownie za chwilę lub skontaktuj się z nami przez nasze linki.",
+    "pasPret": "Formularz nie jest jeszcze aktywny: na razie skontaktuj się z nami przez nasze linki.",
+    "objetEmail": "Wiadomość ze strony (PL)",
+    "qrAlt": "Kod QR do"
+  },
+  "footer": {
+    "social": "Media społecznościowe",
+    "organisateur": "Organizator:",
+    "arobase": "małpa"
+  }
+}
