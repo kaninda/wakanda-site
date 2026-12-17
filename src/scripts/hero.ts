@@ -1,6 +1,7 @@
 /**
  * Accueil (hero) :
  *  - éclairs lumineux : s'allument un par un, au hasard, tant que le hero est à l'écran ;
+ *  - apparition du flyer en fondu, dès que l'image est prête ;
  *  - compte à rebours jusqu'au début du festival (dates de src/content/site.json),
  *    dont les chiffres défilent de 0 à leur valeur à l'arrivée sur la page ;
  *  - parallaxe : en défilant, le fond descend moins vite que la page et le contenu
@@ -57,6 +58,24 @@ if (hero && bolts.length) {
       observer.disconnect();
       arreter();
     };
+  });
+}
+
+// ---------------------------------------------------------------- Apparition du flyer
+const flyer = document.querySelector<HTMLElement>('[data-hero-flyer]');
+
+if (flyer) {
+  // Si les animations sont réduites, le CSS laisse le flyer visible dès le départ
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+    const apparition = gsap.fromTo(
+      flyer,
+      { opacity: 0, y: 40, scale: 0.94 },
+      { opacity: 1, y: 0, scale: 1, duration: 1.1, ease: 'power3.out', paused: true },
+    );
+    const lancer = () => void apparition.play();
+    const image = flyer.querySelector('img');
+    if (image) image.decode().then(lancer, lancer);
+    else lancer();
   });
 }
 
@@ -134,6 +153,7 @@ if (hero) {
 
     // On ne déplace que les éclairs, pas le fondu vers la section suivante
     gsap.to(hero.querySelector('[data-hero-bolts]'), { yPercent: 20, ease: 'none', scrollTrigger });
-    gsap.to(hero.querySelector('.hero__content'), { yPercent: -10, opacity: 0.15, ease: 'none', scrollTrigger: { ...scrollTrigger } });
+    // Le hero dépasse la hauteur de l'écran : le contenu ne s'efface qu'une fois le bas du hero atteint
+    gsap.to(hero.querySelector('.hero__content'), { yPercent: -10, opacity: 0.15, ease: 'none', scrollTrigger: { ...scrollTrigger, start: 'bottom bottom' } });
   });
 }

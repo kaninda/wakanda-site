@@ -19,8 +19,9 @@
     "bookShort": "Book",
     "room": "Book my room"
   },
-  "etoiles": "stars",
   "hero": {
+    "titre": "Wakanda Festival 2027 – 19–22 Feb – Van der Valk Paris CDG",
+    "flyerAlt": "Wakanda Festival flyer, 6th Edition: 19–22 February 2027, Van der Valk Hotel Paris CDG Airport, 4 stars. Teachers: {profs}. DJs: {djs}.",
     "book": "Book your spot",
     "links": "All our links",
     "countdown": {

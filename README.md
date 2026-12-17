@@ -197,10 +197,10 @@ Un prix inconnu peut s'écrire `"[PRIX]"` : le site affiche « Infos à venir »
 
 ## Animations
 
-- **En boucle (CSS, `src/styles/animations.css`)** : reflet doré, onde du bouton, logo qui flotte.
+- **En boucle (CSS, `src/styles/animations.css`)** : reflet doré, onde du bouton.
 - **Apparition au défilement** (`src/scripts/reveal.ts`) : tout élément qui porte la classe `reveal` monte en fondu en arrivant à l'écran ;
   `style="--reveal-delay:120ms"` le décale (cascade des cartes). Sans JavaScript, tout reste affiché.
-- **Hero (GSAP, `src/scripts/hero.ts`)** : éclairs lumineux qui s'allument un par un, parallaxe (le fond descend moins vite, le contenu s'efface en quittant l'écran)
+- **Hero (GSAP, `src/scripts/hero.ts`)** : apparition du flyer, éclairs lumineux qui s'allument un par un, parallaxe (le fond descend moins vite, le contenu s'efface en quittant l'écran)
   et chiffres du compte à rebours qui défilent de 0 à leur valeur à l'arrivée.
 - **Moins d'animations** : si le visiteur l'a demandé dans son système (iPhone : Réglages › Accessibilité › Mouvement ;
   Mac : Réglages › Accessibilité › Affichage), tout est coupé : éclairs fixes, pas de parallaxe ni d'apparition, la page reste fixe et lisible.
@@ -218,7 +218,7 @@ npx lighthouse http://localhost:4321/ --form-factor=mobile --view
 (ou `http://localhost:4321/fr/` pour la version française).
 
 Ce qui garde la page rapide (à conserver) :
-- le logo du hero (premier élément affiché) est servi en AVIF, chargé en priorité ;
+- le flyer du hero (premier élément affiché) est servi en AVIF, chargé en priorité ;
 - les polices ont une police de secours aux mêmes proportions (`global.css`) : le texte ne bouge pas quand Montserrat arrive ;
 - les styles sont intégrés à la page (`astro.config.mjs`, `inlineStylesheets`).
 
@@ -280,4 +280,4 @@ Redirection `www`, dans le tableau de bord Cloudflare :
 
 ## Médias
 
-- `src/assets/img/logo-wakanda-hero.png` : logo du hero, exporté de `Wakanda-vecto.pdf` (vectoriel) en 1600 px de large.
+- `src/assets/img/flyer-wakanda.jpg` : flyer officiel affiché dans le hero, réduit à 1600 × 2000 px depuis `All-vertical.jpg`.

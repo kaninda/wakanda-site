@@ -1,18 +1,24 @@
 ---
 /**
- * Accueil (hero) : dégradé violet, éclairs lumineux, logo qui flotte, dates, style, compte à rebours
+ * Accueil (hero) : dégradé violet, éclairs lumineux, flyer officiel (dates, lieu, line-up), style, compte à rebours
  * et boutons Billetweb / Linktree (nouvel onglet).
+ *
+ * Le titre h1 est masqué visuellement : ses informations sont déjà écrites sur le flyer.
  *
  * Les éclairs sont des SVG dessinés à la compilation, discrets au repos. src/scripts/hero.ts (GSAP) les allume
  * un par un ; si le visiteur a demandé moins d'animations, ils restent fixes.
  * Le compte à rebours est aussi calculé par src/scripts/hero.ts, à partir de site.json.
  */
 import { Picture } from 'astro:assets';
-import logo from '../assets/img/logo-wakanda-hero.png';
-import { site, link, stars, LINKTREE_URL, TODO_BILLETWEB_URL } from '../lib/site';
+import flyer from '../assets/img/flyer-wakanda.jpg';
+import { site, link, LINKTREE_URL, TODO_BILLETWEB_URL } from '../lib/site';
 import { contenu } from '../lib/content';
 
-const { t, site: textes } = contenu(Astro.currentLocale);
+const { t, artistes } = contenu(Astro.currentLocale);
+
+// Description du flyer : le line-up vient de src/content/artistes.json, pour rester à jour
+const noms = (liste: { nom: string }[]) => liste.map((a) => a.nom).join(', ');
+const flyerAlt = t.hero.flyerAlt.replace('{profs}', noms(artistes.profs.artistes)).replace('{djs}', noms(artistes.djs.artistes));
 
 const billetterie = link(TODO_BILLETWEB_URL, '#pass');
 
@@ -68,26 +74,22 @@ const eclairs = [
   </div>
 
   <div class="hero__content">
-    <p class="hero__badge">
-      <span class="gold">{site.formule} · {site.lieu.nom} <span aria-hidden="true">{stars}</span><span class="sr-only">{site.lieu.etoiles} {t.etoiles}</span></span>
-    </p>
+    <h1 class="sr-only">{t.hero.titre}</h1>
 
-    <h1 class="hero__title">
-      <!-- Plus grand élément visible au chargement : AVIF (plus léger) avec repli WebP, chargé en priorité -->
+    <!-- Plus grand élément visible au chargement : AVIF (plus léger) avec repli WebP, chargé en priorité -->
+    <div class="hero__flyer" data-hero-flyer>
       <Picture
-        src={logo}
-        alt={`${site.nom} ${site.edition}`}
-        class="float"
+        src={flyer}
+        alt={flyerAlt}
         formats={['avif', 'webp']}
-        widths={[400, 760, 1140, 1600]}
-        sizes="min(760px, 90vw)"
-        quality={70}
+        widths={[400, 640, 900, 1200]}
+        sizes="(min-width: 860px) 52vh, min(90vw, 68vh)"
+        quality={50}
         loading="eager"
         fetchpriority="high"
       />
-    </h1>
+    </div>
 
-    <p class="hero__dates gold">{textes.dates} • {site.lieu.ville}</p>
     <p class="hero__styles">{site.styles.join(' - ')}</p>
 
     <div class="countdown" role="timer" aria-label={t.hero.countdown.label} data-countdown data-target={site.dates.debut} data-end={site.dates.fin}>
@@ -205,34 +207,26 @@ const eclairs = [
     margin: 0;
   }
 
-  .hero__badge {
-    padding: 8px 18px;
-    border-radius: var(--r-pill);
-    background: color-mix(in srgb, var(--c-overlay) 85%, transparent);
-    border: 1px solid var(--c-gold-deep);
-    font-weight: 800;
-    font-size: clamp(11px, 3.1vw, 14px);
-    letter-spacing: clamp(1px, 0.4vw, 2px);
-    text-transform: uppercase;
+  /* Flyer (format 4:5) : 85 % de la hauteur de l'écran au plus (65 % sur ordinateur, voir plus bas) */
+  .hero__flyer {
+    width: min(100%, 85vh * 0.8);
+    width: min(100%, 85svh * 0.8);
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: var(--r-card-lg);
+    box-shadow: var(--halo-flyer);
   }
-
-  /* Logo : on le réduit sur les écrans peu hauts pour que les boutons restent visibles sans défiler */
-  .hero__title {
+  .hero__flyer img {
+    display: block;
     width: 100%;
-    max-width: clamp(260px, (100vh - 560px) * 1.47, 760px);
-    max-width: clamp(260px, (100svh - 560px) * 1.47, 760px);
+    height: 100%;
+    object-fit: cover;
   }
-  .hero__title img {
-    width: 100%;
-    height: auto;
-    filter: var(--halo-logo);
-  }
-
-  .hero__dates {
-    font-size: clamp(13px, 4vw, 26px);
-    font-weight: 900;
-    letter-spacing: clamp(1px, 0.5vw, 6px);
-    text-transform: uppercase;
+  /* Masqué jusqu'à son apparition (hero.ts), seulement si le JavaScript tourne et que les animations sont permises */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .hero__flyer {
+      opacity: 0;
+    }
   }
   .hero__styles {
     font-size: clamp(16px, 4.6vw, 22px);
@@ -306,6 +300,37 @@ const eclairs = [
     }
     .hero__btn {
       font-size: 16px;
+    }
+  }
+
+  /*
+   * Ordinateur : tout le hero tient sur un écran, boutons compris. Le flyer fait 65 % de la hauteur,
+   * ou moins sur un écran peu haut : 100svh moins le menu et les blocs du dessous (242px environ).
+   */
+  @media (min-width: 860px) {
+    .hero {
+      padding-top: calc(var(--header-h) + 12px);
+      padding-bottom: 20px;
+    }
+    .hero__content {
+      gap: 14px;
+    }
+    .hero__flyer {
+      --flyer-h: max(240px, min(65vh, 100vh - var(--header-h) - 242px));
+      --flyer-h: max(240px, min(65svh, 100svh - var(--header-h) - 242px));
+      width: calc(var(--flyer-h) * 0.8);
+    }
+    .countdown {
+      margin-top: 0;
+    }
+    .countdown__box {
+      padding-block: 10px;
+    }
+    .countdown__value {
+      font-size: 38px;
+    }
+    .hero__actions {
+      margin-top: 0;
     }
   }
 </style>

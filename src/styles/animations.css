@@ -30,14 +30,6 @@
   70% { box-shadow: 0 0 0 18px transparent; }
 }
 
-/* Logo qui flotte */
-.float {
-  animation: float 5s ease-in-out infinite;
-}
-@keyframes float {
-  50% { transform: translateY(-12px); }
-}
-
 /* Cadre du compte à rebours qui s'illumine */
 .glow {
   animation: glow 2s ease-in-out infinite;

@@ -26,7 +26,7 @@ Tout contenu propre à Malte (nom, dates, Paradise Bay, maltadancecongress.com, 
   - magenta néon `#D946EF` (logo, titres, survols)
   - violet éclair `#A78BFA` (lueurs, animations éclairs)
   - doré `#E5B84B` (CTA, étoiles, détails)
-- Effet signature : éclairs lumineux (remplace les confettis de Malte). Ne jamais utiliser la silhouette Black Panther.
+- Effet signature : éclairs lumineux (remplace les confettis de Malte). Black Panther autorisé uniquement via le flyer officiel.
 - Les couleurs vivent uniquement dans les design tokens (variables CSS) — aucune couleur en dur dans les composants.
 
 ## Règles de travail

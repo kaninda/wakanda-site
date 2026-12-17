@@ -19,8 +19,9 @@
     "bookShort": "Reservar",
     "room": "Reservar mi habitación"
   },
-  "etoiles": "estrellas",
   "hero": {
+    "titre": "Wakanda Festival 2027 – 19–22 feb – Van der Valk Paris CDG",
+    "flyerAlt": "Flyer del Wakanda Festival, 6.ª edición: del 19 al 22 de febrero de 2027, Van der Valk Hotel Paris CDG Airport, 4 estrellas. Profesores: {profs}. DJs: {djs}.",
     "book": "¡Reserva tu plaza!",
     "links": "Todos nuestros enlaces",
     "countdown": {

@@ -43,7 +43,6 @@ const schema = z.object({
   organisateur: z.string(),
   alliance: z.string(),
   styles: z.array(z.string()).min(1),
-  formule: z.string(),
   dates: z.object({
     debut: z.iso.datetime({ offset: true }),
     fin: z.iso.datetime({ offset: true }),
