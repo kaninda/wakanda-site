@@ -52,7 +52,7 @@ src/content/fr/       ← tous les textes en français (site sous /fr/)
 src/content/es/       ← tous les textes en espagnol (site sous /es/)
   site.json           ← dates affichées, pays, titre et description pour Google
   interface.json      ← menu, boutons, compte à rebours, messages du formulaire…
-  presentation.json, pass.json, artistes.json, programme.json, lieu.json, videos.json, contact.json
+  presentation.json, pass.json, artistes.json, programme.json, lieu.json, faq.json, videos.json, contact.json
                       ← titres et textes de chaque section
 src/i18n/langues.mjs  ← liste des langues du site (voir « Langues » ci-dessous)
 src/assets/           ← images (optimisées automatiquement en WebP/AVIF à la compilation)
@@ -163,6 +163,7 @@ Un prix inconnu peut s'écrire `"[PRIX]"` : le site affiche « Infos à venir »
 
 ## Vidéos et contact
 
+- **FAQ** : `src/content/<langue>/faq.json`, une question par bloc, `lien` facultatif vers une section. `{hotel}` et `{changementNom}` sont remplis depuis `site.json` et `prix.json`.
 - **Vidéos** : `src/content/videos.json`, une ligne par vidéo. Remplacer `[LIEN YOUTUBE VIDÉO 1]` par le lien copié depuis YouTube
   (bouton « Partager » ou barre d'adresse, ex. `https://youtu.be/…`) et `[TITRE VIDÉO 1]` par le titre affiché sur l'aperçu (le même dans toutes les langues).
   Titre et sous-titre de la section : `src/content/<langue>/videos.json`.

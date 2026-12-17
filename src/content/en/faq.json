@@ -1,0 +1,57 @@
+{
+  "titre": "FAQ",
+  "questions": [
+    {
+      "question": "When does the festival start and end?",
+      "reponse": "Friday 19 February 2027 at 4 pm, until Monday 22 February at 6 am. There is no pre-party."
+    },
+    {
+      "question": "What dance is it?",
+      "reponse": "100% Kizomba."
+    },
+    {
+      "question": "What does “All in One” mean?",
+      "reponse": "Your room, workshops and parties are all in the same hotel: the {hotel}."
+    },
+    {
+      "question": "What is the Duo Pass?",
+      "reponse": "One pass for a man and a woman together. It is not valid for two men or two women."
+    },
+    {
+      "question": "How do I book a room?",
+      "reponse": "Add it to your pass on Billetweb. Rooms are available for 2 nights (Fri–Sun or Sat–Mon) or 3 nights (Fri–Mon), breakfast included. City tax is not included."
+    },
+    {
+      "question": "I bought a pass but can't come. Can I transfer it?",
+      "reponse": "Yes, with the “Name change” option on Billetweb ({changementNom})."
+    },
+    {
+      "question": "How do I get there from the airport?",
+      "reponse": "The hotel is about 13 minutes from Paris-CDG and offers a free shuttle.",
+      "lien": {
+        "href": "#lieu",
+        "texte": "See the Venue section"
+      }
+    },
+    {
+      "question": "Is there parking?",
+      "reponse": "Yes, on site. Book it on Billetweb: full weekend (8 in/out tickets) or single exit."
+    },
+    {
+      "question": "Is there a dress code?",
+      "reponse": "Yes, one theme per party. See the Program section."
+    },
+    {
+      "question": "Where can I get the official Wakanda shirt?",
+      "reponse": "At the festival stand."
+    },
+    {
+      "question": "How do I pay for drinks?",
+      "reponse": "With drink cards, available on Billetweb.",
+      "lien": {
+        "href": "#pass",
+        "texte": "See the Pass section"
+      }
+    }
+  ]
+}

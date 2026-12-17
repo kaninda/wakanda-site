@@ -14,6 +14,7 @@ import Pass from '../components/Pass.astro';
 import Artistes from '../components/Artistes.astro';
 import Programme from '../components/Programme.astro';
 import Lieu from '../components/Lieu.astro';
+import Faq from '../components/Faq.astro';
 import Contact from '../components/Contact.astro';
 
 export function getStaticPaths() {
@@ -32,6 +33,7 @@ export function getStaticPaths() {
     <Programme />
     <Lieu />
     {/* Videos.astro : section masquée en attendant les vidéos Wakanda (étape 2c de CLAUDE.md) ; remettre aussi « #videos » dans le menu (interface.json, 3 langues) */}
+    <Faq />
     <Contact />
   </main>
   <Footer />

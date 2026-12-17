@@ -1,0 +1,118 @@
+---
+/**
+ * FAQ en accordéon, construit avec <details>/<summary> comme LangSwitch.astro :
+ * s'ouvre au clic, au doigt et au clavier, même sans JavaScript.
+ * Textes : src/content/<langue>/faq.json.
+ */
+import { contenu } from '../lib/content';
+import Texte from './Texte.astro';
+
+const { faq } = contenu(Astro.currentLocale);
+---
+
+<section id="faq" class="faq section section--alt">
+  <div class="container">
+    <h2 class="section-title reveal"><span class="gold">{faq.titre}</span></h2>
+
+    <div class="faq__list">
+      {
+        faq.questions.map((q) => (
+          <details class="faq__item reveal">
+            <summary class="faq__question">
+              <h3>{q.question}</h3>
+              <svg class="faq__chevron" aria-hidden="true" width="18" height="18" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m2.5 4.5 3.5 3.5 3.5-3.5" />
+              </svg>
+            </summary>
+            <div class="faq__answer">
+              <p><Texte valeur={q.reponse} /></p>
+              {q.lien && <p><a class="faq__link" href={q.lien.href}>{q.lien.texte}</a></p>}
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq__list {
+    display: grid;
+    gap: 14px;
+    max-width: 800px;
+    margin: 32px auto 0;
+  }
+  .faq__item {
+    border: 1px solid var(--c-border);
+    border-radius: var(--r-card);
+    background: var(--c-card);
+  }
+  .faq__item[open] {
+    border-color: var(--c-gold);
+  }
+
+  .faq__question {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 60px;
+    padding: 16px 20px;
+    border-radius: var(--r-card);
+    list-style: none; /* pas de triangle par défaut */
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+  .faq__question::-webkit-details-marker {
+    display: none;
+  }
+  .faq__question:hover {
+    color: var(--c-hover);
+  }
+  .faq__question h3 {
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.35;
+  }
+  .faq__chevron {
+    flex: none;
+    color: var(--c-gold);
+    transition: transform 0.2s;
+  }
+  .faq__item[open] .faq__chevron {
+    transform: rotate(180deg);
+  }
+
+  .faq__answer {
+    padding: 0 20px 18px;
+    color: var(--c-text-3);
+    line-height: 1.6;
+    animation: faq-open 0.18s ease-out;
+  }
+  .faq__answer p {
+    margin: 0;
+  }
+  .faq__answer p + p {
+    margin-top: 6px;
+  }
+  .faq__link {
+    display: inline-block;
+    padding-block: 8px;
+    font-weight: 700;
+  }
+
+  @keyframes faq-open {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .faq__answer {
+      animation: none;
+    }
+    .faq__chevron {
+      transition: none;
+    }
+  }
+</style>

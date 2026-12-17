@@ -1,0 +1,57 @@
+{
+  "titre": "Preguntas frecuentes",
+  "questions": [
+    {
+      "question": "¿Cuándo empieza y termina el festival?",
+      "reponse": "Del viernes 19 de febrero de 2027 a las 16:00 al lunes 22 de febrero a las 6:00. No hay pre-party."
+    },
+    {
+      "question": "¿Qué baile es?",
+      "reponse": "100 % Kizomba."
+    },
+    {
+      "question": "¿Qué significa «All in One»?",
+      "reponse": "Tu habitación, tus clases y tus fiestas están en el mismo hotel: el {hotel}."
+    },
+    {
+      "question": "¿Qué es el Pase Dúo?",
+      "reponse": "Un solo pase para un hombre y una mujer juntos. No es válido para dos hombres ni para dos mujeres."
+    },
+    {
+      "question": "¿Cómo reservo una habitación?",
+      "reponse": "Añádela a tu pase en Billetweb. Hay habitaciones para 2 noches (vie.–dom. o sáb.–lun.) o 3 noches (vie.–lun.), con desayuno incluido. La tasa turística no está incluida."
+    },
+    {
+      "question": "He comprado un pase pero no puedo ir. ¿Puedo cederlo?",
+      "reponse": "Sí, con la opción «Cambio de nombre» en Billetweb ({changementNom})."
+    },
+    {
+      "question": "¿Cómo llego desde el aeropuerto?",
+      "reponse": "El hotel está a unos 13 minutos de París-CDG y ofrece un servicio de traslado gratuito.",
+      "lien": {
+        "href": "#lieu",
+        "texte": "Ver la sección Lugar"
+      }
+    },
+    {
+      "question": "¿Hay parking?",
+      "reponse": "Sí, en el propio hotel. Resérvalo en Billetweb: todo el fin de semana (8 tickets de entrada/salida) o una salida."
+    },
+    {
+      "question": "¿Hay dress code?",
+      "reponse": "Sí, un tema por fiesta. Consulta la sección Programa."
+    },
+    {
+      "question": "¿Dónde consigo la camiseta oficial de Wakanda?",
+      "reponse": "En el stand del festival."
+    },
+    {
+      "question": "¿Cómo pago las bebidas?",
+      "reponse": "Con las tarjetas de bebidas, disponibles en Billetweb.",
+      "lien": {
+        "href": "#pass",
+        "texte": "Ver la sección Pases"
+      }
+    }
+  ]
+}

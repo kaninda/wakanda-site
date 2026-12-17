@@ -16,7 +16,7 @@ import videosCommun from '../content/videos.json';
 import contactCommun from '../content/contact.json';
 import interfaceRef from '../content/en/interface.json';
 import type { ImageMetadata } from 'astro';
-import { isTodo } from './site';
+import { isTodo, site, stars } from './site';
 import { LANGUES, LANGUE_PAR_DEFAUT } from '../i18n/langues.mjs';
 
 export { LANGUES, LANGUE_PAR_DEFAUT };
@@ -245,6 +245,23 @@ function chargerLangue(langue: Langue) {
       }),
     }),
   );
+  const faq = lire(
+    'faq',
+    z.object({
+      titre: z.string(),
+      questions: z
+        .array(
+          z.object({
+            question: z.string(),
+            /** {hotel} = nom et étoiles de l'hôtel (site.json) ; {changementNom} = prix de prix.json. */
+            reponse: z.string(),
+            /** Lien facultatif vers une section de la page, après la réponse. */
+            lien: z.object({ href: z.string().startsWith('#'), texte: z.string() }).optional(),
+          }),
+        )
+        .min(1),
+    }),
+  );
   const blocAcces = z.object({ titre: z.string(), infos: z.array(z.string()).min(1) });
   const sectionArtistes = z.object({ titre: z.string(), sousTitre: z.string() });
   const artistesTextes = lire('artistes', z.object({ profs: sectionArtistes, djs: sectionArtistes }));
@@ -346,6 +363,16 @@ function chargerLangue(langue: Langue) {
         acces: z.object({ avion: blocAcces, train: blocAcces, voiture: blocAcces }),
       }),
     ),
+    /** FAQ : le nom de l'hôtel et les prix viennent des fichiers communs. */
+    faq: {
+      titre: faq.titre,
+      questions: faq.questions.map((q) => ({
+        ...q,
+        reponse: q.reponse
+          .replace('{hotel}', `${site.lieu.nom} ${stars}`)
+          .replace('{changementNom}', afficherPrix(prix.extras.changementNom, locale)),
+      })),
+    },
     videos: {
       ...lire('videos', z.object({ titre: z.string(), sousTitre: z.string() })),
       videos: videosListe,
