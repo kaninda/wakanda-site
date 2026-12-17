@@ -1,6 +1,6 @@
 ---
 /**
- * Le lieu : photo, nom et adresse de l'hôtel, accès en avion et en train,
+ * Le lieu : photo, nom et adresse de l'hôtel, accès en avion, en train et en voiture,
  * et un lien « Voir sur Google Maps » (pas de carte intégrée : plus léger, sans cookies tiers).
  * Nom, étoiles, adresse et lien Google Maps : src/content/site.json ; pays : src/content/<langue>/site.json ;
  * le reste : src/content/<langue>/lieu.json.
@@ -26,6 +26,11 @@ const acces = [
     ...lieu.acces.train,
     icone:
       'M12 2c-4 0-8 .5-8 4v9.5A3.5 3.5 0 0 0 7.5 19L6 20.5v.5h2.2l2-2h3.6l2 2H18v-.5L16.5 19a3.5 3.5 0 0 0 3.5-3.5V6c0-3.5-3.6-4-8-4ZM7.5 17a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm3.5-7H6V6h5Zm2 0V6h5v4Zm3.5 7a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z',
+  },
+  {
+    ...lieu.acces.voiture,
+    icone:
+      'M18.9 6a1.5 1.5 0 0 0-1.4-1h-11a1.5 1.5 0 0 0-1.4 1L3 12v8a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-1h12v1a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-8ZM6.5 16a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm11 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3ZM5 11l1.5-4.5h11L19 11Z',
   },
 ];
 ---

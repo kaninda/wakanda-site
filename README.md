@@ -157,7 +157,7 @@ Un prix inconnu peut s'écrire `"[PRIX]"` : le site affiche « Infos à venir »
   `"dressCode"` et `"note"` sont facultatifs. Les noms des thèmes restent en anglais dans les 3 langues.
   `"couleur"` choisit le trait en haut de la carte : `"or"` (après-midi) ou `"violet"` (nuit).
   `"bientot"` est la mention affichée sous les cartes en attendant les horaires complets.
-- **Lieu** : `src/content/<langue>/lieu.json` (accroche, accès en avion et en train) ;
+- **Lieu** : `src/content/<langue>/lieu.json` (accroche, accès en avion, en train et en voiture) ;
   nom, étoiles, adresse et lien Google Maps de l'hôtel viennent de `src/content/site.json`, le pays de `src/content/<langue>/site.json`, la photo est `src/assets/img/hotel-van-der-valk.jpg`.
   Pas de carte intégrée : un bouton « Voir sur Google Maps » ouvre Google Maps dans un nouvel onglet (page plus légère, pas de cookies Google).
 

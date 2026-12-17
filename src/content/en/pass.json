@@ -41,10 +41,12 @@
       }
     }
   },
-  "frais": "Prices include booking fees. Book rooms with your pass on Billetweb.",
+  "frais": "Prices include booking fees. Book your room and parking with your pass on Billetweb.",
   "extras": {
     "titre": "Extras",
     "boissons": "Drink cards: {petite} or {grande}",
-    "changementNom": "Name change: {prix}"
+    "changementNom": "Name change: {prix}",
+    "parkingWeekend": "Parking, full weekend (8 in/out tickets): {prix}",
+    "parkingSortie": "Parking, single exit: {prix}"
   }
 }

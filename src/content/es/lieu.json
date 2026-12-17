@@ -16,6 +16,12 @@
         "Estación TGV Aéroport CDG: a ~7 min en coche",
         "RER B Parc des Expositions: a ~3 min en coche"
       ]
+    },
+    "voiture": {
+      "titre": "En coche",
+      "infos": [
+        "Parking en el propio hotel, reserva en Billetweb"
+      ]
     }
   }
 }

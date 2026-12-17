@@ -16,6 +16,12 @@
         "Gare TGV Aéroport CDG : à ~7 min en voiture",
         "RER B Parc des Expositions : à ~3 min en voiture"
       ]
+    },
+    "voiture": {
+      "titre": "En voiture",
+      "infos": [
+        "Parking sur place, à réserver sur Billetweb"
+      ]
     }
   }
 }

@@ -17,6 +17,8 @@
   "extras": {
     "boissonPetite": "5",
     "boissonGrande": "10",
-    "changementNom": "20,69"
+    "changementNom": "20,69",
+    "parkingWeekend": "20,69",
+    "parkingSortie": "5,39"
   }
 }

@@ -50,8 +50,14 @@ const prix = parse(
       simple: z.object({ nuits2: prixNombre, nuits3: prixNombre }),
       double: z.object({ nuits2: prixNombre, nuits3: prixNombre }),
     }),
-    /** Cartes boissons (valeur de la carte) et changement de nom sur un pass. */
-    extras: z.object({ boissonPetite: prixNombre, boissonGrande: prixNombre, changementNom: prixNombre }),
+    /** Cartes boissons (valeur de la carte), changement de nom sur un pass, parking de l'hôtel. */
+    extras: z.object({
+      boissonPetite: prixNombre,
+      boissonGrande: prixNombre,
+      changementNom: prixNombre,
+      parkingWeekend: prixNombre,
+      parkingSortie: prixNombre,
+    }),
   }),
   prixCommun,
 );
@@ -229,12 +235,14 @@ function chargerLangue(langue: Langue) {
         simple: chambreTextes,
         double: chambreTextes,
       }),
-      /** Frais de réservation inclus, chambres à réserver avec le pass. */
+      /** Frais de réservation inclus, chambre et parking à réserver avec le pass. */
       frais: z.string(),
       extras: z.object({
         titre: z.string(),
         boissons: z.string().includes('{petite}').includes('{grande}'),
         changementNom: z.string().includes('{prix}'),
+        parkingWeekend: z.string().includes('{prix}'),
+        parkingSortie: z.string().includes('{prix}'),
       }),
     }),
   );
@@ -283,7 +291,9 @@ function chargerLangue(langue: Langue) {
           pass.extras.boissons
             .replace('{petite}', afficherPrix(prix.extras.boissonPetite, locale))
             .replace('{grande}', afficherPrix(prix.extras.boissonGrande, locale)),
-          pass.extras.changementNom.replace('{prix}', afficherPrix(prix.extras.changementNom, locale)),
+          ...(['changementNom', 'parkingWeekend', 'parkingSortie'] as const).map((e) =>
+            pass.extras[e].replace('{prix}', afficherPrix(prix.extras[e], locale)),
+          ),
         ],
       },
     },
@@ -332,7 +342,7 @@ function chargerLangue(langue: Langue) {
         photoAlt: z.string(),
         accroche: z.string(),
         /** Un bloc avec icône par moyen de transport, une ligne par info. */
-        acces: z.object({ avion: blocAcces, train: blocAcces }),
+        acces: z.object({ avion: blocAcces, train: blocAcces, voiture: blocAcces }),
       }),
     ),
     videos: {
