@@ -1,11 +1,12 @@
 ---
 /**
- * Le lieu : nom et adresse de l'hôtel, accès en avion et en train,
+ * Le lieu : photo, nom et adresse de l'hôtel, accès en avion et en train,
  * et un lien « Voir sur Google Maps » (pas de carte intégrée : plus léger, sans cookies tiers).
  * Nom, étoiles, adresse et lien Google Maps : src/content/site.json ; pays : src/content/<langue>/site.json ;
  * le reste : src/content/<langue>/lieu.json.
- * En attendant la photo de l'hôtel, le visuel est un fond dégradé avec des éclairs (décoratif).
  */
+import { Image } from 'astro:assets';
+import hotel from '../assets/img/hotel-van-der-valk.jpg';
 import { contenu } from '../lib/content';
 import Texte from './Texte.astro';
 import { site, stars, link } from '../lib/site';
@@ -27,27 +28,18 @@ const acces = [
       'M12 2c-4 0-8 .5-8 4v9.5A3.5 3.5 0 0 0 7.5 19L6 20.5v.5h2.2l2-2h3.6l2 2H18v-.5L16.5 19a3.5 3.5 0 0 0 3.5-3.5V6c0-3.5-3.6-4-8-4ZM7.5 17a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm3.5-7H6V6h5Zm2 0V6h5v4Zm3.5 7a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z',
   },
 ];
-
-const eclairs = [
-  'M128 -10L112 48L138 82L96 150L122 178L84 246L104 272L62 352L74 410M122 178L168 214L160 250L196 292M96 150L58 176L50 212',
-  'M402 -10L418 60L382 104L408 148L364 214L392 250L350 330L362 368L330 470M408 148L452 186L446 226L484 262M364 214L318 240L306 284L270 310',
-];
 ---
 
 <section id="lieu" class="lieu section">
   <div class="lieu__inner container">
-    <div class="lieu__visuel card reveal" aria-hidden="true">
-      <svg viewBox="0 0 520 460" preserveAspectRatio="xMidYMid slice">
-        {
-          eclairs.map((d) => (
-            <g class="lieu__eclair">
-              <path class="lieu__halo" d={d} />
-              <path class="lieu__lueur" d={d} />
-              <path class="lieu__coeur" d={d} />
-            </g>
-          ))
-        }
-      </svg>
+    <div class="lieu__photo card reveal">
+      <Image
+        src={hotel}
+        alt={lieu.photoAlt}
+        widths={[400, 600, 800, 1100, 1400]}
+        sizes="(min-width: 860px) 690px, 90vw"
+        format="webp"
+      />
     </div>
 
     <div class="lieu__text reveal" style="--reveal-delay:120ms">
@@ -101,54 +93,23 @@ const eclairs = [
     }
   }
 
-  /* --- Visuel provisoire : dégradé et éclairs --- */
-  .lieu__visuel {
+  .lieu__photo {
     overflow: hidden;
     border-radius: var(--r-card-lg);
     aspect-ratio: 4 / 3;
-    background: var(--gradient-flash), var(--gradient-hero);
   }
   @media (min-width: 860px) {
-    .lieu__visuel {
+    .lieu__photo {
       aspect-ratio: auto;
       height: 460px;
     }
   }
-  .lieu__visuel svg {
-    display: block;
+  .lieu__photo img {
     width: 100%;
     height: 100%;
-    fill: none;
-    stroke-linejoin: round;
-    stroke-linecap: round;
-  }
-  /* Variation lente, sans flash : sans danger pour les personnes photosensibles */
-  .lieu__eclair {
-    opacity: 0.75;
-    animation: lieu-eclair 5s ease-in-out infinite;
-  }
-  .lieu__eclair + .lieu__eclair {
-    animation-delay: -2.5s;
-  }
-  @keyframes lieu-eclair {
-    50% { opacity: 0.3; }
-  }
-  .lieu__halo {
-    stroke: var(--c-magenta);
-    stroke-width: 22;
-    opacity: 0.12;
-  }
-  .lieu__lueur {
-    stroke: var(--c-bolt);
-    stroke-width: 8;
-    opacity: 0.4;
-  }
-  .lieu__coeur {
-    stroke: var(--c-bolt-core);
-    stroke-width: 2.5;
+    object-fit: cover;
   }
 
-  /* --- Texte --- */
   .lieu__text .section-title {
     margin-bottom: 16px;
     text-align: left;

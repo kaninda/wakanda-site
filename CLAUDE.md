@@ -49,7 +49,7 @@ Tout contenu propre à Malte (nom, dates, Paradise Bay, maltadancecongress.com, 
 - [ ] 6. Pass & tarifs (lien Billetweb)
 - [ ] 7. FAQ
 - [ ] 8. Footer (Danse Thérapie No Limit, réseaux)
-- [ ] 9. SEO, favicon, images OG, nettoyage final, npm audit (4 vulnérabilités modérées), Repasser visibleSurGoogle à true, Photo de l'hôtel (à fournir)
+- [ ] 9. SEO, favicon, images OG, nettoyage final, npm audit (4 vulnérabilités modérées), Repasser visibleSurGoogle à true
 
 ## Traces de Malte par étape
 | Étape | Traces |

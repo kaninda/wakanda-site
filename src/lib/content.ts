@@ -279,6 +279,8 @@ function chargerLangue(langue: Langue) {
       'lieu',
       z.object({
         titre: z.string(),
+        /** Description de la photo src/assets/img/hotel-van-der-valk.jpg pour les lecteurs d'écran. */
+        photoAlt: z.string(),
         accroche: z.string(),
         /** Un bloc avec icône par moyen de transport, une ligne par info. */
         acces: z.object({ avion: blocAcces, train: blocAcces }),

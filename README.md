@@ -176,7 +176,7 @@ Un prix inconnu peut s'écrire `"[PRIX]"` : le site affiche « Infos à venir »
   Remplacer `[JOUR À CONFIRMER]` (ex. `Jeudi 27 mai · 22 h` / `Thursday 27 May · 10 pm`) et `[DRESS CODE À COMPLÉTER]`.
   `"couleur"` choisit le trait en haut de la carte : `"mer"` (turquoise), `"or"` ou `"blanc"`.
 - **Lieu** : `src/content/<langue>/lieu.json` (accroche, accès en avion et en train) ;
-  nom, étoiles, adresse et lien Google Maps de l'hôtel viennent de `src/content/site.json`, le pays de `src/content/<langue>/site.json`, la photo de l'hôtel reste à fournir (fond dégradé et éclairs en attendant).
+  nom, étoiles, adresse et lien Google Maps de l'hôtel viennent de `src/content/site.json`, le pays de `src/content/<langue>/site.json`, la photo est `src/assets/img/hotel-van-der-valk.jpg`.
   Pas de carte intégrée : un bouton « Voir sur Google Maps » ouvre Google Maps dans un nouvel onglet (page plus légère, pas de cookies Google).
 
 ## Vidéos et contact
