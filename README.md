@@ -105,7 +105,7 @@ Les crochets ne s'affichent jamais sur le site : le visiteur lit « Infos à ven
 à la place, et `npm run todo` continue de lister la valeur tant qu'elle n'est pas remplacée.
 
 - Le message se modifie dans `src/content/<langue>/interface.json`, clé `"aVenir"`.
-- Si tout un bloc est vide (toutes les vidéos, tous les jours et dress codes du programme, tous les réseaux sociaux),
+- Si tout un bloc est vide (toutes les vidéos, tous les réseaux sociaux),
   un seul message s'affiche pour le bloc.
 - Dans le code, tout texte qui peut contenir une valeur provisoire passe par `src/components/Texte.astro`.
 
@@ -172,9 +172,10 @@ Un prix inconnu peut s'écrire `"[PRIX]"` : le site affiche « Infos à venir »
 
 ## Programme et lieu
 
-- **Programme & dress code** : `src/content/<langue>/programme.json` (un fichier par langue), une ligne par soirée.
-  Remplacer `[JOUR À CONFIRMER]` (ex. `Jeudi 27 mai · 22 h` / `Thursday 27 May · 10 pm`) et `[DRESS CODE À COMPLÉTER]`.
-  `"couleur"` choisit le trait en haut de la carte : `"mer"` (turquoise), `"or"` ou `"blanc"`.
+- **Programme & dress code** : `src/content/<langue>/programme.json` (un fichier par langue), un groupe par jour (`"jours"`), une carte par moment (`"moments"`).
+  `"dressCode"` et `"note"` sont facultatifs. Les noms des thèmes restent en anglais dans les 3 langues.
+  `"couleur"` choisit le trait en haut de la carte : `"or"` (après-midi) ou `"violet"` (nuit).
+  `"bientot"` est la mention affichée sous les cartes en attendant les horaires complets.
 - **Lieu** : `src/content/<langue>/lieu.json` (accroche, accès en avion et en train) ;
   nom, étoiles, adresse et lien Google Maps de l'hôtel viennent de `src/content/site.json`, le pays de `src/content/<langue>/site.json`, la photo est `src/assets/img/hotel-van-der-valk.jpg`.
   Pas de carte intégrée : un bouton « Voir sur Google Maps » ouvre Google Maps dans un nouvel onglet (page plus légère, pas de cookies Google).

@@ -1,9 +1,58 @@
 {
   "titre": "Programa y dress code",
-  "sousTitre": "Clases durante el día, fiestas temáticas y social dancing cada noche.",
-  "soirees": [
-    { "nom": "Pool Party", "jour": "[JOUR À CONFIRMER]", "dressCode": "[DRESS CODE À COMPLÉTER]", "couleur": "mer" },
-    { "nom": "Beach Party", "jour": "[JOUR À CONFIRMER]", "dressCode": "[DRESS CODE À COMPLÉTER]", "couleur": "or" },
-    { "nom": "Boat Party", "jour": "[JOUR À CONFIRMER]", "dressCode": "[DRESS CODE À COMPLÉTER]", "couleur": "blanc" }
-  ]
+  "sousTitre": "Clases durante el día, fiestas temáticas de viernes a domingo.",
+  "jours": [
+    {
+      "jour": "Viernes 19",
+      "moments": [
+        {
+          "heure": "16:00",
+          "nom": "Apertura del festival",
+          "couleur": "or"
+        },
+        {
+          "heure": "Noche",
+          "nom": "Vibranium Night",
+          "dressCode": "Morado y blanco",
+          "couleur": "violet"
+        }
+      ]
+    },
+    {
+      "jour": "Sábado 20",
+      "moments": [
+        {
+          "heure": "15:00",
+          "nom": "United Nations of Wakanda",
+          "dressCode": "Enseña tu bandera",
+          "couleur": "or"
+        },
+        {
+          "heure": "Noche",
+          "nom": "The Royal Assembly",
+          "dressCode": "Alfombra roja",
+          "couleur": "violet"
+        }
+      ]
+    },
+    {
+      "jour": "Domingo 21",
+      "moments": [
+        {
+          "heure": "15:00",
+          "nom": "Wakanda Street",
+          "dressCode": "Camiseta Wakanda",
+          "note": "Camiseta oficial de Wakanda disponible en el stand del festival o con tu pase.",
+          "couleur": "or"
+        },
+        {
+          "heure": "Noche",
+          "nom": "The Colours of Wakanda",
+          "dressCode": "Tu color favorito",
+          "couleur": "violet"
+        }
+      ]
+    }
+  ],
+  "bientot": "Programa completo (clases y horarios) próximamente"
 }

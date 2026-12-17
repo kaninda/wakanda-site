@@ -261,18 +261,32 @@ function chargerLangue(langue: Langue) {
       z.object({
         titre: z.string(),
         sousTitre: z.string(),
-        soirees: z
+        /** Un groupe par jour ; un jour sans rien d'annoncé (ex. lundi) n'y figure pas. */
+        jours: z
           .array(
             z.object({
-              nom: z.string(),
-              /** Jour et heure, ex. « Jeudi 27 mai · 22 h ». */
+              /** Ex. « Vendredi 19 ». */
               jour: z.string(),
-              dressCode: z.string(),
-              /** Couleur du trait en haut de la carte : « mer » (turquoise), « or » ou « blanc ». */
-              couleur: z.enum(['mer', 'or', 'blanc']).default('or'),
+              moments: z
+                .array(
+                  z.object({
+                    /** Heure ou moment, ex. « 15 h » ou « Nuit ». */
+                    heure: z.string(),
+                    /** Les noms des thèmes restent en anglais dans toutes les langues. */
+                    nom: z.string(),
+                    /** Absent : moment sans thème (ex. ouverture du festival). */
+                    dressCode: z.string().optional(),
+                    note: z.string().optional(),
+                    /** Couleur du trait en haut de la carte : « or » (après-midi) ou « violet » (nuit). */
+                    couleur: z.enum(['or', 'violet']).default('or'),
+                  }),
+                )
+                .min(1),
             }),
           )
           .min(1),
+        /** Mention sous les cartes, en attendant les horaires complets. */
+        bientot: z.string(),
       }),
     ),
     lieu: lire(

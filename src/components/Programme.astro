@@ -1,18 +1,13 @@
 ---
 /**
- * Programme & dress code : une carte par soirée à thème (jour, nom, dress code).
- * Si aucune soirée n'a encore son jour ni son dress code, un seul « Infos à venir » s'affiche sous les cartes ;
- * s'il manque les deux pour une soirée, un seul dans sa carte.
+ * Programme & dress code : une colonne par jour, une carte par moment (heure, nom, dress code),
+ * puis une mention en attendant les horaires complets.
  * Contenus dans src/content/<langue>/programme.json ; « couleur » choisit le trait en haut de la carte.
  */
 import { contenu } from '../lib/content';
-import { isTodo } from '../lib/site';
 import Texte from './Texte.astro';
 
 const { t, programme, deuxPoints } = contenu(Astro.currentLocale);
-
-const soirees = programme.soirees.map((s) => ({ ...s, vide: isTodo(s.jour) && isTodo(s.dressCode) }));
-const toutVide = soirees.every((s) => s.vide);
 ---
 
 <section id="programme" class="programme section section--alt">
@@ -20,61 +15,80 @@ const toutVide = soirees.every((s) => s.vide);
     <h2 class="section-title reveal"><span class="gold">{programme.titre}</span></h2>
     <p class="section-subtitle reveal">{programme.sousTitre}</p>
 
-    <ul class="programme__grid">
+    <div class="programme__grid">
       {
-        soirees.map((s, i) => (
-          <li class={`soiree soiree--${s.couleur} card reveal`} style={`--reveal-delay:${i * 120}ms`}>
-            {!s.vide && <p class="soiree__day"><Texte valeur={s.jour} /></p>}
-            <h3 class="soiree__name">{s.nom}</h3>
-            {!s.vide && (
-              <p class="soiree__dress">
-                <strong>{t.programme.dressCode}{deuxPoints}</strong>{' '}
-                <Texte valeur={s.dressCode} />
-              </p>
-            )}
-            {s.vide && !toutVide && <p class="soiree__dress"><Texte /></p>}
-          </li>
+        programme.jours.map((j, i) => (
+          <div class="jour">
+            <h3 class="jour__titre reveal" style={`--reveal-delay:${i * 120}ms`}><Texte valeur={j.jour} /></h3>
+            {j.moments.map((m) => (
+              <article class={`moment moment--${m.couleur} card reveal`} style={`--reveal-delay:${i * 120}ms`}>
+                <p class="moment__heure"><Texte valeur={m.heure} /></p>
+                {/* Les thèmes sont des noms propres anglais : bien prononcés par les lecteurs d'écran */}
+                <h4 class:list={['moment__nom', { 'moment__nom--theme': m.dressCode }]} lang={m.dressCode ? 'en' : undefined}>{m.nom}</h4>
+                {m.dressCode && (
+                  <p class="moment__dress">
+                    <strong>{t.programme.dressCode}{deuxPoints}</strong>{' '}
+                    <Texte valeur={m.dressCode} />
+                  </p>
+                )}
+                {m.note && <p class="moment__note"><Texte valeur={m.note} /></p>}
+              </article>
+            ))}
+          </div>
         ))
       }
-    </ul>
-    {toutVide && <div class="programme__a-venir"><Texte bloc /></div>}
+    </div>
+
+    <p class="programme__bientot reveal"><Texte valeur={programme.bientot} /></p>
   </div>
 </section>
 
 <style>
   .programme__grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-    gap: 20px;
+    gap: 36px 20px;
+  }
+  .jour {
+    display: grid;
+    gap: 16px;
+  }
+  /* Une colonne par jour ; les cartes d'une même rangée ont la même hauteur d'un jour à l'autre */
+  @media (min-width: 860px) {
+    .programme__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: auto auto auto;
+      row-gap: 20px;
+    }
+    .jour {
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+      gap: 20px;
+    }
+  }
+
+  .jour__titre {
     margin: 0;
-    padding: 0;
-    list-style: none;
+    font-size: clamp(20px, 5.4vw, 22px);
+    font-weight: 900;
+    text-align: center;
+    color: var(--c-gold);
   }
 
-  .programme__a-venir {
-    margin-top: 20px;
-  }
-
-  .soiree {
+  .moment {
     --accent: var(--c-gold);
     --accent-text: var(--c-gold);
-    padding: 28px;
+    padding: 24px;
     border-radius: var(--r-card);
     background: var(--c-night);
     border: 1px solid var(--c-border);
     border-top: 4px solid var(--accent);
   }
-  .soiree--mer {
+  .moment--violet {
     --accent: var(--c-bolt);
     --accent-text: var(--c-bolt-light);
   }
-  .soiree--blanc {
-    --accent: var(--c-text);
-    --accent-text: var(--c-text);
-  }
 
-  .soiree__day {
-    width: fit-content;
+  .moment__heure {
     margin: 0;
     font-size: 13px;
     font-weight: 800;
@@ -82,20 +96,34 @@ const toutVide = soirees.every((s) => s.vide);
     text-transform: uppercase;
     color: var(--accent-text);
   }
-  .soiree__name {
-    margin: 0;
-    font-size: clamp(22px, 6vw, 26px);
+  .moment__nom {
+    margin: 8px 0 0;
+    font-size: clamp(20px, 5.6vw, 23px);
     font-weight: 900;
+    line-height: 1.25;
   }
-  .soiree__day + .soiree__name {
-    margin-top: 8px;
+  .moment__nom--theme {
+    text-transform: uppercase;
   }
-  .soiree__dress {
+  .moment__dress {
     margin: 10px 0 0;
     line-height: 1.6;
     color: var(--c-text-3);
   }
-  .soiree__dress strong {
+  .moment__dress strong {
     color: var(--c-text);
+  }
+  .moment__note {
+    margin: 10px 0 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--c-text-2);
+  }
+
+  .programme__bientot {
+    margin: 32px 0 0;
+    font-weight: 700;
+    text-align: center;
+    color: var(--c-text-2);
   }
 </style>
