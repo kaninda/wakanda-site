@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
- * `npm run icons` : génère les icônes et l'image d'aperçu dans public/.
- *  - favicon.ico (32 px) et apple-touch-icon.png (180 px) à partir de public/favicon.svg
+ * `npm run icons` : génère les icônes et l'image d'aperçu dans public/ (`npm run favicons` : icônes seulement).
+ *  - favicon.ico (16, 32, 48 px), favicon-32x32.png, apple-touch-icon.png (180 px), icon-192.png, icon-512.png
+ *    à partir de public/favicon.svg (manifest : public/site.webmanifest)
  *  - og-image-<langue>.jpg (1200×630), une par langue de src/i18n/langues.mjs, à partir de scripts/og/og.html
  *    (dates et pays lus dans src/content/<langue>/site.json), via Google Chrome sans interface
  */
@@ -14,25 +15,39 @@ import sharp from 'sharp';
 import { LANGUES } from '../src/i18n/langues.mjs';
 
 const svg = 'public/favicon.svg';
+const png = (taille) => sharp(svg, { density: 600 }).resize(taille, taille).png();
 
-// apple-touch-icon : iOS ajoute lui-même les coins arrondis
-await sharp(svg, { density: 300 }).resize(180, 180).png().toFile('public/apple-touch-icon.png');
+// PNG : 32 (onglets), 180 (iPhone, qui arrondit lui-même les coins), 192 et 512 (Android, manifest)
+await png(32).toFile('public/favicon-32x32.png');
+await png(180).toFile('public/apple-touch-icon.png');
+await png(192).toFile('public/icon-192.png');
+await png(512).toFile('public/icon-512.png');
 
-// favicon.ico : un fichier ICO peut contenir directement une image PNG
-const png32 = await sharp(svg, { density: 300 }).resize(32, 32).png().toBuffer();
-const header = Buffer.alloc(22);
+// favicon.ico : 16, 32 et 48 px ; un fichier ICO peut contenir directement des images PNG
+const tailles = [16, 32, 48];
+const images = await Promise.all(tailles.map((t) => png(t).toBuffer()));
+const header = Buffer.alloc(6);
 header.writeUInt16LE(0, 0); // réservé
 header.writeUInt16LE(1, 2); // type : icône
-header.writeUInt16LE(1, 4); // une image
-header.writeUInt8(32, 6); // largeur
-header.writeUInt8(32, 7); // hauteur
-header.writeUInt8(0, 8); // palette
-header.writeUInt8(0, 9); // réservé
-header.writeUInt16LE(1, 10); // plans
-header.writeUInt16LE(32, 12); // bits par pixel
-header.writeUInt32LE(png32.length, 14); // taille de l'image
-header.writeUInt32LE(22, 18); // position de l'image
-writeFileSync('public/favicon.ico', Buffer.concat([header, png32]));
+header.writeUInt16LE(tailles.length, 4); // nombre d'images
+let position = 6 + 16 * tailles.length;
+const entrees = tailles.map((t, i) => {
+  const e = Buffer.alloc(16);
+  e.writeUInt8(t, 0); // largeur
+  e.writeUInt8(t, 1); // hauteur
+  e.writeUInt16LE(1, 4); // plans
+  e.writeUInt16LE(32, 6); // bits par pixel
+  e.writeUInt32LE(images[i].length, 8); // taille de l'image
+  e.writeUInt32LE(position, 12); // position de l'image
+  position += images[i].length;
+  return e;
+});
+writeFileSync('public/favicon.ico', Buffer.concat([header, ...entrees, ...images]));
+
+if (process.argv.includes('--favicons')) {
+  console.log('Favicons générés dans public/.');
+  process.exit(0);
+}
 
 // og-image.jpg : capture de scripts/og/og.html
 const chrome = [

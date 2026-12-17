@@ -12,7 +12,8 @@
     "preview": "astro preview",
     "check": "astro check",
     "todo": "node scripts/todo.mjs",
-    "icons": "node scripts/make-icons.mjs"
+    "icons": "node scripts/make-icons.mjs",
+    "favicons": "node scripts/make-icons.mjs --favicons"
   },
   "dependencies": {
     "@fontsource/kaushan-script": "^5.3.1",

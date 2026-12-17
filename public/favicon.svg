@@ -1,13 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Favicon Wakanda : « W » du logo (../Wakanda-vecto.pdf) simplifié. Couleurs = tokens de src/styles/tokens.css
+       (violet nuit, magenta néon, violet éclair, doré). Régénérer les PNG/ICO : npm run favicons -->
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#fff6c2"/>
-      <stop offset=".35" stop-color="#f5c542"/>
-      <stop offset="1" stop-color="#c8871a"/>
+    <linearGradient id="w" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e879f9"/>
+      <stop offset=".55" stop-color="#d946ef"/>
+      <stop offset="1" stop-color="#a78bfa"/>
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="14" fill="#07141c"/>
-  <rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="#f5c542" stroke-opacity=".55" stroke-width="2"/>
-  <path fill="url(#g)" d="M11 50V14h10.5L32 31.5 42.5 14H53v36h-9.5V31L34 46h-4l-9.5-15v19z"/>
-  <path d="M14 55c6-3 12-3 18 0s12 3 18 0" fill="none" stroke="#1fb5c9" stroke-width="2.5" stroke-linecap="round"/>
+  <rect width="64" height="64" rx="14" fill="#1a0a2e"/>
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="#e5b84b" stroke-opacity=".6" stroke-width="2"/>
+  <path fill="url(#w)" stroke="#f5d98b" stroke-width="1.2" stroke-linejoin="round"
+        d="M6 12h19l-2.5 4 3.8 19.5L30 21h4l3.7 14.5L41.5 16 39 12h19l-3.5 4-9 36h-8.5L32 37l-5 15h-8.5l-9-36z"/>
 </svg>
