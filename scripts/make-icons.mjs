@@ -2,7 +2,7 @@
 /**
  * `npm run icons` : génère les icônes et l'image d'aperçu dans public/ (`npm run favicons` : icônes seulement).
  *  - favicon.ico (16, 32, 48 px), favicon-32x32.png, apple-touch-icon.png (180 px), icon-192.png, icon-512.png
- *    à partir de public/favicon.svg (manifest : public/site.webmanifest)
+ *    à partir de public/favicon.svg (≤ 48 px) et scripts/icons/icon-grand.svg (≥ 180 px) (manifest : public/site.webmanifest)
  *  - og-image-<langue>.jpg (1200×630), une par langue de src/i18n/langues.mjs, à partir de scripts/og/og.html
  *    (dates et pays lus dans src/content/<langue>/site.json), via Google Chrome sans interface
  */
@@ -14,8 +14,9 @@ import { pathToFileURL } from 'node:url';
 import sharp from 'sharp';
 import { LANGUES } from '../src/i18n/langues.mjs';
 
-const svg = 'public/favicon.svg';
-const png = (taille) => sharp(svg, { density: 600 }).resize(taille, taille).png();
+const svg = 'public/favicon.svg'; // petites tailles (16, 32, 48) : « W » plein cadre
+const svgGrand = 'scripts/icons/icon-grand.svg'; // grandes tailles (180, 192, 512) : avec cadre doré
+const png = (taille) => sharp(taille <= 48 ? svg : svgGrand, { density: 600 }).resize(taille, taille).png();
 
 // PNG : 32 (onglets), 180 (iPhone, qui arrondit lui-même les coins), 192 et 512 (Android, manifest)
 await png(32).toFile('public/favicon-32x32.png');

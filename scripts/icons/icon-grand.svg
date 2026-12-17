@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Favicon Wakanda : « W » du logo (../Wakanda-vecto.pdf) simplifié. Couleurs = tokens de src/styles/tokens.css
+       (violet nuit, magenta néon, violet éclair, doré). Source des grandes tailles (180, 192, 512) ; npm run favicons -->
+  <defs>
+    <linearGradient id="w" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e879f9"/>
+      <stop offset=".55" stop-color="#d946ef"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#1a0a2e"/>
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="#e5b84b" stroke-opacity=".6" stroke-width="2"/>
+  <path fill="url(#w)" stroke="#f5d98b" stroke-width="1.2" stroke-linejoin="round"
+        d="M6 12h19l-2.5 4 3.8 19.5L30 21h4l3.7 14.5L41.5 16 39 12h19l-3.5 4-9 36h-8.5L32 37l-5 15h-8.5l-9-36z"/>
+</svg>
