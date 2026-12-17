@@ -2,21 +2,21 @@
   "titre": "Bienvenidos a Wakanda",
   "paragraphes": [
     "Durante cuatro días, el Van der Valk Hotel Paris CDG Airport se convierte en un reino, y la Kizomba es su idioma.",
-    "En su 6.ª edición, Wakanda Festival reúne a bailarines de todo el mundo en una experiencia todo en uno: su habitación, sus clases y sus fiestas, todo bajo el mismo techo. Sin taxis, sin perder tiempo. Solo baile, desde la primera clase hasta la última canción.",
-    "Entre en el reino, vístase para la ocasión y déjese llevar por la música."
+    "En su 6.ª edición, Wakanda Festival reúne a bailarines de todo el mundo en una experiencia todo en uno: tu habitación, tus clases y tus fiestas, todo bajo el mismo techo. Sin taxis, sin perder tiempo. Solo baile, desde la primera clase hasta la última canción.",
+    "Entra en el reino, vístete para la ocasión y déjate llevar por la música."
   ],
   "cartes": [
     {
       "titre": "Clases",
-      "texte": "Aprenda con algunas de las parejas de Kizomba más queridas de la escena."
+      "texte": "Aprende con algunas de las parejas de Kizomba más queridas de la escena."
     },
     {
       "titre": "Fiestas",
-      "texte": "11 DJs mantienen viva la pista, noche tras noche."
+      "texte": "12 DJs mantienen viva la pista, noche tras noche."
     },
     {
       "titre": "Dress code",
-      "texte": "Violeta, dorado y aires de realeza. Venga vestido como la realeza de Wakanda."
+      "texte": "Violeta, dorado y aires de realeza. Ven con un look digno de la realeza de Wakanda."
     }
   ]
 }

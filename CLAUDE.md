@@ -34,6 +34,7 @@ Tout contenu propre à Malte (nom, dates, Paradise Bay, maltadancecongress.com, 
 - Pas de nouvelle dépendance sans me demander.
 - Avant de dire « terminé » : `npm run build` doit passer.
 - Réponses courtes : ce qui a changé, fichiers touchés, ce qui reste à faire.
+- Ton : tutoiement FR (tu) et ES (tú).
 - En fin d'étape, mettre à jour la feuille de route ci-dessous.
 
 ## Feuille de route

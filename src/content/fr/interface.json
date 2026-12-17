@@ -33,7 +33,7 @@
   },
   "etoiles": "étoiles",
   "hero": {
-    "book": "Réservez votre place",
+    "book": "Réserve ta place",
     "links": "Tous nos liens",
     "countdown": {
       "label": "Compte à rebours avant le festival",
@@ -89,9 +89,9 @@
     "message": "Message",
     "envoyer": "Envoyer un message",
     "envoi": "Envoi en cours…",
-    "succes": "Merci ! Votre message est bien parti, nous vous répondons au plus vite.",
-    "erreur": "Le message n'a pas pu partir. Réessayez dans un instant, ou contactez-nous via nos liens.",
-    "pasPret": "Le formulaire n'est pas encore activé : contactez-nous via nos liens en attendant.",
+    "succes": "Merci ! Ton message est bien parti, nous te répondons au plus vite.",
+    "erreur": "Le message n'a pas pu partir. Réessaie dans un instant, ou contacte-nous via nos liens.",
+    "pasPret": "Le formulaire n'est pas encore activé : contacte-nous via nos liens en attendant.",
     "objetEmail": "Message du site",
     "qrAlt": "QR code vers"
   },
