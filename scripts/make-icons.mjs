@@ -1,18 +1,11 @@
 #!/usr/bin/env node
 /**
- * `npm run icons` : génère les icônes et l'image d'aperçu dans public/ (`npm run favicons` : icônes seulement).
+ * `npm run favicons` : génère les icônes dans public/.
  *  - favicon.ico (16, 32, 48 px), favicon-32x32.png, apple-touch-icon.png (180 px), icon-192.png, icon-512.png
  *    à partir de public/favicon.svg (≤ 48 px) et scripts/icons/icon-grand.svg (≥ 180 px) (manifest : public/site.webmanifest)
- *  - og-image-<langue>.jpg (1200×630), une par langue de src/i18n/langues.mjs, à partir de scripts/og/og.html
- *    (dates et pays lus dans src/content/<langue>/site.json), via Google Chrome sans interface
  */
-import { execFileSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { writeFileSync } from 'node:fs';
 import sharp from 'sharp';
-import { LANGUES } from '../src/i18n/langues.mjs';
 
 const svg = 'public/favicon.svg'; // petites tailles (16, 32, 48) : « W » plein cadre
 const svgGrand = 'scripts/icons/icon-grand.svg'; // grandes tailles (180, 192, 512) : avec cadre doré
@@ -45,41 +38,4 @@ const entrees = tailles.map((t, i) => {
 });
 writeFileSync('public/favicon.ico', Buffer.concat([header, ...entrees, ...images]));
 
-if (process.argv.includes('--favicons')) {
-  console.log('Favicons générés dans public/.');
-  process.exit(0);
-}
-
-// og-image.jpg : capture de scripts/og/og.html
-const chrome = [
-  process.env.CHROME_PATH,
-  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
-  '/usr/bin/google-chrome',
-  '/usr/bin/chromium',
-].find((p) => p && existsSync(p));
-
-if (!chrome) {
-  console.warn('Chrome introuvable : images d’aperçu non régénérées (définir CHROME_PATH).');
-} else {
-  const dir = mkdtempSync(join(tmpdir(), 'og-'));
-  for (const { code } of LANGUES) {
-    const textes = JSON.parse(readFileSync(`src/content/${code}/site.json`, 'utf8'));
-    const page = pathToFileURL(resolve('scripts/og/og.html'));
-    page.searchParams.set('dates', `${textes.dates} · ${textes.pays}`);
-    const shot = join(dir, `og-${code}.png`);
-    execFileSync(chrome, [
-      '--headless=new',
-      '--disable-gpu',
-      '--hide-scrollbars',
-      '--allow-file-access-from-files',
-      '--window-size=1200,630',
-      '--virtual-time-budget=3000',
-      `--screenshot=${shot}`,
-      page.href,
-    ], { stdio: 'ignore' });
-    await sharp(shot).resize(1200, 630).jpeg({ quality: 82, mozjpeg: true }).toFile(`public/og-image-${code}.jpg`);
-  }
-  rmSync(dir, { recursive: true, force: true });
-}
-
-console.log('Icônes et image d’aperçu générées dans public/.');
+console.log('Favicons générés dans public/.');

@@ -7,7 +7,7 @@
  *     Elles sont regroupées : informations communes, puis chaque langue de src/i18n/langues.mjs.
  *  2. Traductions incomplètes : chaque dossier src/content/<langue>/ doit avoir les mêmes fichiers
  *     et les mêmes textes que celui de la langue par défaut (dossier, fichier ou texte manquant,
- *     liste de longueur différente), et son image d'aperçu public/og-image-<langue>.jpg.
+ *     liste de longueur différente).
  *  3. Site encore masqué de Google ("visibleSurGoogle": false).
  */
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -76,7 +76,6 @@ const manques = new Map(LANGUES.map((l) => [l.code, []]));
 for (const { code } of LANGUES) {
   const dir = join(CONTENT, code);
   const liste = manques.get(code);
-  if (!existsSync(`public/og-image-${code}.jpg`)) liste.push(`public/og-image-${code}.jpg manquante → npm run icons`);
   if (code === LANGUE_PAR_DEFAUT) continue;
   if (!existsSync(dir)) {
     liste.push(`dossier ${dir}/ manquant → copier ${refDir}/ et traduire`);

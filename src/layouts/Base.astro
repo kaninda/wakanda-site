@@ -36,8 +36,8 @@ const policesPrioritaires = [montserrat800, montserrat900, ...(langue.alphabet =
 const urlDe = (code: string) => getAbsoluteLocaleUrl(code, '');
 const canonical = urlDe(langue.code);
 const autresLangues = LANGUES.filter((l) => l.code !== langue.code);
-// Image d'aperçu propre à chaque langue (dates et pays traduits), générée par `npm run icons`
-const ogImage = new URL(`/og-image-${langue.code}.jpg`, Astro.site);
+// Image d'aperçu commune aux 10 langues (texte de l'image en anglais), tirée de la couverture Facebook officielle
+const ogImage = new URL('/og-image.jpg', Astro.site);
 const ogAlt = `${site.nom} ${site.edition} · ${textes.dates} · ${site.lieu.nom}, ${textes.pays}`;
 
 // Données structurées « Événement » : aident Google à afficher dates et lieu dans les résultats
@@ -112,6 +112,8 @@ const jsonLd = {
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={ogAlt} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogAlt} />
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>

@@ -1,6 +1,6 @@
 /**
  * Langues du site : la liste unique, lue par astro.config.mjs, les pages, le sélecteur de langue,
- * le sitemap et `npm run icons`.
+ * et le sitemap.
  *
  * La première langue est la langue par défaut : elle est servie à la racine (/),
  * les autres sous /<code>/ (ex. /fr/).
@@ -9,8 +9,7 @@
  *
  * Ajouter une langue (ex. néerlandais) :
  *  1. ajouter une ligne ci-dessous, ex. { code: 'nl', court: 'NL', nom: 'Nederlands', ogLocale: 'nl_NL', deuxPoints: ':' } ;
- *  2. copier le dossier src/content/en/ en src/content/nl/ et traduire les textes ;
- *  3. `npm run icons` pour créer l'image d'aperçu public/og-image-nl.jpg.
+ *  2. copier le dossier src/content/en/ en src/content/nl/ et traduire les textes.
  */
 /** @type {{ code: string; court: string; nom: string; ogLocale: string; deuxPoints: string; alphabet?: 'cyrillic' }[]} */
 export const LANGUES = [

@@ -18,7 +18,7 @@ Cahier des charges : [BRIEF.md](docs/archive-malta/BRIEF.md) · Maquette validé
 | `npm run preview` | Sert le contenu de `dist/` pour le vérifier avant mise en ligne |
 | `npm run todo` | Liste ce qui reste à compléter, langue par langue : valeurs provisoires et traductions manquantes |
 | `npm run check` | Vérifie qu'il n'y a pas d'erreur dans le code |
-| `npm run icons` | Régénère favicon, icône iPhone et images d'aperçu, une par langue (`public/og-image-en.jpg`, `og-image-fr.jpg`… ; modèle : `scripts/og/og.html`) |
+| `npm run favicons` | Régénère favicon et icônes (iPhone, Android) dans `public/` |
 
 > Si `npm run dev` rend la main tout de suite (lancement hors terminal interactif), le serveur tourne en arrière-plan : `npx astro dev stop` pour l'arrêter.
 
@@ -84,8 +84,7 @@ il ouvre la liste des langues écrites en entier (English, Français, Español, 
 - Chaque dossier de langue contient **les mêmes fichiers**, avec les mêmes clés : seuls les textes changent.
   S'il manque un fichier ou un texte dans une langue, `npm run build` s'arrête et indique lequel.
 - Ce qui ne dépend pas de la langue (prix, photos, liens, dates exactes) n'est écrit qu'une fois, dans `src/content/*.json`.
-- Chaque langue a sa propre adresse, son titre et sa description pour Google, son image d'aperçu (`public/og-image-<langue>.jpg`)
-  et des balises `hreflang` qui indiquent à Google les versions dans les autres langues (aussi dans `sitemap.xml`).
+- Chaque langue a sa propre adresse, son titre et sa description pour Google, et des balises `hreflang` qui indiquent à Google les versions dans les autres langues (aussi dans `sitemap.xml`).
 
 - **Compte à rebours** (`interface.json`, `"units"`) : `"one"` = singulier, `"other"` = pluriel. Le polonais, le roumain, le russe et l'ukrainien
   ont une forme de plus, `"few"` (ex. en russe : 1 день, 2 дня, 5 дней).
@@ -101,7 +100,7 @@ il ouvre la liste des langues écrites en entier (English, Français, Español, 
    (la **première** ligne de la liste est la langue servie à la racine du site) ;
 2. copier le dossier `src/content/en/` en `src/content/nl/` et traduire les textes entre guillemets
    (garder les valeurs provisoires `[…]` telles quelles tant qu'elles ne sont pas connues) ;
-3. `npm run icons` pour créer `public/og-image-nl.jpg`, puis `npm run todo` et vérifier http://localhost:4321/nl/.
+3. `npm run todo` et vérifier http://localhost:4321/nl/.
 
 « Nederlands » apparaît alors dans le menu des langues, sans autre modification.
 
