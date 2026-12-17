@@ -50,7 +50,7 @@ Tout contenu propre à Malte (nom, dates, Paradise Bay, maltadancecongress.com, 
 ## Traces de Malte par étape
 | Étape | Traces |
 |---|---|
-| 2. Hero | 27–31 mai 2027 (dont le compte à rebours), pays, logo (`logo-malta.png` → `logo-wakanda.png`), vidéos `hero*.mp4`, `hero-poster.jpg`, `hero-plage.jpg`, confettis, reflets sur l'eau, bandeau Pool/Beach/Boat Party, « 5 days in the Maltese sun » |
+| 2. Hero | 27–31 mai 2027 (dont le compte à rebours), pays, logo (`logo-malta.png` → réexporter `../LOGOPNG.png` en grand, `logo-wakanda.png` ne fait que 160 px de haut), vidéos `hero*.mp4`, `hero-poster.jpg`, `hero-plage.jpg`, confettis, reflets sur l'eau, bandeau Pool/Beach/Boat Party, « 5 days in the Maltese sun » |
 | 3. Line-up | 18 artistes et leurs affiches Malte, sections Bachata et Kizomba (Kani, DJ Ichigo et DJ Paraïso semblent aussi être sur l'affiche Wakanda : visuels à refaire) |
 | 4. Programme | Pool, Beach et Boat Party |
 | 5. Hôtel | Paradise Bay, Cirkewwa – Mellieha, `hotel-paradise-bay.jpg`, Google Maps, accès, pays `MT` dans `Base.astro` |
