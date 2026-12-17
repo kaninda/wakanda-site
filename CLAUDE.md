@@ -26,7 +26,7 @@ Tout contenu propre à Malte (nom, dates, Paradise Bay, maltadancecongress.com, 
   - magenta néon `#D946EF` (logo, titres, survols)
   - violet éclair `#A78BFA` (lueurs, animations éclairs)
   - doré `#E5B84B` (CTA, étoiles, détails)
-- Effet signature : éclairs lumineux (remplace les confettis de Malte). Black Panther autorisé uniquement via le flyer officiel.
+- Effet signature : éclairs lumineux (remplace les confettis de Malte). Black Panther autorisé uniquement via le flyer et la vidéo officiels du hero.
 - Les couleurs vivent uniquement dans les design tokens (variables CSS) — aucune couleur en dur dans les composants.
 
 ## Règles de travail
@@ -46,7 +46,7 @@ Tout contenu propre à Malte (nom, dates, Paradise Bay, maltadancecongress.com, 
 - [x] 3. Line-up artistes
 - [x] 4. Programme
 - [x] 5. Hôtel / lieu / accès (CDG)
-- [ ] 6. Pass & tarifs (lien Billetweb)
+- [ ] 6. Pass & tarifs (lien Billetweb) ; T-shirt Wakanda officiel : option payante, non incluse dans le pass, en vente au stand et sur la billetterie
 - [ ] 7. FAQ
 - [ ] 8. Footer (Danse Thérapie No Limit, réseaux)
 - [ ] 9. SEO, favicon, images OG, nettoyage final, npm audit (4 vulnérabilités modérées), Repasser visibleSurGoogle à true, Horaires des soirées et des cours (à fournir)
