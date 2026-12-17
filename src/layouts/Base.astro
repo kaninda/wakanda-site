@@ -32,7 +32,7 @@ const { title = textes.seo.titre, description = textes.seo.description } = Astro
 // Le russe et l'ukrainien ont aussi besoin des fichiers cyrilliques dès le premier affichage
 const policesPrioritaires = [montserrat800, montserrat900, ...(langue.alphabet === 'cyrillic' ? [cyrillic800, cyrillic900] : [])];
 
-// Adresse de cette page dans chaque langue (ex. https://wakanda-site.pages.dev/ et …/fr/)
+// Adresse de cette page dans chaque langue (ex. https://thewakandafestival.com/ et …/fr/)
 const urlDe = (code: string) => getAbsoluteLocaleUrl(code, '');
 const canonical = urlDe(langue.code);
 const autresLangues = LANGUES.filter((l) => l.code !== langue.code);

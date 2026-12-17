@@ -7,7 +7,7 @@
 - Organisateur : **Danse Thérapie No Limit**
 - Danse : Kizomba uniquement. Jamais de Bachata (héritage Malte à supprimer).
 - Billetterie : https://www.billetweb.fr/wakanda-festival-2027-6th-edition-all-in-one → constante `TODO_BILLETWEB_URL` de `src/lib/site.ts` (jamais en dur dans les composants)
-- URL provisoire : `https://wakanda-site.pages.dev` (domaine définitif décidé plus tard)
+- Domaine : `https://thewakandafestival.com` (adresse technique : `https://wakanda-site.pages.dev`)
 
 ## Origine du code
 Ce dépôt est une copie du site **Malta Dance Congress** (`kaninda/malta-site`).
@@ -49,6 +49,7 @@ Tout contenu propre à Malte (nom, dates, Paradise Bay, maltadancecongress.com, 
 - [x] 6. Pass & tarifs (lien Billetweb) ; T-shirt Wakanda officiel : option payante, non incluse dans le pass, disponible au stand du festival
 - [x] 7. FAQ
 - [x] 8. Footer (Danse Thérapie No Limit, réseaux)
+- [x] Domaine définitif `thewakandafestival.com` : site mis à jour ; Web3Forms et Cloudflare faits
 - [ ] 9. SEO, favicon, images OG, nettoyage final, npm audit (4 vulnérabilités modérées), Repasser visibleSurGoogle à true, Horaires des soirées et des cours (à fournir)
 
 ## Traces de Malte par étape

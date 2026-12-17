@@ -63,16 +63,23 @@ sources/         ← fichiers originaux lourds, NON versionnés (voir .gitignore
 
 ## Langues
 
-Le site existe en **3 langues**. L'anglais, langue par défaut, est à la racine ; les autres ont leur propre adresse :
+Le site existe en **10 langues**. L'anglais, langue par défaut, est à la racine ; les autres ont leur propre adresse :
 
 | Langue | Dossier | Adresse |
 |---|---|---|
-| Anglais | `src/content/en/` | https://maltadancecongress.com/ |
-| Français | `src/content/fr/` | https://maltadancecongress.com/fr/ |
-| Espagnol | `src/content/es/` | https://maltadancecongress.com/es/ |
+| Anglais | `src/content/en/` | https://thewakandafestival.com/ |
+| Français | `src/content/fr/` | https://thewakandafestival.com/fr/ |
+| Espagnol | `src/content/es/` | https://thewakandafestival.com/es/ |
+| Allemand | `src/content/de/` | https://thewakandafestival.com/de/ |
+| Italien | `src/content/it/` | https://thewakandafestival.com/it/ |
+| Polonais | `src/content/pl/` | https://thewakandafestival.com/pl/ |
+| Portugais (Portugal) | `src/content/pt/` | https://thewakandafestival.com/pt/ |
+| Roumain | `src/content/ro/` | https://thewakandafestival.com/ro/ |
+| Russe | `src/content/ru/` | https://thewakandafestival.com/ru/ |
+| Ukrainien | `src/content/uk/` | https://thewakandafestival.com/uk/ |
 
 Le sélecteur de langue (icône globe + langue actuelle, ex. « 🌐 EN ») est dans le menu et dans le menu burger sur mobile :
-il ouvre la liste des langues écrites en entier (English, Français, Español).
+il ouvre la liste des langues écrites en entier (English, Français, Español, Deutsch…).
 
 - Chaque dossier de langue contient **les mêmes fichiers**, avec les mêmes clés : seuls les textes changent.
   S'il manque un fichier ou un texte dans une langue, `npm run build` s'arrête et indique lequel.
@@ -85,7 +92,7 @@ il ouvre la liste des langues écrites en entier (English, Français, Español).
 - **Polices** (`src/styles/fonts.css`) : les lettres polonaises et roumaines (ł, ș…) et le cyrillique sont dans des fichiers séparés,
   téléchargés seulement par les pages qui les affichent.
 
-**Modifier un texte** : penser à le changer dans les 3 dossiers.
+**Modifier un texte** : penser à le changer dans les 10 dossiers.
 `npm run todo` liste, langue par langue, les valeurs provisoires restantes et les traductions incomplètes
 (fichier ou texte manquant, liste plus courte que dans la version anglaise, image d'aperçu absente).
 
@@ -136,7 +143,7 @@ La billetterie est sur **Billetweb** : https://www.billetweb.fr/wakanda-festival
 (constante `TODO_BILLETWEB_URL` dans `src/lib/site.ts`, utilisée par les boutons du menu, du hero et de la section Pass & tarifs).
 
 - La section affiche les **pass** (Duo mis en avant, Homme, Femme), les **chambres** (prix du séjour de 2 ou 3 nuits) et les **extras**.
-- Textes : `src/content/<langue>/pass.json`, dans les 3 langues.
+- Textes : `src/content/<langue>/pass.json`, dans les 10 langues.
 - Prix : `src/content/prix.json`, une seule fois pour toutes les langues, sans le symbole €, avec une virgule ou un point.
   Ils s'affichent au format de la langue (« 137,99 € » en français et en espagnol, « €137.99 » en anglais).
 
@@ -154,7 +161,7 @@ Un prix inconnu peut s'écrire `"[PRIX]"` : le site affiche « Infos à venir »
 ## Programme et lieu
 
 - **Programme & dress code** : `src/content/<langue>/programme.json` (un fichier par langue), un groupe par jour (`"jours"`), une carte par moment (`"moments"`).
-  `"dressCode"` et `"note"` sont facultatifs. Les noms des thèmes restent en anglais dans les 3 langues.
+  `"dressCode"` et `"note"` sont facultatifs. Les noms des thèmes restent en anglais dans les 10 langues.
   `"couleur"` choisit le trait en haut de la carte : `"or"` (après-midi) ou `"violet"` (nuit).
   `"bientot"` est la mention affichée sous les cartes en attendant les horaires complets.
 - **Lieu** : `src/content/<langue>/lieu.json` (accroche, accès en avion, en train et en voiture) ;
@@ -212,8 +219,8 @@ Lighthouse signale simplement que la page demande à ne pas être indexée.
 
 ## Mise en ligne (Cloudflare Pages)
 
-- **Adresse du site** : https://maltadancecongress.com (`www.` redirige vers cette adresse).
-  L'adresse technique https://malta-dance-congress.pages.dev reste active ; sa balise « canonique » indique à Google la bonne adresse.
+- **Adresse du site** : https://thewakandafestival.com (`www.` redirige vers cette adresse).
+  L'adresse technique https://wakanda-site.pages.dev reste active ; sa balise « canonique » indique à Google la bonne adresse.
 - **Déploiement automatique** : chaque `git push` sur la branche `main` reconstruit et publie le site (1 à 2 min).
   Une autre branche (ex. `git push origin essai-couleurs`) donne une **adresse d'aperçu** séparée, sans toucher au site principal ;
   Cloudflare masque d'office ces aperçus aux moteurs de recherche.
@@ -239,28 +246,28 @@ Tant que `"visibleSurGoogle": false` dans `src/content/site.json` (rubrique `seo
 
 **Jour du lancement** :
 1. remplacer `"visibleSurGoogle": false` par `"visibleSurGoogle": true`, puis commit + push ;
-2. vérifier que https://maltadancecongress.com/robots.txt et /sitemap.xml s'ouvrent ;
+2. vérifier que https://thewakandafestival.com/robots.txt et /sitemap.xml s'ouvrent ;
 3. facultatif : déclarer le site dans Google Search Console (search.google.com/search-console) et y indiquer le sitemap
-   `https://maltadancecongress.com/sitemap.xml`, pour qu'il apparaisse plus vite.
+   `https://thewakandafestival.com/sitemap.xml`, pour qu'il apparaisse plus vite.
 
 `robots.txt` et `sitemap.xml` sont produits à la compilation (`src/pages/robots.txt.ts`, `src/pages/sitemap.xml.ts`).
 Ne pas bloquer le site dans `robots.txt` : Google doit pouvoir lire la page pour voir la consigne « noindex ».
 
 ## Nom de domaine
 
-- **Domaine** : `maltadancecongress.com`, relié au projet Cloudflare Pages (Custom domains) avec `www.maltadancecongress.com`.
+- **Domaine** : `thewakandafestival.com`, relié au projet Cloudflare Pages (Custom domains) avec `www.thewakandafestival.com`.
 - **Une seule adresse dans le code** : `site:` dans `astro.config.mjs`. Adresse canonique, aperçu des liens (Open Graph),
   données Google, `sitemap.xml` et `robots.txt` en découlent. En cas de changement de domaine, ne modifier que cette ligne.
 - **Redirection `www` → sans `www`** : règle Cloudflare (pas dans le code), voir ci-dessous.
 
 Redirection `www`, dans le tableau de bord Cloudflare :
-1. ouvrir le domaine `maltadancecongress.com` › **Rules** › **Redirect Rules** › **Create rule** (ou le modèle « Redirect from WWW to root ») ;
-2. nom : `www vers domaine nu` ; condition **Hostname** *equals* `www.maltadancecongress.com` ;
-3. action : **Dynamic**, expression `concat("https://maltadancecongress.com", http.request.uri.path)`,
+1. ouvrir le domaine `thewakandafestival.com` › **Rules** › **Redirect Rules** › **Create rule** (ou le modèle « Redirect from WWW to root ») ;
+2. nom : `www vers domaine nu` ; condition **Hostname** *equals* `www.thewakandafestival.com` ;
+3. action : **Dynamic**, expression `concat("https://thewakandafestival.com", http.request.uri.path)`,
    code **301**, cocher **Preserve query string** ; enregistrer (**Deploy**) ;
 4. dans **DNS**, l'entrée `www` doit avoir le nuage **orange** (« Proxied »), sinon la règle ne s'applique pas ;
-5. tester : `curl -I https://www.maltadancecongress.com/essai?x=1` doit répondre `301` avec
-   `location: https://maltadancecongress.com/essai?x=1`.
+5. tester : `curl -I https://www.thewakandafestival.com/essai?x=1` doit répondre `301` avec
+   `location: https://thewakandafestival.com/essai?x=1`.
 
 ## Médias
 
