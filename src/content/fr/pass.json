@@ -44,7 +44,7 @@
   "frais": "Les prix incluent les frais de réservation. Réserve ta chambre et ton parking avec ton pass sur Billetweb.",
   "extras": {
     "titre": "Extras",
-    "boissons": "Cartes boissons : {petite} ou {grande}",
+    "boisson": "Carte boissons {valeur} → {prix}",
     "changementNom": "Changement de nom : {prix}",
     "parkingWeekend": "Parking, tout le week-end (8 tickets entrée/sortie) : {prix}",
     "parkingSortie": "Parking, une sortie : {prix}"

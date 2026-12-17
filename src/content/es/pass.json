@@ -44,7 +44,7 @@
   "frais": "Los precios incluyen los gastos de gestión. Reserva tu habitación y tu parking con tu pase en Billetweb.",
   "extras": {
     "titre": "Extras",
-    "boissons": "Tarjetas de bebidas: {petite} o {grande}",
+    "boisson": "Tarjeta de bebidas {valeur} → {prix}",
     "changementNom": "Cambio de nombre: {prix}",
     "parkingWeekend": "Parking, todo el fin de semana (8 tickets de entrada/salida): {prix}",
     "parkingSortie": "Parking, una salida: {prix}"

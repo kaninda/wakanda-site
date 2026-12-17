@@ -15,8 +15,16 @@
     }
   },
   "extras": {
-    "boissonPetite": "5",
-    "boissonGrande": "10",
+    "boissons": [
+      {
+        "valeur": "5",
+        "prix": "5,39"
+      },
+      {
+        "valeur": "10",
+        "prix": "10,49"
+      }
+    ],
     "changementNom": "20,69",
     "parkingWeekend": "20,69",
     "parkingSortie": "5,39"
