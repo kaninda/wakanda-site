@@ -1,7 +1,7 @@
 # Malta Dance Congress 2027 — site web
 
 Site vitrine one-page du festival Kizomba & Bachata (27 – 31 mai 2027, Paradise Bay Resort, Malte).
-Cahier des charges : [BRIEF.md](BRIEF.md) · Maquette validée : [reference/maquette.html](reference/maquette.html)
+Cahier des charges : [BRIEF.md](docs/archive-malta/BRIEF.md) · Maquette validée : [maquette.html](docs/archive-malta/reference/maquette.html)
 
 ## Prérequis
 
@@ -122,7 +122,7 @@ Les crochets ne s'affichent jamais sur le site : le visiteur lit « Infos à ven
 ## Artistes (Bachata et Kizomba)
 
 Deux sections, **Bachata** puis **Kizomba**, chacune avec un carrousel « coverflow 3D » des affiches
-(modèle : `reference/carrousel-coverflow.html`, section 1). Professeurs et DJs sont mélangés.
+(modèle : `docs/archive-malta/reference/carrousel-coverflow.html`, section 1). Professeurs et DJs sont mélangés.
 
 - **Affiches** : `src/assets/artistes/bachata/` et `src/assets/artistes/kizomba/`, l'affiche complète (format 4:5, jamais recadrée).
   JPG d'environ 1440 px de large : les originaux (`sources/artistes/`, ~10 Mo) sont trop lourds pour Git.
