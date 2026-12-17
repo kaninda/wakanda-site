@@ -44,7 +44,7 @@ Cahier des charges : [BRIEF.md](docs/archive-malta/BRIEF.md) · Maquette validé
 src/content/          ← informations communes à toutes les langues (fichiers JSON)
   site.json           ← nom, dates exactes, hôtel, liens (réseaux, email, Google Maps), « visibleSurGoogle »
   prix.json           ← prix « à partir de » : Full Pass et chambre par nuit (à mettre à jour à chaque palier Billetweb)
-  artistes.json       ← artistes Bachata et Kizomba (professeurs et DJs) : noms et affiches
+  artistes.json       ← line-up (professeurs et DJs) : noms et photos
   videos.json         ← vidéos : liens YouTube et titres
   contact.json        ← service et clé du formulaire
 src/content/en/       ← tous les textes en anglais (langue par défaut, site à la racine /)
@@ -109,20 +109,19 @@ Les crochets ne s'affichent jamais sur le site : le visiteur lit « Infos à ven
   un seul message s'affiche pour le bloc.
 - Dans le code, tout texte qui peut contenir une valeur provisoire passe par `src/components/Texte.astro`.
 
-## Artistes (Bachata et Kizomba)
+## Line-up (professeurs et DJs)
 
-Deux sections, **Bachata** puis **Kizomba**, chacune avec un carrousel « coverflow 3D » des affiches
-(modèle : `docs/archive-malta/reference/carrousel-coverflow.html`, section 1). Professeurs et DJs sont mélangés.
+Deux sections, **Professeurs** puis **DJs**, chacune avec un carrousel « coverflow 3D » des photos
+(modèle : `docs/archive-malta/reference/carrousel-coverflow.html`, section 1). Danse : Kizomba uniquement.
 
-- **Affiches** : `src/assets/artistes/bachata/` et `src/assets/artistes/kizomba/`, l'affiche complète (format 4:5, jamais recadrée).
-  JPG d'environ 1440 px de large : les originaux (`sources/artistes/`, ~10 Mo) sont trop lourds pour Git.
-  Pour convertir une nouvelle affiche sur Mac :
+- **Photos** : `src/assets/artists/`, format 4:5 (jamais recadrées), 1200 px maximum, noms en kebab-case.
+  Les originaux (~9 Mo) sont trop lourds pour Git. Pour convertir une nouvelle photo sur Mac :
   ```
-  sips -s format jpeg -s formatOptions 80 --resampleWidth 1440 "sources/artistes/Kizomba/DJ-X.png" --out src/assets/artistes/kizomba/dj-x.jpg
+  sips -s format jpeg -s formatOptions 82 -Z 1200 "Nouvel-Artiste.jpg" --out src/assets/artists/nouvel-artiste.jpg
   ```
-- **Noms** : `src/content/artistes.json`, une ligne par affiche, ex. `{ "nom": "DJ Paraïso", "affiche": "dj-paraiso.jpg" }`.
-  L'ordre du fichier n'a pas d'importance : le site range les artistes **par ordre alphabétique, sans tenir compte de « DJ »**
-  (« DJ Mak » se range à M). Pour retirer un artiste, supprimer sa ligne (attention aux virgules).
+- **Noms** : `src/content/artistes.json`, une ligne par photo, ex. `{ "nom": "Paraiso", "photo": "paraiso.jpg" }`,
+  dans `"profs"` ou `"djs"`. L'ordre du fichier est celui du site.
+  Pour retirer un artiste, supprimer sa ligne (attention aux virgules).
   Un nom de fichier mal orthographié arrête `npm run build` avec un message qui l'indique.
 - **Textes** : titre et sous-titre de chaque section dans `src/content/<langue>/artistes.json` ;
   boutons du carrousel (Pause, Lecture, Fermer…) dans la rubrique `"artistes"` de `src/content/<langue>/interface.json`.

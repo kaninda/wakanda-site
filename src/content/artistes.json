@@ -1,24 +1,22 @@
 {
-  "bachata": [
-    { "nom": "Diego & Giada", "affiche": "diego-et-giada.jpg" },
-    { "nom": "DJ Mak", "affiche": "dj-mak.jpg" },
-    { "nom": "DJ Nico", "affiche": "dj-nico.jpg" },
-    { "nom": "Serap & Emilio", "affiche": "serap-et-emilio.jpg" },
-    { "nom": "Tijana", "affiche": "tijana.jpg" },
-    { "nom": "DJ Yoss", "affiche": "dj-yoss.jpg" },
-    { "nom": "Yulia & Jhersy", "affiche": "yulia-et-jhersy.jpg" }
+  "profs": [
+    { "nom": "Jojo & Jenny", "photo": "jojo-jenny.jpg" },
+    { "nom": "Aurea & Tresor", "photo": "aurea-tresor.jpg" },
+    { "nom": "Dex & Law", "photo": "dex-law.jpg" },
+    { "nom": "Ichigo & Kristel Ju", "photo": "ichigo-kristel-ju.jpg" },
+    { "nom": "Oncle Kani", "photo": "oncle-kani.jpg" }
   ],
-  "kizomba": [
-    { "nom": "Caarl", "affiche": "caarl.jpg" },
-    { "nom": "Dadié", "affiche": "dadie.jpg" },
-    { "nom": "Guy Tawa & Bicky", "affiche": "guy-tawa-et-bicky.jpg" },
-    { "nom": "DJ Ichigo", "affiche": "dj-ichigo.jpg" },
-    { "nom": "Jesus & Anni", "affiche": "jesus-et-anni.jpg" },
-    { "nom": "Kani", "affiche": "kani.jpg" },
-    { "nom": "DJ Le Grand Ti Wosh", "affiche": "dj-le-grand-ti-wosh.jpg" },
-    { "nom": "DJ Neiken", "affiche": "dj-neiken.jpg" },
-    { "nom": "DJ Paraïso", "affiche": "dj-paraiso.jpg" },
-    { "nom": "Paulina", "affiche": "paulina.jpg" },
-    { "nom": "DJ Shark", "affiche": "dj-shark.jpg" }
+  "djs": [
+    { "nom": "Clarita", "photo": "clarita.jpg" },
+    { "nom": "JDN", "photo": "jdn.jpg" },
+    { "nom": "Hugo Smile", "photo": "hugo-smile.jpg" },
+    { "nom": "Sink", "photo": "sink.jpg" },
+    { "nom": "Nao", "photo": "nao.jpg" },
+    { "nom": "Paraiso", "photo": "paraiso.jpg" },
+    { "nom": "Dee C Beats", "photo": "dee-c-beats.jpg" },
+    { "nom": "Mehdi", "photo": "mehdi.jpg" },
+    { "nom": "QDS", "photo": "qds.jpg" },
+    { "nom": "Thales", "photo": "thales.jpg" },
+    { "nom": "Diablo", "photo": "diablo.jpg" }
   ]
 }

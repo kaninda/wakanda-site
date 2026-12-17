@@ -5,6 +5,7 @@
 - Dates : **19–22 février 2027**
 - Lieu : **Van der Valk Hotel Paris CDG Airport ★★★★**
 - Organisateur : **Danse Thérapie No Limit**
+- Danse : Kizomba uniquement. Jamais de Bachata (héritage Malte à supprimer).
 - Billetterie : Billetweb — lien pas encore connu → utiliser `TODO_BILLETWEB_URL` (une seule constante, jamais en dur dans les composants)
 - URL provisoire : `https://wakanda-site.pages.dev` (domaine définitif décidé plus tard)
 
@@ -40,7 +41,7 @@ Tout contenu propre à Malte (nom, dates, Paradise Bay, maltadancecongress.com, 
 - [x] 1. Header / navigation / sélecteur de langue
 - [x] 2. Hero (titre, dates, lieu, CTA billetterie)
 - [ ] 2b. Présentation (texte Wakanda à fournir)
-- [ ] 3. Line-up artistes
+- [x] 3. Line-up artistes
 - [ ] 4. Programme
 - [ ] 5. Hôtel / lieu / accès (CDG)
 - [ ] 6. Pass & tarifs (lien Billetweb)
@@ -52,9 +53,8 @@ Tout contenu propre à Malte (nom, dates, Paradise Bay, maltadancecongress.com, 
 | Étape | Traces |
 |---|---|
 | 2b. Présentation | Section masquée dans `[...lang].astro`. Paragraphes Malte et cartes Pool/Beach/Boat Party dans `presentation.json` (titre déjà supprimé) |
-| 3. Line-up | 18 artistes et leurs affiches Malte, sections Bachata et Kizomba (Kani, DJ Ichigo et DJ Paraïso semblent aussi être sur l'affiche Wakanda : visuels à refaire) |
 | 4. Programme | Pool, Beach et Boat Party |
 | 5. Hôtel | Paradise Bay et Cirkewwa dans `lieu.json`, `hotel-paradise-bay.jpg`, Google Maps, accès (nom, ville et pays déjà corrigés dans `site.json` et `Base.astro`) |
-| 6. Pass | Prix Malte (107,39 € et 100 €/nuit), pré-party du jeudi, pass du vendredi au lundi |
+| 6. Pass | « Bachata et Kizomba » dans `pass.json` (3 langues), prix Malte (107,39 € et 100 €/nuit), pré-party du jeudi, pass du vendredi au lundi |
 | 8. Footer / contact | « Malta » dans `contact.ts` |
 | 9. SEO | `og.html` à refaire : il pointe vers `logo-malta.png` et `hero-poster.jpg`, supprimés à l'étape 2 (ne pas lancer `npm run icons` avant), favicon « M », 3 images OG, `package.json`, `package-lock.json`, `README.md` |

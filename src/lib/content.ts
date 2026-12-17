@@ -7,7 +7,7 @@
  *  - src/content/<langue>/*.json : les textes d'une langue (titres, paragraphes, boutons…),
  *    avec les mêmes fichiers dans chaque dossier de langue.
  *
- * Usage dans un composant : `const c = contenu(Astro.currentLocale);` puis `c.t.nav.label`, `c.artistes.bachata.titre`…
+ * Usage dans un composant : `const c = contenu(Astro.currentLocale);` puis `c.t.nav.label`, `c.artistes.profs.titre`…
  */
 import { z } from 'astro/zod';
 import prixCommun from '../content/prix.json';
@@ -73,47 +73,24 @@ function imagesIn(modules: Record<string, { default: ImageMetadata }>) {
 const photoIn = (photos: Record<string, ImageMetadata>, folder: string) =>
   z.string().refine((v) => v in photos, {
     error: (issue) =>
-      `affiche « ${issue.input} » introuvable dans ${folder}/ (fichiers présents : ${Object.keys(photos).join(', ') || 'aucun'})`,
+      `photo « ${issue.input} » introuvable dans ${folder}/ (fichiers présents : ${Object.keys(photos).join(', ') || 'aucun'})`,
   });
 
-/** Les deux danses du festival, dans l'ordre des sections de la page. */
-export const DANSES = ['bachata', 'kizomba'] as const;
-export type Danse = (typeof DANSES)[number];
+/** Les deux sections du line-up, dans l'ordre de la page. */
+export const GROUPES = ['profs', 'djs'] as const;
+export type Groupe = (typeof GROUPES)[number];
 
-const affiches: Record<Danse, Record<string, ImageMetadata>> = {
-  bachata: imagesIn(import.meta.glob('../assets/artistes/bachata/*.{png,jpg,jpeg,webp}', { eager: true })),
-  kizomba: imagesIn(import.meta.glob('../assets/artistes/kizomba/*.{png,jpg,jpeg,webp}', { eager: true })),
-};
+const photosArtistes = imagesIn(import.meta.glob('../assets/artists/*.{png,jpg,jpeg,webp}', { eager: true }));
 
-/** Liste des affiches d'une danse : nom de l'artiste + fichier dans src/assets/artistes/<danse>/. */
-const listeArtistes = (d: Danse) =>
-  z
-    .array(
-      z.object({
-        nom: z.string(),
-        /** Affiche complète dans src/assets/artistes/<danse>/ (jamais recadrée). */
-        affiche: photoIn(affiches[d], `src/assets/artistes/${d}`),
-      }),
-    )
-    .min(1);
+/** Nom de l'artiste + photo complète (jamais recadrée) dans src/assets/artists/. */
+const listeArtistes = z
+  .array(z.object({ nom: z.string(), photo: photoIn(photosArtistes, 'src/assets/artists') }))
+  .min(1);
 
-/** Artistes (professeurs et DJs mélangés) : src/content/artistes.json. */
-const artistesData = parse(
-  'artistes.json',
-  z.object({ bachata: listeArtistes('bachata'), kizomba: listeArtistes('kizomba') }),
-  artistesCommun,
-);
-
-/**
- * Ordre alphabétique, sans tenir compte du préfixe « DJ » ni des accents :
- * professeurs et DJs sont mélangés (« DJ Mak » se range à M).
- */
-const cleDeTri = (nom: string) => nom.replace(/^DJ\s+/i, '');
-const trier = (d: Danse) =>
-  artistesData[d]
-    .map((a) => ({ ...a, image: affiches[d][a.affiche] }))
-    .sort((a, b) => cleDeTri(a.nom).localeCompare(cleDeTri(b.nom), 'fr', { sensitivity: 'base' }));
-const artistesListe = { bachata: trier('bachata'), kizomba: trier('kizomba') };
+/** Line-up : src/content/artistes.json. L'ordre du fichier est celui du site. */
+const artistesData = parse('artistes.json', z.object({ profs: listeArtistes, djs: listeArtistes }), artistesCommun);
+const avecImages = (g: Groupe) => artistesData[g].map((a) => ({ ...a, image: photosArtistes[a.photo] }));
+const artistesListe = { profs: avecImages('profs'), djs: avecImages('djs') };
 
 /**
  * Identifiant d'une vidéo YouTube (11 caractères), à partir de l'identifiant seul
@@ -262,7 +239,7 @@ function chargerLangue(langue: Langue) {
   );
 
   const sectionArtistes = z.object({ titre: z.string(), sousTitre: z.string() });
-  const artistesTextes = lire('artistes', z.object({ bachata: sectionArtistes, kizomba: sectionArtistes }));
+  const artistesTextes = lire('artistes', z.object({ profs: sectionArtistes, djs: sectionArtistes }));
 
   return {
     langue,
@@ -286,8 +263,8 @@ function chargerLangue(langue: Langue) {
       chambre: { ...pass.chambre, aPartirDe: avecPrix(pass.chambre.aPartirDe, prix.chambreParNuit, locale) },
     },
     artistes: {
-      bachata: { ...artistesTextes.bachata, artistes: artistesListe.bachata },
-      kizomba: { ...artistesTextes.kizomba, artistes: artistesListe.kizomba },
+      profs: { ...artistesTextes.profs, artistes: artistesListe.profs },
+      djs: { ...artistesTextes.djs, artistes: artistesListe.djs },
     },
     programme: lire(
       'programme',

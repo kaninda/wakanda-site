@@ -1,10 +1,9 @@
 ---
 /**
- * Artistes d'une danse (Bachata ou Kizomba) : carrousel « coverflow 3D » des affiches,
+ * Une section du line-up (professeurs ou DJs) : carrousel « coverflow 3D » des photos,
  * d'après docs/archive-malta/reference/carrousel-coverflow.html (section 1).
  *
- * - Affiches : src/assets/artistes/<danse>/, listées dans src/content/artistes.json
- *   (rangées automatiquement par ordre alphabétique, sans tenir compte de « DJ »).
+ * - Photos : src/assets/artists/, listées dans src/content/artistes.json (dans l'ordre d'affichage).
  * - Titres : src/content/<langue>/artistes.json ; boutons : « artistes » dans src/content/<langue>/interface.json.
  * - Fonctionnement (src/scripts/coverflow.ts) : défilement automatique, bouton Pause, flèches, points,
  *   glisser du doigt, flèches du clavier ; clic sur une affiche de côté = la centrer, clic au centre = l'agrandir.
@@ -12,17 +11,17 @@
  * - Sans JavaScript : les affiches s'affichent en bande que l'on fait défiler.
  */
 import { Picture, getImage } from 'astro:assets';
-import { contenu, type Danse } from '../lib/content';
+import { contenu, type Groupe } from '../lib/content';
 
 interface Props {
-  danse: Danse;
+  groupe: Groupe;
   /** Ancre de la section (le menu « Artistes » pointe sur #artistes). */
   id?: string;
 }
 
-const { danse, id = danse } = Astro.props;
+const { groupe, id = groupe } = Astro.props;
 const { t, artistes } = contenu(Astro.currentLocale);
-const section = artistes[danse];
+const section = artistes[groupe];
 const txt = t.artistes;
 const remplir = (modele: string, valeurs: Record<string, string | number>) =>
   modele.replace(/\{(\w+)\}/g, (_, cle: string) => String(valeurs[cle] ?? ''));
@@ -32,7 +31,7 @@ const items = await Promise.all(
   section.artistes.map(async (a) => ({
     ...a,
     // Version agrandie, chargée seulement à l'ouverture
-    grand: (await getImage({ src: a.image, width: 1120, format: 'webp', quality: 80 })).src,
+    grand: (await getImage({ src: a.image, width: Math.min(1120, a.image.width), format: 'webp', quality: 80 })).src,
   })),
 );
 ---
@@ -202,7 +201,7 @@ const items = await Promise.all(
     object-fit: contain;
     border-radius: 14px;
     border: 1px solid color-mix(in srgb, var(--c-gold) 35%, transparent);
-    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 14px 30px color-mix(in srgb, var(--c-overlay) 70%, transparent);
     -webkit-user-drag: none;
   }
   .cf__it.is-current .cf__btn :global(img) {

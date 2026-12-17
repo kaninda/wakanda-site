@@ -1,4 +1,4 @@
 {
-  "bachata": { "titre": "Bachata", "sousTitre": "Professeurs & DJs" },
-  "kizomba": { "titre": "Kizomba", "sousTitre": "Professeurs & DJs" }
+  "profs": { "titre": "Professeurs", "sousTitre": "Kizomba" },
+  "djs": { "titre": "DJs", "sousTitre": "Kizomba" }
 }
