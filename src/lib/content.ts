@@ -226,18 +226,7 @@ function chargerLangue(langue: Langue) {
       }),
     }),
   );
-  const lieuTextes = lire(
-    'lieu',
-    z.object({
-      titre: z.string(),
-      /** Description de la photo src/assets/img/hotel-paradise-bay.jpg pour les lecteurs d'écran. */
-      photoAlt: z.string(),
-      acces: z.string(),
-      /** {prix} = chambre par nuit de src/content/prix.json. */
-      hebergement: z.string(),
-    }),
-  );
-
+  const blocAcces = z.object({ titre: z.string(), infos: z.array(z.string()).min(1) });
   const sectionArtistes = z.object({ titre: z.string(), sousTitre: z.string() });
   const artistesTextes = lire('artistes', z.object({ profs: sectionArtistes, djs: sectionArtistes }));
 
@@ -286,7 +275,15 @@ function chargerLangue(langue: Langue) {
           .min(1),
       }),
     ),
-    lieu: { ...lieuTextes, hebergement: avecPrix(lieuTextes.hebergement, prix.chambreParNuit, locale) },
+    lieu: lire(
+      'lieu',
+      z.object({
+        titre: z.string(),
+        accroche: z.string(),
+        /** Un bloc avec icône par moyen de transport, une ligne par info. */
+        acces: z.object({ avion: blocAcces, train: blocAcces }),
+      }),
+    ),
     videos: {
       ...lire('videos', z.object({ titre: z.string(), sousTitre: z.string() })),
       videos: videosListe,

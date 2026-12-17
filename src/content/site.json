@@ -14,7 +14,12 @@
   "lieu": {
     "nom": "Van der Valk Hotel Paris CDG Airport",
     "etoiles": 4,
-    "ville": "Paris"
+    "ville": "Paris",
+    "adresse": {
+      "rue": "351 avenue du Bois de la Pie, Paris Nord 2",
+      "codePostal": "95912",
+      "commune": "Roissy-Charles-de-Gaulle"
+    }
   },
 
   "seo": {
@@ -26,6 +31,6 @@
     "instagram": "[LIEN INSTAGRAM À FOURNIR]",
     "youtube": "[LIEN YOUTUBE À FOURNIR]",
     "email": "[EMAIL DE CONTACT À FOURNIR]",
-    "googleMaps": "https://www.google.com/maps/search/?api=1&query=Paradise+Bay+Resort%2C+Cirkewwa%2C+Malta"
+    "googleMaps": "https://www.google.com/maps/search/?api=1&query=Van+der+Valk+Hotel+Paris+CDG+Airport%2C+351+avenue+du+Bois+de+la+Pie%2C+95912+Roissy-Charles-de-Gaulle%2C+France"
   }
 }

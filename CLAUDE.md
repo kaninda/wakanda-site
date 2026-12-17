@@ -45,17 +45,16 @@ Tout contenu propre à Malte (nom, dates, Paradise Bay, maltadancecongress.com, 
 - [ ] 2c. Vidéos Wakanda (à fournir)
 - [x] 3. Line-up artistes
 - [ ] 4. Programme
-- [ ] 5. Hôtel / lieu / accès (CDG)
+- [x] 5. Hôtel / lieu / accès (CDG)
 - [ ] 6. Pass & tarifs (lien Billetweb)
 - [ ] 7. FAQ
 - [ ] 8. Footer (Danse Thérapie No Limit, réseaux)
-- [ ] 9. SEO, favicon, images OG, nettoyage final, npm audit (4 vulnérabilités modérées), Repasser visibleSurGoogle à true
+- [ ] 9. SEO, favicon, images OG, nettoyage final, npm audit (4 vulnérabilités modérées), Repasser visibleSurGoogle à true, Photo de l'hôtel (à fournir)
 
 ## Traces de Malte par étape
 | Étape | Traces |
 |---|---|
 | 4. Programme | Pool, Beach et Boat Party |
-| 5. Hôtel | Paradise Bay et Cirkewwa dans `lieu.json`, `hotel-paradise-bay.jpg`, Google Maps, accès (nom, ville et pays déjà corrigés dans `site.json` et `Base.astro`) |
 | 6. Pass | « Bachata et Kizomba » dans `pass.json` (3 langues), prix Malte (107,39 € et 100 €/nuit), pré-party du jeudi, pass du vendredi au lundi |
 | 8. Footer / contact | « Malta » dans `contact.ts` |
 | 9. SEO | `og.html` à refaire : il pointe vers `logo-malta.png` et `hero-poster.jpg`, supprimés à l'étape 2 (ne pas lancer `npm run icons` avant), favicon « M », 3 images OG, `package.json`, `package-lock.json`, `README.md` |

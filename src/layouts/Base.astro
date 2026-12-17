@@ -59,7 +59,9 @@ const jsonLd = {
     name: site.lieu.nom,
     address: {
       '@type': 'PostalAddress',
-      addressLocality: site.lieu.ville,
+      streetAddress: site.lieu.adresse.rue,
+      postalCode: site.lieu.adresse.codePostal,
+      addressLocality: site.lieu.adresse.commune,
       addressCountry: 'FR',
     },
   },

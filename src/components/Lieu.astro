@@ -1,43 +1,78 @@
 ---
 /**
- * Le lieu : photo de l'hôtel, adresse, accès depuis l'aéroport, hébergement,
+ * Le lieu : nom et adresse de l'hôtel, accès en avion et en train,
  * et un lien « Voir sur Google Maps » (pas de carte intégrée : plus léger, sans cookies tiers).
- * Nom, étoiles, ville et lien Google Maps : src/content/site.json ; pays : src/content/<langue>/site.json ;
+ * Nom, étoiles, adresse et lien Google Maps : src/content/site.json ; pays : src/content/<langue>/site.json ;
  * le reste : src/content/<langue>/lieu.json.
+ * En attendant la photo de l'hôtel, le visuel est un fond dégradé avec des éclairs (décoratif).
  */
-import { Image } from 'astro:assets';
-import hotel from '../assets/img/hotel-paradise-bay.jpg';
 import { contenu } from '../lib/content';
 import Texte from './Texte.astro';
 import { site, stars, link } from '../lib/site';
 
-const { t, lieu, site: textes, deuxPoints } = contenu(Astro.currentLocale);
+const { t, lieu, site: textes } = contenu(Astro.currentLocale);
+const { rue, codePostal, commune } = site.lieu.adresse;
 
 const maps = link(site.liens.googleMaps);
+
+// Icônes pleines, 24 × 24
+const acces = [
+  {
+    ...lieu.acces.avion,
+    icone: 'M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5Z',
+  },
+  {
+    ...lieu.acces.train,
+    icone:
+      'M12 2c-4 0-8 .5-8 4v9.5A3.5 3.5 0 0 0 7.5 19L6 20.5v.5h2.2l2-2h3.6l2 2H18v-.5L16.5 19a3.5 3.5 0 0 0 3.5-3.5V6c0-3.5-3.6-4-8-4ZM7.5 17a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm3.5-7H6V6h5Zm2 0V6h5v4Zm3.5 7a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z',
+  },
+];
+
+const eclairs = [
+  'M128 -10L112 48L138 82L96 150L122 178L84 246L104 272L62 352L74 410M122 178L168 214L160 250L196 292M96 150L58 176L50 212',
+  'M402 -10L418 60L382 104L408 148L364 214L392 250L350 330L362 368L330 470M408 148L452 186L446 226L484 262M364 214L318 240L306 284L270 310',
+];
 ---
 
 <section id="lieu" class="lieu section">
   <div class="lieu__inner container">
-    <div class="lieu__photo card reveal">
-      <Image
-        src={hotel}
-        alt={lieu.photoAlt}
-        widths={[400, 600, 800, 1100]}
-        sizes="(min-width: 860px) 520px, 90vw"
-        format="webp"
-      />
+    <div class="lieu__visuel card reveal" aria-hidden="true">
+      <svg viewBox="0 0 520 460" preserveAspectRatio="xMidYMid slice">
+        {
+          eclairs.map((d) => (
+            <g class="lieu__eclair">
+              <path class="lieu__halo" d={d} />
+              <path class="lieu__lueur" d={d} />
+              <path class="lieu__coeur" d={d} />
+            </g>
+          ))
+        }
+      </svg>
     </div>
 
     <div class="lieu__text reveal" style="--reveal-delay:120ms">
       <h2 class="section-title"><span class="gold">{lieu.titre}</span></h2>
       <p class="lieu__name">{site.lieu.nom}&nbsp;{stars}</p>
-      <p class="lieu__city">{site.lieu.ville}, {textes.pays}</p>
-      <p class="lieu__info">
-        <strong>{t.lieu.acces}{deuxPoints}</strong> <Texte valeur={lieu.acces} />
-      </p>
-      <p class="lieu__info">
-        <strong>{t.lieu.hebergement}{deuxPoints}</strong> <Texte valeur={lieu.hebergement} />
-      </p>
+      <address class="lieu__adresse">{rue}<br />{codePostal} {commune}, {textes.pays}</address>
+      <p class="lieu__accroche"><Texte valeur={lieu.accroche} /></p>
+
+      <h3 class="sr-only">{t.lieu.acces}</h3>
+      <ul class="lieu__acces">
+        {
+          acces.map((a) => (
+            <li class="lieu__bloc">
+              <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+                <path d={a.icone} />
+              </svg>
+              <div>
+                <h4>{a.titre}</h4>
+                {a.infos.map((info) => <p><Texte valeur={info} /></p>)}
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+
       {!maps.todo && <a
         class="btn btn--ghost lieu__maps"
         href={maps.href}
@@ -66,23 +101,54 @@ const maps = link(site.liens.googleMaps);
     }
   }
 
-  .lieu__photo {
+  /* --- Visuel provisoire : dégradé et éclairs --- */
+  .lieu__visuel {
     overflow: hidden;
     border-radius: var(--r-card-lg);
     aspect-ratio: 4 / 3;
+    background: var(--gradient-flash), var(--gradient-hero);
   }
   @media (min-width: 860px) {
-    .lieu__photo {
+    .lieu__visuel {
       aspect-ratio: auto;
       height: 460px;
     }
   }
-  .lieu__photo img {
+  .lieu__visuel svg {
+    display: block;
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    fill: none;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+  /* Variation lente, sans flash : sans danger pour les personnes photosensibles */
+  .lieu__eclair {
+    opacity: 0.75;
+    animation: lieu-eclair 5s ease-in-out infinite;
+  }
+  .lieu__eclair + .lieu__eclair {
+    animation-delay: -2.5s;
+  }
+  @keyframes lieu-eclair {
+    50% { opacity: 0.3; }
+  }
+  .lieu__halo {
+    stroke: var(--c-magenta);
+    stroke-width: 22;
+    opacity: 0.12;
+  }
+  .lieu__lueur {
+    stroke: var(--c-bolt);
+    stroke-width: 8;
+    opacity: 0.4;
+  }
+  .lieu__coeur {
+    stroke: var(--c-bolt-core);
+    stroke-width: 2.5;
   }
 
+  /* --- Texte --- */
   .lieu__text .section-title {
     margin-bottom: 16px;
     text-align: left;
@@ -92,19 +158,49 @@ const maps = link(site.liens.googleMaps);
     font-size: clamp(19px, 5.4vw, 22px);
     font-weight: 800;
   }
-  .lieu__city {
+  .lieu__adresse {
     margin: 0 0 20px;
+    font-style: normal;
+    line-height: 1.5;
     color: var(--c-text-2);
   }
-  .lieu__info {
-    margin: 0 0 10px;
-    line-height: 1.65;
+  .lieu__accroche {
+    margin: 0 0 20px;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  .lieu__acces {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .lieu__bloc {
+    display: flex;
+    gap: 16px;
+    padding: 16px 18px;
+    border: 1px solid var(--c-border);
+    border-radius: var(--r-card);
+    background: color-mix(in srgb, var(--c-card) 55%, transparent);
+  }
+  .lieu__bloc svg {
+    flex: none;
+    color: var(--c-gold);
+  }
+  .lieu__bloc h4 {
+    margin: 0 0 4px;
+    font-size: 16px;
+    font-weight: 800;
+  }
+  .lieu__bloc p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.55;
     color: var(--c-text-3);
   }
-  .lieu__info strong {
-    color: var(--c-text);
-  }
   .lieu__maps {
-    margin-top: 18px;
+    margin-top: 22px;
   }
 </style>

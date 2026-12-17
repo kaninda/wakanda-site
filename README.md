@@ -142,10 +142,10 @@ Sur Billetweb, il y a **deux achats séparés** : le **Full Pass** (Homme, Femme
   chacune avec un bouton vers Billetweb :
   - **Full Pass** : « à partir de X € », ce qu'il comprend, « pré-party du jeudi non incluse », « prix évolutifs, réserve tôt » ;
   - **Chambre d'hôtel** : « à partir de X € / nuit », types de chambres, durée des séjours, « hors taxe de séjour »
-    (rubrique `"chambre"` de `pass.json`). La section Lieu reprend le prix de la chambre.
+    (rubrique `"chambre"` de `pass.json`).
 - Textes (nom du pass, liste « ce que comprend le pass », pré-party, phrase sur les prix, carte chambre) :
   `src/content/<langue>/pass.json`, dans les 3 langues ; `{prix}` y est remplacé automatiquement par le prix, au format de la langue
-  (« 107,39 € » en français et en espagnol, « €107.39 » en anglais). Hébergement de la section Lieu : `src/content/<langue>/lieu.json`.
+  (« 107,39 € » en français et en espagnol, « €107.39 » en anglais).
 
 ### Mettre à jour les prix à chaque palier
 
@@ -175,8 +175,8 @@ Un prix inconnu peut s'écrire `"[PRIX]"` : le site affiche « Infos à venir »
 - **Programme & dress code** : `src/content/<langue>/programme.json` (un fichier par langue), une ligne par soirée.
   Remplacer `[JOUR À CONFIRMER]` (ex. `Jeudi 27 mai · 22 h` / `Thursday 27 May · 10 pm`) et `[DRESS CODE À COMPLÉTER]`.
   `"couleur"` choisit le trait en haut de la carte : `"mer"` (turquoise), `"or"` ou `"blanc"`.
-- **Lieu** : `src/content/<langue>/lieu.json` (accès depuis l'aéroport, hébergement) ;
-  nom, étoiles, ville et lien Google Maps de l'hôtel viennent de `src/content/site.json`, le pays de `src/content/<langue>/site.json`, la photo est `src/assets/img/hotel-paradise-bay.jpg`.
+- **Lieu** : `src/content/<langue>/lieu.json` (accroche, accès en avion et en train) ;
+  nom, étoiles, adresse et lien Google Maps de l'hôtel viennent de `src/content/site.json`, le pays de `src/content/<langue>/site.json`, la photo de l'hôtel reste à fournir (fond dégradé et éclairs en attendant).
   Pas de carte intégrée : un bouton « Voir sur Google Maps » ouvre Google Maps dans un nouvel onglet (page plus légère, pas de cookies Google).
 
 ## Vidéos et contact

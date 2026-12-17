@@ -51,7 +51,9 @@ const schema = z.object({
   lieu: z.object({
     nom: z.string(),
     etoiles: z.number().int().min(1).max(5),
+    /** Ville affichée dans le hero ; l'adresse postale exacte est dans `adresse`. */
     ville: z.string(),
+    adresse: z.object({ rue: z.string(), codePostal: z.string(), commune: z.string() }),
   }),
   seo: z.object({
     /** false = balise « noindex » : Google n'affiche pas le site. Passer à true le jour du lancement. */

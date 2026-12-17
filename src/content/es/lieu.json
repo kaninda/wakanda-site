@@ -1,6 +1,20 @@
 {
   "titre": "El lugar",
-  "photoAlt": "Vista aérea del Paradise Bay Resort y su piscina, junto al mar",
-  "acces": "[INFOS TRANSPORT : AÉROPORT DE MALTE → HÔTEL]",
-  "hebergement": "habitaciones en el Paradise Bay Resort, a reservar por separado en Billetweb, desde {prix} / noche, tasa turística no incluida."
+  "accroche": "All-in-one: habitación, clases y fiestas en el mismo hotel.",
+  "acces": {
+    "avion": {
+      "titre": "En avión",
+      "infos": [
+        "Aeropuerto París-CDG: a ~13 min",
+        "Servicio de traslado gratuito del hotel"
+      ]
+    },
+    "train": {
+      "titre": "En tren",
+      "infos": [
+        "Estación TGV Aéroport CDG: a ~7 min en coche",
+        "RER B Parc des Expositions: a ~3 min en coche"
+      ]
+    }
+  }
 }
