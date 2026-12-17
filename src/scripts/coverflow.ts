@@ -1,6 +1,6 @@
 /**
  * Carrousel « coverflow 3D » des affiches d'artistes (src/components/Artistes.astro),
- * d'après reference/carrousel-coverflow.html (section 1).
+ * d'après docs/archive-malta/reference/carrousel-coverflow.html (section 1).
  *
  * - L'affiche du centre est en grand, les autres inclinées autour ; défilement automatique toutes les 3,2 s.
  * - Bouton Pause / Lecture, flèches, points, glisser du doigt, flèches du clavier.

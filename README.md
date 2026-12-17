@@ -42,7 +42,7 @@ Cahier des charges : [BRIEF.md](docs/archive-malta/BRIEF.md) · Maquette validé
 
 ```
 src/content/          ← informations communes à toutes les langues (fichiers JSON)
-  site.json           ← nom, dates exactes, hôtel, liens (billetterie Billetweb, réseaux, email, Google Maps), « visibleSurGoogle »
+  site.json           ← nom, dates exactes, hôtel, liens (réseaux, email, Google Maps), « visibleSurGoogle »
   prix.json           ← prix « à partir de » : Full Pass et chambre par nuit (à mettre à jour à chaque palier Billetweb)
   artistes.json       ← artistes Bachata et Kizomba (professeurs et DJs) : noms et affiches
   videos.json         ← vidéos : liens YouTube et titres
@@ -144,7 +144,7 @@ Deux sections, **Bachata** puis **Kizomba**, chacune avec un carrousel « coverf
 ## Billetterie (Billetweb)
 
 La billetterie est sur **Billetweb** : https://www.billetweb.fr/malta-dance-congress-2027-1st-edition-all-in-one
-(lien `"billetterie"` dans `src/content/site.json`, utilisé par les boutons du hero et de la section Billetterie).
+(constante `TODO_BILLETWEB_URL` dans `src/lib/site.ts`, utilisée par les boutons du menu, du hero et de la section Billetterie).
 
 Sur Billetweb, il y a **deux achats séparés** : le **Full Pass** (Homme, Femme ou Couple) et les **chambres** du Paradise Bay
 (prix par nuit). L'hôtel n'est **pas** inclus dans le pass.

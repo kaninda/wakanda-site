@@ -58,7 +58,6 @@ const schema = z.object({
     visibleSurGoogle: z.boolean(),
   }),
   liens: z.object({
-    billetterie: urlOrTodo,
     linktree: urlOrTodo,
     facebook: urlOrTodo,
     instagram: urlOrTodo,
@@ -68,6 +67,13 @@ const schema = z.object({
     googleMaps: urlOrTodo,
   }),
 });
+
+/**
+ * Lien de la billetterie Billetweb : la seule adresse à changer, utilisée par tous les boutons de réservation.
+ * Provisoire : remplacer le texte entre crochets par l'adresse https:// de la boutique. D'ici là, les boutons du menu
+ * et du hero mènent à la section Billetterie, qui affiche « Infos à venir ».
+ */
+export const TODO_BILLETWEB_URL = urlOrTodo.parse('[TODO_BILLETWEB_URL]');
 
 const parsed = schema.safeParse(raw);
 if (!parsed.success) {

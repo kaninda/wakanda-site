@@ -4,16 +4,16 @@
  *  - « Full Pass » : prix « à partir de », contenu, pré-party non incluse, prix par paliers ;
  *  - « Chambre d'hôtel » : prix par nuit, contenu, hors taxe de séjour.
  * Textes : src/content/<langue>/pass.json ; prix : src/content/prix.json ;
- * lien Billetweb : « billetterie » et nom de l'hôtel dans src/content/site.json.
+ * lien Billetweb : TODO_BILLETWEB_URL dans src/lib/site.ts ; nom de l'hôtel : src/content/site.json.
  * Tant que le lien est provisoire, « Infos à venir » remplace les boutons.
  */
 import { contenu, keepStars } from '../lib/content';
 import Texte from './Texte.astro';
-import { site, stars, link } from '../lib/site';
+import { site, stars, link, TODO_BILLETWEB_URL } from '../lib/site';
 
 const { t, billetterie } = contenu(Astro.currentLocale);
 const { chambre } = billetterie;
-const url = link(site.liens.billetterie);
+const url = link(TODO_BILLETWEB_URL);
 
 const cartes = [
   { ...billetterie, sousTitre: undefined, exclu: billetterie.preParty, note: billetterie.prix, bouton: t.cta.book },

@@ -81,9 +81,9 @@ const { t, langue } = contenu(Astro.currentLocale);
     gap: 7px;
     min-height: 44px;
     padding: 0 12px;
-    border: 1px solid rgba(245, 197, 66, 0.45);
+    border: 1px solid color-mix(in srgb, var(--c-gold) 45%, transparent);
     border-radius: 12px;
-    background: rgba(8, 10, 12, 0.6);
+    background: color-mix(in srgb, var(--c-overlay) 60%, transparent);
     color: var(--c-text);
     font-size: 14px;
     font-weight: 800;
@@ -99,7 +99,7 @@ const { t, langue } = contenu(Astro.currentLocale);
   .lang__toggle:hover,
   .lang[open] .lang__toggle {
     border-color: var(--c-gold);
-    color: var(--c-gold-light);
+    color: var(--c-hover);
   }
   .lang__globe {
     color: var(--c-gold);
@@ -145,8 +145,8 @@ const { t, langue } = contenu(Astro.currentLocale);
   }
   .lang__option:hover,
   .lang__option:focus-visible {
-    background: rgba(245, 197, 66, 0.12);
-    color: var(--c-gold-light);
+    background: color-mix(in srgb, var(--c-gold) 12%, transparent);
+    color: var(--c-hover);
   }
   .lang__option:focus-visible {
     outline-offset: -3px;

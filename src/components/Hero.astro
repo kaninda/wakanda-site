@@ -14,12 +14,12 @@
 import { Picture } from 'astro:assets';
 import poster from '../assets/img/hero-poster.jpg';
 import logo from '../assets/img/logo-malta.png';
-import { site, link, stars } from '../lib/site';
+import { site, link, stars, TODO_BILLETWEB_URL } from '../lib/site';
 import { contenu } from '../lib/content';
 
 const { t, site: textes } = contenu(Astro.currentLocale);
 
-const billetterie = link(site.liens.billetterie, '#pass');
+const billetterie = link(TODO_BILLETWEB_URL, '#pass');
 const linktree = link(site.liens.linktree, '#contact');
 
 // Confettis : positions tirées au hasard, mais toujours les mêmes d'une compilation à l'autre
@@ -168,7 +168,7 @@ const confetti = Array.from({ length: 18 }, () => ({
     opacity: 1;
   }
   .hero__veil {
-    background: linear-gradient(180deg, rgba(7, 20, 28, 0.45) 0%, rgba(7, 20, 28, 0.55) 60%, var(--c-night) 100%);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--c-night) 45%, transparent) 0%, color-mix(in srgb, var(--c-night) 55%, transparent) 60%, var(--c-night) 100%);
   }
   /* Reflets sur l'eau : seulement sur l'image de secours, la vidéo a déjà les siens */
   .hero__glint {
@@ -225,7 +225,7 @@ const confetti = Array.from({ length: 18 }, () => ({
   .hero__badge {
     padding: 8px 18px;
     border-radius: var(--r-pill);
-    background: rgba(8, 10, 12, 0.85);
+    background: color-mix(in srgb, var(--c-overlay) 85%, transparent);
     border: 1px solid var(--c-gold-deep);
     font-weight: 800;
     font-size: clamp(11px, 3.1vw, 14px);
@@ -276,8 +276,8 @@ const confetti = Array.from({ length: 18 }, () => ({
     align-items: center;
     padding: clamp(10px, 3vw, 16px) 4px;
     border-radius: 16px;
-    background: rgba(8, 10, 12, 0.85);
-    border: 1px solid rgba(245, 197, 66, 0.45);
+    background: color-mix(in srgb, var(--c-overlay) 85%, transparent);
+    border: 1px solid color-mix(in srgb, var(--c-gold) 45%, transparent);
   }
   .countdown__value {
     font-size: clamp(28px, 9vw, 44px);

@@ -1,7 +1,7 @@
 ---
 /**
  * Artistes d'une danse (Bachata ou Kizomba) : carrousel « coverflow 3D » des affiches,
- * d'après reference/carrousel-coverflow.html (section 1).
+ * d'après docs/archive-malta/reference/carrousel-coverflow.html (section 1).
  *
  * - Affiches : src/assets/artistes/<danse>/, listées dans src/content/artistes.json
  *   (rangées automatiquement par ordre alphabétique, sans tenir compte de « DJ »).
@@ -132,7 +132,7 @@ const items = await Promise.all(
     font-weight: 700;
     letter-spacing: 2px;
     text-transform: uppercase;
-    color: var(--c-sea-light);
+    color: var(--c-bolt-light);
   }
 
   .cf {
@@ -201,12 +201,12 @@ const items = await Promise.all(
     aspect-ratio: 4 / 5;
     object-fit: contain;
     border-radius: 14px;
-    border: 1px solid rgba(245, 197, 66, 0.35);
+    border: 1px solid color-mix(in srgb, var(--c-gold) 35%, transparent);
     box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
     -webkit-user-drag: none;
   }
   .cf__it.is-current .cf__btn :global(img) {
-    border-color: rgba(245, 197, 66, 0.7);
+    border-color: color-mix(in srgb, var(--c-gold) 70%, transparent);
     cursor: zoom-in;
   }
 
@@ -279,7 +279,7 @@ const items = await Promise.all(
     overflow: visible;
   }
   .cf__lb::backdrop {
-    background: rgba(3, 8, 12, 0.9);
+    background: color-mix(in srgb, var(--c-overlay) 90%, transparent);
   }
   .cf__lb img {
     width: auto;
@@ -295,7 +295,7 @@ const items = await Promise.all(
     right: 8px;
     min-width: 48px;
     padding: 0;
-    background: rgba(8, 10, 12, 0.85);
+    background: color-mix(in srgb, var(--c-overlay) 85%, transparent);
   }
 
   @media (prefers-reduced-motion: reduce) {

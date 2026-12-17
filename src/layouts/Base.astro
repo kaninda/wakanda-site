@@ -17,7 +17,7 @@ import '../styles/global.css';
 import '../styles/animations.css';
 
 import { getAbsoluteLocaleUrl } from 'astro:i18n';
-import { site, link } from '../lib/site';
+import { site, link, TODO_BILLETWEB_URL } from '../lib/site';
 import { contenu, LANGUES, LANGUE_PAR_DEFAUT } from '../lib/content';
 
 const { t, langue, site: textes } = contenu(Astro.currentLocale);
@@ -32,7 +32,7 @@ const { title = textes.seo.titre, description = textes.seo.description } = Astro
 // Le russe et l'ukrainien ont aussi besoin des fichiers cyrilliques dès le premier affichage
 const policesPrioritaires = [montserrat800, montserrat900, ...(langue.alphabet === 'cyrillic' ? [cyrillic800, cyrillic900] : [])];
 
-// Adresse de cette page dans chaque langue (ex. https://maltadancecongress.com/ et …/fr/)
+// Adresse de cette page dans chaque langue (ex. https://wakanda-site.pages.dev/ et …/fr/)
 const urlDe = (code: string) => getAbsoluteLocaleUrl(code, '');
 const canonical = urlDe(langue.code);
 const autresLangues = LANGUES.filter((l) => l.code !== langue.code);
@@ -41,7 +41,7 @@ const ogImage = new URL(`/og-image-${langue.code}.jpg`, Astro.site);
 const ogAlt = `${site.nom} ${site.edition} · ${textes.dates} · ${site.lieu.nom}, ${textes.pays}`;
 
 // Données structurées « Événement » : aident Google à afficher dates et lieu dans les résultats
-const billetterie = link(site.liens.billetterie);
+const billetterie = link(TODO_BILLETWEB_URL);
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'DanceEvent',
@@ -86,7 +86,7 @@ const jsonLd = {
     <link rel="alternate" hreflang="x-default" href={urlDe(LANGUE_PAR_DEFAUT)} />
     <!-- Avant le lancement : demande à Google de ne pas afficher le site ("visibleSurGoogle" dans site.json) -->
     {!site.seo.visibleSurGoogle && <meta name="robots" content="noindex" />}
-    <meta name="theme-color" content="#07141c" />
+    <meta name="theme-color" content="#1a0a2e" />
     <meta name="color-scheme" content="dark" />
 
     <!-- Icônes -->

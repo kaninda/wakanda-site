@@ -1,33 +1,39 @@
 /*
- * Charte graphique du Malta Dance Congress (voir BRIEF.md § 4).
+ * Charte graphique du Wakanda Festival (voir « Identité visuelle » dans CLAUDE.md, d'après docs/brief/affiche.jpg).
  * Toutes les couleurs du site viennent d'ici : changer une valeur la change partout.
+ * Transparence : color-mix(in srgb, var(--c-gold) 45%, transparent).
  */
 :root {
   /* Fonds */
-  --c-night: #07141c;        /* fond principal */
-  --c-night-2: #0b1d27;      /* fond secondaire (sections alternées) */
-  --c-card: #0e2430;         /* cartes */
-  --c-border: #1f4250;       /* bordure des cartes */
-  --c-border-2: #2a4a58;     /* bordure des champs de formulaire */
-  --c-teal-deep: #164a5c;    /* haut du dégradé des cartes DJ */
+  --c-night: #1a0a2e;        /* violet nuit : fond principal (aussi « theme-color » dans src/layouts/Base.astro) */
+  --c-night-2: #241040;      /* fond secondaire (sections alternées) */
+  --c-card: #3d1a6e;         /* violet : surfaces, cartes */
+  --c-border: #5b3494;       /* bordure des cartes */
+  --c-border-2: #6b42a8;     /* bordure des champs de formulaire */
+  --c-overlay: #0d0518;      /* voiles et fonds semi-transparents posés sur les photos */
 
   /* Textes */
-  --c-text: #f3efe6;
-  --c-text-2: #c9d3d6;
-  --c-text-3: #d5dde0;
+  --c-text: #f6f1fc;
+  --c-text-2: #d3c7e6;
+  --c-text-3: #ddd3ec;
   --c-cream: #f7e3b0;        /* noms des DJs */
 
-  /* Or */
-  --c-gold: #f5c542;
-  --c-gold-light: #ffe08a;
-  --c-gold-deep: #d9a32a;
-  --gradient-gold-text: linear-gradient(100deg, #c8871a 0%, #f5c542 30%, #fff6c2 45%, #f5c542 60%, #c8871a 100%);
-  --gradient-gold-btn: linear-gradient(180deg, #ffe27a, #e0a325);
-  --c-on-gold: #1a1205;      /* texte posé sur un fond doré */
+  /* Doré : CTA, étoiles, détails */
+  --c-gold: #e5b84b;
+  --c-gold-light: #f5d98b;
+  --c-gold-deep: #c4932a;
+  --gradient-gold-text: linear-gradient(100deg, #b97f1e 0%, #e5b84b 30%, #fdf0c4 45%, #e5b84b 60%, #b97f1e 100%);
+  --gradient-gold-btn: linear-gradient(180deg, #f5d27a, #d19f31);
+  --c-on-gold: #1a0a2e;      /* texte posé sur un fond doré */
 
-  /* Mer */
-  --c-sea: #1fb5c9;
-  --c-sea-light: #7fd8e4;
+  /* Magenta néon : logo, titres, survols */
+  --c-magenta: #d946ef;
+  --c-hover: var(--c-magenta);
+  --gradient-title: linear-gradient(100deg, #d946ef 0%, #e879f9 30%, #fae8ff 45%, #e879f9 60%, #d946ef 100%);
+
+  /* Violet éclair : lueurs, animations éclairs */
+  --c-bolt: #a78bfa;
+  --c-bolt-light: #c4b5fd;
 
   /* Typographie */
   --font-main: 'Montserrat', 'Montserrat Fallback', system-ui, sans-serif;

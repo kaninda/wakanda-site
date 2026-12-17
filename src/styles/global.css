@@ -48,7 +48,7 @@ a {
   color: var(--c-gold);
 }
 a:hover {
-  color: var(--c-gold-light);
+  color: var(--c-hover);
 }
 
 /* Contour visible pour la navigation au clavier */
@@ -153,16 +153,16 @@ textarea {
 .btn:hover {
   color: var(--c-on-gold);
   transform: translateY(-3px);
-  box-shadow: 0 0 26px rgba(245, 197, 66, 0.65);
+  box-shadow: 0 0 26px color-mix(in srgb, var(--c-gold) 65%, transparent);
 }
 .btn--ghost {
   background: transparent;
   color: var(--c-text);
-  border: 1px solid rgba(245, 197, 66, 0.6);
+  border: 1px solid color-mix(in srgb, var(--c-gold) 60%, transparent);
 }
 .btn--ghost:hover {
-  color: var(--c-gold-light);
-  background: rgba(245, 197, 66, 0.12);
+  color: var(--c-hover);
+  background: color-mix(in srgb, var(--c-gold) 12%, transparent);
 }
 
 /* --- Sections --- */
@@ -195,7 +195,7 @@ textarea {
 @media (hover: hover) {
   .card:hover {
     transform: translateY(-10px);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.55), 0 0 0 2px var(--c-gold), 0 0 34px rgba(245, 197, 66, 0.35);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.55), 0 0 0 2px var(--c-gold), 0 0 34px color-mix(in srgb, var(--c-gold) 35%, transparent);
   }
   .card:hover img {
     transform: scale(1.08);

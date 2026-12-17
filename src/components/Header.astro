@@ -8,9 +8,11 @@
 import { Image } from 'astro:assets';
 import logo from '../assets/img/logo-malta.png';
 import { contenu } from '../lib/content';
+import { link, TODO_BILLETWEB_URL } from '../lib/site';
 import LangSwitch from './LangSwitch.astro';
 
 const { t } = contenu(Astro.currentLocale);
+const billetterie = link(TODO_BILLETWEB_URL, '#pass');
 ---
 
 <header class="header" data-header>
@@ -49,7 +51,8 @@ const { t } = contenu(Astro.currentLocale);
       </ul>
     </nav>
 
-    <a class="btn header__cta" href="#pass" aria-label={t.cta.book}>
+    <a class="btn header__cta" href={billetterie.href} aria-label={t.cta.book}
+      {...billetterie.todo ? {} : { target: '_blank', rel: 'noopener' }}>
       <span class="header__cta-long" aria-hidden="true">{t.cta.book}</span>
       <span class="header__cta-short" aria-hidden="true">{t.cta.bookShort}</span>
     </a>
@@ -62,7 +65,7 @@ const { t } = contenu(Astro.currentLocale);
     inset: 0 0 auto;
     z-index: 100;
     /* transparent sur le hero, opaque dès qu'on défile (classe ajoutée par menu.ts) */
-    background: linear-gradient(180deg, rgba(7, 20, 28, 0.75), rgba(7, 20, 28, 0));
+    background: linear-gradient(180deg, color-mix(in srgb, var(--c-night) 75%, transparent), transparent);
     /* le dégradé doit couvrir aussi la bordure : sinon il se répète dessous et dessine un trait sombre */
     background-origin: border-box;
     border-bottom: 1px solid transparent;
@@ -70,13 +73,13 @@ const { t } = contenu(Astro.currentLocale);
   }
   .header.is-scrolled,
   .header.is-open {
-    background: rgba(7, 20, 28, 0.96);
-    border-bottom-color: rgba(245, 197, 66, 0.25);
+    background: color-mix(in srgb, var(--c-night) 96%, transparent);
+    border-bottom-color: color-mix(in srgb, var(--c-gold) 25%, transparent);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
   }
   @supports (backdrop-filter: blur(8px)) {
     .header.is-scrolled {
-      background: rgba(7, 20, 28, 0.85);
+      background: color-mix(in srgb, var(--c-night) 85%, transparent);
       backdrop-filter: blur(8px);
     }
   }
@@ -114,9 +117,9 @@ const { t } = contenu(Astro.currentLocale);
     width: 48px;
     height: 48px;
     padding: 0;
-    border: 1px solid rgba(245, 197, 66, 0.45);
+    border: 1px solid color-mix(in srgb, var(--c-gold) 45%, transparent);
     border-radius: 12px;
-    background: rgba(8, 10, 12, 0.6);
+    background: color-mix(in srgb, var(--c-overlay) 60%, transparent);
     color: var(--c-text);
     cursor: pointer;
   }
@@ -158,7 +161,7 @@ const { t } = contenu(Astro.currentLocale);
     gap: 0;
     padding: 8px var(--gutter) 24px;
     background: var(--c-night);
-    border-bottom: 1px solid rgba(245, 197, 66, 0.25);
+    border-bottom: 1px solid color-mix(in srgb, var(--c-gold) 25%, transparent);
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
     /* replié */
     visibility: hidden;
@@ -183,7 +186,7 @@ const { t } = contenu(Astro.currentLocale);
     }
   }
   :global(.js) .nav__list li + li {
-    border-top: 1px solid rgba(31, 66, 80, 0.8);
+    border-top: 1px solid color-mix(in srgb, var(--c-border) 80%, transparent);
   }
   :global(.js) .nav__list .nav__link {
     display: block;
@@ -205,7 +208,7 @@ const { t } = contenu(Astro.currentLocale);
     text-decoration: none;
   }
   .nav__link:hover {
-    color: var(--c-gold-light);
+    color: var(--c-hover);
   }
 
   /* --- Bouton « Réserver » --- */

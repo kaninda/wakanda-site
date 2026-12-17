@@ -36,7 +36,7 @@ Tout contenu propre à Malte (nom, dates, Paradise Bay, maltadancecongress.com, 
 - En fin d'étape, mettre à jour la feuille de route ci-dessous.
 
 ## Feuille de route
-- [ ] 0. Audit des traces Malte + design tokens + config (nom, site URL, métadonnées)
+- [x] 0. Audit des traces Malte + design tokens + config (nom, site URL, métadonnées)
 - [ ] 1. Header / navigation / sélecteur de langue
 - [ ] 2. Hero (titre, dates, lieu, CTA billetterie)
 - [ ] 3. Line-up artistes
