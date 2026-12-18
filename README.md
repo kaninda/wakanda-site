@@ -1,7 +1,7 @@
-# Malta Dance Congress 2027 — site web
+# Wakanda Festival, 6th Edition — site web
 
-Site vitrine one-page du festival Kizomba & Bachata (27 – 31 mai 2027, Paradise Bay Resort, Malte).
-Cahier des charges : [BRIEF.md](docs/archive-malta/BRIEF.md) · Maquette validée : [maquette.html](docs/archive-malta/reference/maquette.html)
+Site vitrine one-page du festival Kizomba (19 – 22 février 2027, Van der Valk Hotel Paris CDG Airport).
+Affiche de référence : [affiche.jpg](docs/brief/affiche.jpg) · Archives du site d'origine (Malta Dance Congress) : [docs/archive-malta/](docs/archive-malta/)
 
 ## Prérequis
 
@@ -223,7 +223,7 @@ Lighthouse signale simplement que la page demande à ne pas être indexée.
 - **Déploiement automatique** : chaque `git push` sur la branche `main` reconstruit et publie le site (1 à 2 min).
   Une autre branche (ex. `git push origin essai-couleurs`) donne une **adresse d'aperçu** séparée, sans toucher au site principal ;
   Cloudflare masque d'office ces aperçus aux moteurs de recherche.
-- **Suivi** : tableau de bord Cloudflare › Workers & Pages › `malta-dance-congress` › Deployments
+- **Suivi** : tableau de bord Cloudflare › Workers & Pages › `wakanda-site` › Deployments
   (journal de chaque construction ; bouton « Rollback » pour revenir à une version précédente en un clic).
 
 Réglages du projet Cloudflare (à retrouver dans Settings › Build si besoin) :

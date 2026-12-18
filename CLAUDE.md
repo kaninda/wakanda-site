@@ -50,9 +50,11 @@ Tout contenu propre à Malte (nom, dates, Paradise Bay, maltadancecongress.com, 
 - [x] 7. FAQ
 - [x] 8. Footer (Danse Thérapie No Limit, réseaux)
 - [x] Domaine définitif `thewakandafestival.com` : site mis à jour ; Web3Forms et Cloudflare faits
-- [ ] 9. SEO, favicon (fait : `npm run favicons`), images OG (fait : `public/og-image.jpg`, commune aux 10 langues), nettoyage final, npm audit (4 vulnérabilités modérées), Repasser visibleSurGoogle à true, Horaires des soirées et des cours (à fournir)
+- [x] 9. SEO, favicon (`npm run favicons`), images OG (`public/og-image.jpg`, commune aux 10 langues), nettoyage final, visibleSurGoogle à true
+- [ ] npm audit : 4 vulnérabilités modérées non corrigées (svgo/css-what via Astro, correctif = rétrogradation majeure d'Astro ; sans risque pour le site statique), à revoir à la prochaine mise à jour d'Astro
+- [ ] Horaires des soirées et des cours (à fournir)
 
 ## Traces de Malte par étape
 | Étape | Traces |
 |---|---|
-| 9. SEO | `package.json`, `package-lock.json`, `README.md` |
+| 9. SEO | aucune (restent seulement les liens vers `docs/archive-malta/`) |
